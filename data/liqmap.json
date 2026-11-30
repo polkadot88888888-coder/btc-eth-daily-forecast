@@ -1,63 +1,63 @@
 {
- "fetched_at_utc": "2026-11-29T18:56:32Z",
+ "fetched_at_utc": "2026-11-30T23:47:31Z",
  "method": "оценка: OKX (рост OI) + Hyperliquid (объём, откалиброван на его OI) → позиции по плечам 10/25/50/100x (на HL до его максимума) → уровни ликвидации, пройденные ценой убраны",
  "data": {
   "BTC": {
    "coin": "BTC",
-   "price": 60611.5,
+   "price": 59657.5,
    "source": "okx+hyperliquid",
    "units": "BTC",
    "long_below": [
     {
      "price": 57000,
-     "amount": 562.8,
-     "cum": 2010.5,
-     "share_pct": 4.6,
-     "dist_pct": -6.0
-    },
-    {
-     "price": 54250,
-     "amount": 375.7,
-     "cum": 4300.3,
-     "share_pct": 3.1,
-     "dist_pct": -10.5
+     "amount": 677.0,
+     "cum": 1951.3,
+     "share_pct": 4.9,
+     "dist_pct": -4.5
     },
     {
      "price": 54000,
-     "amount": 369.1,
-     "cum": 4669.4,
-     "share_pct": 3.0,
-     "dist_pct": -10.9
+     "amount": 449.6,
+     "cum": 4645.2,
+     "share_pct": 3.2,
+     "dist_pct": -9.5
+    },
+    {
+     "price": 53500,
+     "amount": 517.1,
+     "cum": 5522.3,
+     "share_pct": 3.7,
+     "dist_pct": -10.3
     }
    ],
    "short_above": [
     {
-     "price": 62500,
-     "amount": 437.3,
-     "cum": 1516.5,
-     "share_pct": 3.6,
+     "price": 61250,
+     "amount": 430.0,
+     "cum": 1539.0,
+     "share_pct": 3.1,
+     "dist_pct": 2.7
+    },
+    {
+     "price": 61500,
+     "amount": 427.7,
+     "cum": 1966.7,
+     "share_pct": 3.1,
      "dist_pct": 3.1
     },
     {
-     "price": 62750,
-     "amount": 359.8,
-     "cum": 1876.4,
-     "share_pct": 3.0,
-     "dist_pct": 3.5
-    },
-    {
      "price": 64750,
-     "amount": 502.7,
-     "cum": 3623.0,
-     "share_pct": 4.1,
-     "dist_pct": 6.8
+     "amount": 496.7,
+     "cum": 5285.7,
+     "share_pct": 3.6,
+     "dist_pct": 8.5
     }
    ],
-   "long_total": 5635.3,
-   "short_total": 6537.4,
-   "bias": "примерно поровну",
-   "okx_oi": 31966.5,
-   "hl_oi": 41821.3,
+   "long_total": 6206.4,
+   "short_total": 7689.8,
+   "bias": "выше больше (шорты)",
+   "okx_oi": 33814.0,
+   "hl_oi": 38340.0,
    "exchanges": [
     "okx",
     "hyperliquid"
@@ -65,60 +65,60 @@
   },
   "ETH": {
    "coin": "ETH",
-   "price": 1671.59,
+   "price": 1666.35,
    "source": "okx+hyperliquid",
    "units": "ETH",
    "long_below": [
     {
      "price": 1600,
-     "amount": 15787.7,
-     "cum": 16736.5,
-     "share_pct": 6.7,
-     "dist_pct": -4.3
+     "amount": 21766.2,
+     "cum": 26342.4,
+     "share_pct": 8.1,
+     "dist_pct": -4.0
     },
     {
      "price": 1590,
-     "amount": 12900.8,
-     "cum": 29637.3,
-     "share_pct": 5.5,
-     "dist_pct": -4.9
+     "amount": 16755.2,
+     "cum": 43097.6,
+     "share_pct": 6.2,
+     "dist_pct": -4.6
     },
     {
      "price": 1500,
-     "amount": 11983.6,
-     "cum": 89641.9,
-     "share_pct": 5.1,
-     "dist_pct": -10.3
+     "amount": 16191.1,
+     "cum": 108927.7,
+     "share_pct": 6.0,
+     "dist_pct": -10.0
     }
    ],
    "short_above": [
     {
+     "price": 1710,
+     "amount": 11907.4,
+     "cum": 26912.2,
+     "share_pct": 4.4,
+     "dist_pct": 2.6
+    },
+    {
      "price": 1720,
-     "amount": 10103.9,
-     "cum": 24166.3,
-     "share_pct": 4.3,
-     "dist_pct": 2.9
+     "amount": 14521.8,
+     "cum": 41434.1,
+     "share_pct": 5.4,
+     "dist_pct": 3.2
     },
     {
      "price": 1820,
-     "amount": 10232.8,
-     "cum": 85338.4,
-     "share_pct": 4.4,
-     "dist_pct": 8.9
-    },
-    {
-     "price": 1860,
-     "amount": 13409.4,
-     "cum": 113164.8,
-     "share_pct": 5.7,
-     "dist_pct": 11.3
+     "amount": 13003.9,
+     "cum": 109987.8,
+     "share_pct": 4.8,
+     "dist_pct": 9.2
     }
    ],
-   "long_total": 101644.3,
-   "short_total": 133462.2,
-   "bias": "выше больше (шорты)",
-   "okx_oi": 688084.0,
-   "hl_oi": 627485.0,
+   "long_total": 127647.6,
+   "short_total": 140736.1,
+   "bias": "примерно поровну",
+   "okx_oi": 688285.5,
+   "hl_oi": 682805.8,
    "exchanges": [
     "okx",
     "hyperliquid"

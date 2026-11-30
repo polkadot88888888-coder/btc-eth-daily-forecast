@@ -1,14 +1,14 @@
 {
-  "fetched_at_utc": "2026-11-29 18:56:28Z",
-  "fetched_at_unix": 1795978588,
+  "fetched_at_utc": "2026-11-30 23:47:25Z",
+  "fetched_at_unix": 1796082445,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
     "SP500": {
       "name": "S&P 500 (индекс)",
-      "date": "2026-11-25",
-      "value": 7182.78,
-      "pct_change": -0.25
+      "date": "2026-11-27",
+      "value": 7297.49,
+      "pct_change": 1.6
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
@@ -18,29 +18,29 @@
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-11-27",
-      "value": 50774.94,
-      "pct_change": 1.18
+      "date": "2026-11-30",
+      "value": 50823.73,
+      "pct_change": 0.1
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-11-25",
-      "value": 4.85,
-      "change_bp": -6.0,
-      "pct_change": -1.22
+      "date": "2026-11-27",
+      "value": 4.94,
+      "change_bp": 9.0,
+      "pct_change": 1.86
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-11-25",
-      "value": 4.61,
-      "change_bp": -2.0,
-      "pct_change": -0.43
+      "date": "2026-11-27",
+      "value": 4.69,
+      "change_bp": 8.0,
+      "pct_change": 1.74
     },
     "DTWEXBGS": {
       "name": "Индекс доллара (широкий)",
-      "date": "2026-11-20",
-      "value": 123.5978,
-      "pct_change": 0.06
+      "date": "2026-11-27",
+      "value": 123.9881,
+      "pct_change": -0.09
     },
     "DCOILWTICO": {
       "name": "Нефть WTI, $/барр",
@@ -56,9 +56,9 @@
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
-      "date": "2026-11-26",
-      "value": 26.8,
-      "pct_change": -5.27
+      "date": "2026-11-27",
+      "value": 23.81,
+      "pct_change": -11.16
     }
   },
   "errors": {}
