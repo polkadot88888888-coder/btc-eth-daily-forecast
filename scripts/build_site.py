@@ -2347,6 +2347,17 @@ def render_best(C):
         return f'<div class="best none">{head}{pending("до 5 найкращих сетапів з чотирьох методів, з переходом до розбору")}</div>'
     pk = picks_list(C)
     if not pk:
+        weak = [s for s in ordered_setups(C) if s.get("status") in ("active", "watch")][:3]
+        if weak:
+            # Сильних (A/B) немає, але слабші сетапи є: показуємо їх тут же, щоб блок не суперечив розділу «Сетапи».
+            n = len(weak)
+            note = (f'Сильних сетапів (оцінка A або B) сьогодні немає. Є {n} '
+                    f'{"слабший" if n == 1 else "слабших"} — оцінка C: можна вивчати, але в рахунок $500 '
+                    f'{"він не йде" if n == 1 else "вони не йдуть"}.')
+            rows = "".join(f'<div class="pkw">{pickrow(s, C, i + 1, s.get("pick_score"))}</div>'
+                           for i, s in enumerate(weak))
+            return (f'<div class="best">{head}<p class="nonep">{note}</p>{rows}'
+                    '<a class="lnk" href="#methods">що бачать методи ↓</a></div>')
         return (f'<div class="best none">{head}<p class="nonep">{NO_PICKS}</p>'
                 '<a class="lnk" href="#methods">що бачать методи ↓</a></div>')
     # На телефоні видно 3 рядки. Серед них має бути хоча б одна опціонна структура (DOUBLETOP — передусім
