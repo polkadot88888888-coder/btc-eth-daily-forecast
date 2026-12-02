@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+# табло збирається в GitHub Actions (deploy-site); локальні збірки, зокрема --sample з вигаданими числами,
+# не комітимо. site/index.html ще відстежується з v1: перед комітом board-v2 — git rm --cached site/index.html
+site/
+# невалідні денні файли, відкладені validate_desk.py --quarantine
+data/desk/_rejected/
+# рев'ю-файли з переліком вад: переказують приватне (вада «board-v2-remaining») — лише локально
+docs/*-remaining.json
+docs/*-remaining.md

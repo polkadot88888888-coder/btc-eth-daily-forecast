@@ -6,6 +6,11 @@
 точности прогнозов модели, поэтому прогнозы должны быть конкретными и проверяемыми
 (уровень цены + точный срок с датой и временем + честная вероятность).
 
+Шаги 0–4 — прогноз и отчёт (по-русски, как раньше). **Шаг 5 — табло v3 (`data/desk/`)**: делается
+ПОСЛЕ отчёта и коммита прогноза, тексты в нём — по-украински. **Общий бюджет ≈18 минут: шаги 0–4 ≤ 8 мин,
+шаг 5 ≤ 10 мин.** Прогноз важнее: если время кончается, шаг 5 сокращай (порядок важности — в его начале), а не шаги 0–4.
+Шаг 5 не читает плейбуки и JSON-справочники целиком: всё нужное печатает `scripts/desk_prep.py` одним экраном.
+
 Источник цен, свечей и деривативов по умолчанию — **Deribit** (публичные эндпоинты без ключа,
 доступен из облака). ⚠️ **Bybit и Binance geo-блокируют страну облачного сервера**
 (CloudFront country block / HTTP 403) — НЕ используй их. Deribit даёт по BTC-PERPETUAL и
@@ -40,6 +45,12 @@ curl -s "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instru
 ---
 
 ## ШАГ 1 — ДАННЫЕ (собирай именно в этом порядке)
+
+> **Жёсткий лимит шагов 0–4 — 8 минут.** Готовые файлы `data/*.json` (macro, crossasset, derivs, liqmap,
+> options_ladder, ta_levels, night, skew) — читай, сам не пересобирай, если они моложе 20 ч (liqmap — 6 ч).
+> WebSearch — **не больше 3 запросов** за весь шаг 1 (тон ФРС/фьючерсы сейчас, события недели, ETF-потоки, если
+> tftc недоступен). Источник не ответил с первой попытки → «данных нет: <источник>» и дальше, без повторов.
+> `options.py` и `flow.py` — по одному запуску на монету. Не успеваешь — сокращай раздел «Рынок сейчас», а не прогнозы.
 
 1. **Фьючерсы на Nasdaq-100 и S&P 500**: направление и %. Когда BTC сильно связан с
    акциями — это главный фактор. Если акции растут, а BTC нет — это признак слабости BTC.
@@ -225,3 +236,247 @@ America/Vancouver) и честной вероятностью.
   дня с %, что впереди. Без воды, каждый пункт — одна мысль.
 
 Числа в карте — только из собранных данных, ничего не выдумывай.
+
+---
+
+## ШАГ 5 — ТАБЛО v3: `data/desk/` (после ШАГА 4 и после коммита прогноза)
+
+> Мова цього кроку й усіх текстів у `data/desk/*` — **українська**, простими словами. Звіт `reports/<DATE>.md`
+> лишається російським. Навчальна аналітика, не фінпорада: угод не відкриваєш, нічого не купуєш, рахунок
+> **паперовий**. Ніде не називай реальних людей: трейдер S13 — лише «S13».
+>
+> **Числа пише скрипт, слова пишеш ти.** Ціни ніг, net, комісії, макс. прибуток/збиток, беззбитки, payoff, греки,
+> pop, `pick_score`, `picks`, `used_by`, паперові угоди і `stats.json` пише лише `scripts/desk_assemble.py`
+> (опціони він оцінює через `scripts/structure_pricer.py` на живих котируваннях Deribit). **Жодної опціонної ціни
+> руками.** Немає даних → `null` / `[]` і «даних немає: <джерело>». Сам денний файл руками не редагуй: тексти
+> пишеш у `/tmp/desk_in.json` і вливаєш скриптом.
+>
+> **Бюджет ≤10 хв** (кроки 0–4 — до 8 хв). Числа й довідники друкує `scripts/desk_prep.py` (5.0) — плейбуки й
+> `data/desk/*.json` цілком **не читай**; розділ плейбуку відкривай лише тоді, коли вижимки бракує для рішення.
+> Брак часу → порядок: 5.1 → 5.2 → 5.6 Claude → 5.3 Savage → 5.4 DOUBLETOP лінійні → 5.5 S13 →
+> 5.4 DOUBLETOP опціони; 5.7–5.9 обов'язкові завжди. **Короткий режим** (до кроку 5 лишилось < 8 хв або 5.3 ще не
+> почато через 4 хв): S13 → `"s13": null`; DOUBLETOP — без опціонів (лише лінійні або жодного, у `why_today` рядок
+> «опціони сьогодні не розглянуто: брак часу»). Пропущений метод → `"<метод>": null` у `methodologies` і рядок у
+> фінальному повідомленні — це нормальний результат, а не помилка.
+
+| Крок | Хв | Що | Команда |
+|---|---|---|---|
+| 5.0 | 0.5 | підготовка + вижимка + скелет | `git pull`; `python3 scripts/desk_prep.py --skeleton /tmp/desk_in.json` (≈15 с) |
+| 5.1 | 0.5 | закрити вчорашнє | `python3 scripts/desk_assemble.py --date <DATE> --paper` |
+| 5.2 | 0.5 | чернетка денного файлу | `python3 scripts/desk_assemble.py --date <DATE>` |
+| 5.3 | 1.5 | Savage | стан зі стакану (вижимка) + 0–2 лінійні сетапи |
+| 5.4 | 2.5 | DOUBLETOP | ф'ючерси T1–T8 + 1–2 опціонні структури (лише `daily` з вижимки) |
+| 5.5 | 1.5 | S13 | `evaluated[]` (ворота й вікна серій — у вижимці) + структура для ok/wait |
+| 5.6 | 1 | Claude | режим і ноги — з блоку Claude вижимки |
+| 5.7 | 0.5 | влити тексти, оцінити опціони, picks | `python3 scripts/desk_assemble.py --date <DATE> --merge /tmp/desk_in.json --price` |
+| 5.8 | 0.5 | перевірка | `python3 scripts/validate_desk.py --latest` |
+| 5.9 | 1 | рахунок, статистика, пуш | `python3 scripts/desk_assemble.py --date <DATE> --plan --stats` → перевірка → push |
+
+**5.0 Підготовка.** Немає `docs/board-v3-spec.md` або `research/methodologies/` → крок 5 пропусти одним рядком.
+`data/options_ladder.json` або `data/ta_levels.json` старші за 20 год → `python3 scripts/options_ladder.py` і
+`python3 scripts/ta_levels.py` (≈20 с і ≈5 с, лише Deribit). Потім **`python3 scripts/desk_prep.py --skeleton /tmp/desk_in.json`** — одна вижимка
+для всіх методів: свіжість даних, драбина обох монет, рівні `ta_levels`, стакан і дельта тейкерів для Savage
+(свіжий знімок `scripts/orderbook.py`), опціонні структури DOUBLETOP лише з `board_use: "daily"` і рядки матриці,
+ворота S13 з id (`no_event*: …` — у `gates_failed` пиши саме ці id) і готовими вікнами серій без подій, рядок S13 `fuel`,
+рядок DOUBLETOP `flows`/`context` (funding, OI, ліквідації, htf, діапазон), вивід Claude з уже обраною експірацією й ногами.
+`--skeleton` пише **скелет `/tmp/desk_in.json`** з усіма обов'язковими вкладеними полями: числа з файлів уже вписано
+(flows, context.range, S13 fuel і `evaluated` з id, Claude `btc`/`eth` з метриками й `chosen_expiry`, `expiries_considered`
+з підказкою вердиктів), `"<a|b|c>"` — обери одне значення, `"<заповни: …>"` — напиши текст. Залишене «<…>» перевірка 5.8
+відхилить. Зразок готового дня — `docs/schemas/examples/desk_day.v3.example.json` (його відкривати можна).
+Рядок «! календар не покриває» / `events_warning` → серія вважається такою, що **має** подію (скрипти вже так рахують): у
+`ladder_comment` напиши «календар подій після <дата> не відомий». Знайшов точні дати (bls.gov, federalreserve.gov) — допиши
+в `data/events.json` (`{"events": [{"utc": "2027-02-05T13:30:00Z", "name": "NFP (зайнятість, січень)", "tier": "high",
+"source": "bls.gov"}]}`) і додай файл у коміт 5.9; `scripts/` не міняй.
+Плейбуки й `data/desk/*.json` цілком не читай: вижимки й скелета досить; розділ плейбуку — лише для спірного рішення.
+
+**5.1 Закрити вчорашнє.** `python3 scripts/desk_assemble.py --date <DATE> --paper`. Скрипт сам: лінійні угоди — за 5-хв свічками Deribit (вхід, стоп, TP1 75% і беззбиток,
+`expired`, `cancelled`); опціонні — переоцінка за котируваннями, на експірації — ціна поставки Deribit; закриває за
+правилами (Claude: викуп ≤50% / ≥2× премії, дебет ×2 / ≤50%; інші: +50% від макс. прибутку; < 24 год до експірації →
+закрити); перераховує капітал і модельну доріжку (сетапи, які рахунок $500 не потягнув, рахуються в R).
+- Прочитай вивід. Рядок «відкрита: P&L …» — угода жива. Якщо правило методу вимагає виходу, якого скрипт не бачить
+  (DOUBLETOP: ідею інвалідовано; Claude: |Δ| короткої ноги ≥ 0.40, 1H-свічка закрилась за коротким страйком,
+  тренд зламався), запусти ще раз: `--paper --close-trade PT-…:stop` (або `invalidated`, `tp1`, `time`). Вихід —
+  за котируваннями зараз, заднім числом не закриваємо.
+- `retro` кожного методу (`{"text": "одне речення", "result": "tp1|tp2|tp3|stop|none|expired|null"}`) — що сталося з
+  учорашнім сетапом методу; учорашнього файлу немає → `null`.
+
+**5.2 Чернетка.** `python3 scripts/desk_assemble.py --date <DATE>`. Пише `data/desk/<DATE>.json`: `spot`, `ladder`
+(драбина експірацій), `options`, `night_monitor`, `skew_index`, `cme_gap`, `polymarket`, `forecasts` (з `journal.md`),
+`levels` (з `data/ta_levels.json`, якщо ти їх ще не писав), `sources`; друкує «рівні BTC/ETH (ta_levels)»: діапазон 72 год,
+premium/discount, EMA20/50/200, POC/VAH/VAL, VWAP. Блок старший за 20 год скрипт ставить у `null` і друкує «! … застаріло» — у тексті так і пиши
+«даних немає: <джерело>». Відкрий з чернетки `ladder` — на ній стоять усі опціонні рішення.
+
+**Драбина експірацій (для DOUBLETOP-опціонів, S13, Claude).** Рядки `ladder.btc|eth.expiries[]`: денні (1–3 дні),
+тижнева п'ятниця, наступна, місячна / квартальна; у кожному `dte`, `atm_iv`, `em_usd` (очікуваний хід ±1σ до
+експірації), `events_inside` (ФРС, CPI, NFP), `max_pain`, `pc_ratio`, `oi_share_pct`.
+- Кожен опціонний сетап **сам обирає експірацію** з драбини і пише `expiry_choice_reason` (≤280): обраний код, днів,
+  ±хід, **яке правило серії спрацювало** (напр. DOUBLETOP: «правило новини — 3–5 днів після події», а не «правило 30+ днів»),
+  чому саме вона і чому не сусідні. Приклад тону: «18DEC26: 16 днів, хід ±9%. 4DEC26 закоротка — 2 дні, тета
+  з'їсть ставку; 11DEC26 захоплює ФРС 09.12 і CPI 10.12, продавати премію крізь них правила не дозволяють».
+  **Розглядай усю драбину, а не одну найближчу дату.**
+- `expiries_considered` методу (≤10): `{"code": "11DEC26", "verdict": "chosen|ok|too_short|too_long|event_inside|illiquid|no_data", "note": "≤90"}` —
+  кожна розглянута дата з вердиктом. Обов'язково для DOUBLETOP, S13, Claude.
+- `ladder_comment` (≤280): що драбина каже сьогодні, простими словами (де події, де хід ширший, де OI).
+
+**Страйки — лише з драбини:** `ladder.<btc|eth>.expiries[].strikes` (реальні страйки Deribit у межах ±3σ цієї серії;
+крок буває нерівним, напр. ETH 25DEC26: 1 500 / 1 570 / 1 600 / 1 670). Страйка немає в списку — не вигадуй, бери сусідній
+зі списку. Ціну до рішення можна подивитись:
+`python3 scripts/structure_pricer.py BTC "buy call 60000 18DEC26 0.1" "sell call 64000 18DEC26 0.1"` → net, макс.,
+беззбитки. Ці числа — лише для твого рішення; у файл їх запише 5.7.
+
+**Рівні — лише зі скриптів.** Для Savage і DOUBLETOP T1–T8 ціни зон, входів, стопів і цілей беруться лише з
+`data/ta_levels.json` (EMA, VWAP ±1σ, POC/VAH/VAL, фрактали `swing`, діапазон 72 год, opens, PDH/PDL, PWH/PWL), стін OI і
+max pain драбини, `cme_gap`, кластерів `data/liqmap.json`. Рівня, якого немає в цих файлах (FVG/OB, «зона злиття» на око),
+не вигадуй: або `data_quality: "approx"` і стеля C, або сетапу немає з `none_reason`. `levels[].src` — з enum схеми.
+
+**5.3 Savage** (`savage.md` §3.4–3.6, §4 A/B, §5.2, §6, §8). Стан ринку (accumulation / distribution / balance) —
+з блоку «Savage» вижимки: `I(0,25/0,5/1%)` споту й ф'ючерса, домінування бідів/асків, дельта тейкерів 6/24 год
+(`data/orderbook.json`; оновити окремо: `python3 scripts/orderbook.py --snapshots 1`, ≈3 с). Стакан і дельта є →
+`state_approx: false`; рядок «! неповно» або файл старший за 3 год → `state_approx: true`, стеля C (у picks не піде). Діапазон 72 год, premium/discount, зони §3.5,
+сетапи A/B, ворота, бали §6.2, стелі §6.3 (шорт BTC ≤B; ETH на літеру нижче BTC; свято США −1; вихідні — без нових).
+Лише **лінійні** сетапи, 0–2. `valid_until` — 19:00 UTC сьогодні.
+
+**5.4 DOUBLETOP** (`doubletop.md` §0, §3, §4, §5.0–5.6, §6.3, §7; машинний довідник `data/desk/doubletop_options.json`).
+1. Контекст: 8 питань §3, BTC першим → `context` (`htf`, `range`, `iv_state`: `cheap|neutral|expensive`, `risk`,
+   `events_48h`), `regime`, `hypothesis {hold, lose}`, `zones`, `flows` (з `data/derivs.json`; L/S з хмари немає).
+2. Ф'ючерси: які з T1–T8 активні / на варті → 0–2 **лінійні** сетапи (`dt-t2-btc`…), `valid_until` = +48 год.
+3. **Опціони — головне для цього методу.** Рядок `selection_matrix` (режим × IV × подія) → кут O1–O7 → `matrix_row`.
+   Структура з довідника — лише `board_use: "daily"` (список — у вижимці: вертикальні спреди, діагоналі,
+   стредли/стренгли, «купівля кондора/метелика» за термінами курсу = кредитний залізний кондор/метелик `dt-13`,
+   захисний пут, ролювання dt-p1…p4); `describe_only` (календарі `dt-10`, «продаж метелика/кондора» курсу
+   `dt-11`/`dt-12`, BWB, ratio, cash-secured put `dt-19`, зворотні спреди `dt-21`…) — **лише в тексті** до рішення
+   власника (5.8 відхилить такий сетап); `never` — ніколи. Картку «Структури курсу · сьогодні» табло будує саме.
+   1–2 структури: ноги, експірація з драбини з причиною, `exit_plan` за §5.4. Купівля при `iv_state = expensive` ≤C;
+   контртренд до 1W ≤B; 15–31.12 купівлі ≤B. ETH — лише після BTC і якщо BTC не проти.
+4. `cancelled[]` — учорашні сетапи, які інвалідовано (`id` — як учора в `setups[].id`, напр. `dt-t2-btc`; `why`). «Сьогодні сетапів немає» — нормально.
+
+**5.5 S13** (`s13.md` §2, §2.1a, §3, §4.1; `data/desk/s13_setups.json`). `iv.dvol`, `iv.state` (`high|mid|low`),
+`iv.trend` (`falling|rising|flat`), `regime`, `fuel` з файлів Actions: `data/night.json → night_monitor.signals[]` і
+`data/skew.json → signals_now[]` (є `9b` → `"9b"`, `9c` → `"9c"`, лише `9d` → `"9d"`, жодного → `"none"`).
+Для **кожного** сетапу `s13_setups.json` — рядок `evaluated[]` за його `checklist`, серію обирай з усієї драбини (§2.1a):
+- `fit:"ok"` — усі ворота (`gate:true`) пройдено і ≥2/3 інших; `fit:"wait"` — ворота пройдено, бракує моменту
+  (у `why` точна умова); `fit:"no"` — `gates_failed` = id непройдених воріт; неможливо перевірити → `no`, `no_data:true`.
+- Для ok/wait — опціонний сетап (`grade: null`, `score` = round(10 × частка виконаних не-воріт пунктів)) і його
+  `setup_id` у рядку `evaluated[]`. `s13-7` — фільтр, іде в `fuel`; анти-умова `s13-x` — в `avoid`.
+- Якщо жоден не підходить, `none_reason` каже **по всій драбині**, а не про одну дату: «3DEC26 і 4DEC26 закороткі (1–2 дні);
+  тижневі серії до 18.12 містять ФРС і CPI; квартальна задовга для короткої ноги».
+- «Вікно відкриється <дата>» і `none_reason` **звір з `events_inside` драбини**: на ту дату в обраній серії не має лишитись
+  події `tier: "high"`. Подія `medium` (PPI) воріт не блокує, але її треба назвати: «11.12 у 18DEC26 лишиться лише PPI 15.12».
+
+**5.6 Claude** (`claude.md` §3–§9, §11). Вивід `scripts/claude_desk.py` уже є у вижимці (окремо:
+`python3 scripts/claude_desk.py BTC`, потім `ETH`). Скрипт сам обрав експірацію за §4 (продаж 7–14 днів без події
+високого рівня — інакше `nt-event-leg`; дебет 14–30, подія всередині = −1 бал) і друкує рядок `chosen_expiry`,
+фільтри й `legs` **у готовому форматі** — копіюй їх у сетап як є. Дерево §3 → режим (`rich|cheap|fair|event|shock|weekend|no_data`)
+→ експірація і страйки — зі скрипта →
+фільтри §8 → бали §9 (A ≥8, B 6–7, C 4–5; `fair` ≤B, продаж премії в ETH ≤B, 15–31.12 ≤B). Лише ввімкнені структури:
+`cl-condor`, `cl-put-credit`, `cl-call-credit`, `cl-debit-vertical`. У `btc` / `eth`: `regime`, `trend`, `metrics`
+(`dvol, ivp365, rv_ref, rv_pk, vrp, vrp_pk, term, rr25, z10`; `vrp`, `vrp_pk`, `rr25` — з рядка `chosen_expiry` виводу
+скрипта, а якщо угод немає — `null`), `chosen_expiry`, `no_trade_reason`; `version: "1.1"`. Угоди веде лише скрипт (5.1, 5.9).
+«Угод немає» з причиною — повноцінний результат.
+
+**Формат `/tmp/desk_in.json`** (усі тексти ≤280, якщо не сказано інше; ключі, яких немає, скрипт не чіпає):
+```json
+{
+ "summary": {"mood": "≤40", "dir": "up|down|flat", "headline": "≤160", "tldr": ["2–4 пункти"]},
+ "levels": {"btc": {"support": [{"price": 0, "src": ["put_wall"], "strength": 2, "note": null}], "resistance": []},
+            "eth": {"support": [], "resistance": []}},
+ "ladder_comment": "…",
+ "options_meaning": ["1–4 пункти: магніт max pain, стіни, каскад на пробої"], "eth_meaning": ["…"],
+ "polymarket": {"<slug>": {"title": "≤90 українською", "note": null}},
+ "methodologies": {"savage": {…}, "doubletop": {…}, "s13": {…}, "claude": {…}},   // повна форма — нижче
+ "setups": [ {лінійний або опціонний, див. нижче} ],
+ "remove_setups": [],
+ "why_top": {"<setup_id>": "чому це найкраще сьогодні, одне речення"},
+ "mail_lines": ["🧭 …", "🧭 …", "🧭 …"]
+}
+```
+Повна форма методів (скелет від `--skeleton` має саме її; `|` — обрати одне; `null` дозволено, де показано):
+```json
+"savage":    {"headline":"≤160","view":"long_only|long_bias|neutral|short_bias|short_only|stand_aside",
+              "why_today":["1–4"],"setup_ids":[],"none_reason":"текст або null","avoid":[],"data_quality":"ok|approx|no_data",
+              "retro":null,"state":"accumulation|distribution|balance","state_approx":true,
+              "zones":[{"side":"long|short|tp","lo":59500,"hi":59900,"weight":6,"factors":["poc","vwap"]}],
+              "scenarios":["≤280"]},
+"doubletop": {…спільні поля…,"expiries_considered":[{"code":"18DEC26","verdict":"chosen|ok|too_short|too_long|event_inside|illiquid|no_data","note":"≤90 або null"}],
+              "regime":"trend_up|trend_down|range|mixed",
+              "context":{"htf":"up|down|mixed","range":[57745,61460],"range_pos_pct":70.7,"dvol":46.1,
+                         "iv_state":"cheap|neutral|expensive","risk":"on|off|dead","events_48h":["NFP 04.12"]},
+              "hypothesis":{"hold":"≤280","lose":"≤280"},"zones":[…як у savage…],"scenarios":["≤280"],
+              "flows":{"funding_pct":0.004,"oi_chg_24h_pct":5.9,"liq_side":"long|short|mixed|null","aligned":true},
+              "matrix_row":"≤90 або null","cancelled":[{"id":"dt-t2-btc","why":"≤280"}]},
+"s13":       {…спільні поля…,"expiries_considered":[…],"regime":"trend_up|trend_down|range|mixed",
+              "iv":{"dvol":46.1,"state":"high|mid|low","trend":"falling|rising|flat"},"fuel":"none|9b|9c|9d",
+              "evaluated":[{"id":"s13-5-put-credit-spread","name":"≤90","fit":"ok|wait|no","no_data":false,
+                            "gates_failed":["no_event"],"why":"≤280","setup_id":null}]},
+"claude":    {…спільні поля…,"expiries_considered":[…],"version":"1.1",
+              "btc":{"regime":"rich|cheap|fair|event|shock|weekend|no_data","trend":"up|down|range|null",
+                     "metrics":{"dvol":46.1,"ivp365":38,"rv_ref":41,"rv_pk":39,"vrp":4.2,"vrp_pk":5.1,"term":1.2,"rr25":-2.1,"z10":0.4},
+                     "chosen_expiry":"11DEC26 або null","no_trade_reason":"≤90 або null"},
+              "eth":{…як btc… або null}}
+```
+- **Кожен метод** (обов'язково): `headline` (≤160), `view` (`long_only|long_bias|neutral|short_bias|short_only|stand_aside`),
+  `why_today` (1–4 пункти: що метод бачить і **чому саме сьогодні** — це текст картки на табло), `setup_ids`,
+  `none_reason` (непорожній, якщо сетапів немає), `avoid` (≤3), `data_quality` (`ok|approx|no_data`),
+  `expiries_considered`, `retro`. Плюс: Savage — `state`, `state_approx`, `zones`, `scenarios`; DOUBLETOP —
+  `regime`, `context`, `hypothesis`, `zones`, `scenarios`, `flows`, `matrix_row`, `cancelled`; S13 — `regime`,
+  `iv`, `fuel`, `evaluated`; Claude — `version`, `btc`, `eth`. `levels[].src` — лише з enum схеми.
+- **Сетап, спільне:** `id` = `<метод>-<код>-<актив>` (`sav-a-btc`, `dt-t2-eth`, `dt-o2-btc`, `s13-5-btc`, `cl-condor-btc`),
+  `method`, `type`, `code` (код плейбуку: `A`, `T2`, `dt-07`, `s13-5`, `cl-condor`), `title` (≤90, простими словами),
+  `asset`, `status` (`active` — умова входу вже виконана; `watch` — чекаємо тригер), `grade` (A/B/C; S13 — `null`),
+  `score` (0–10), `why`, `trigger`, `invalidation`, `valid_until`, `risk_pct`.
+- **Лінійний** (`type: "linear"`; Savage і DOUBLETOP): `side`, `entry {lo, hi}`, `stop`, `tp` (1–3 ціни). `rr` порахує скрипт.
+- **Опціонний** (`type: "options"`; DOUBLETOP, S13, Claude): `view` (`bull|bear|neutral|long_vol|short_vol|hedge`),
+  `structure` (`bull_call_spread`, `bear_put_spread`, `bull_put_spread`, `bear_call_spread`, `iron_condor`, `iron_fly`,
+  `long_call`, `long_put`, `long_straddle`, `long_strangle`, `call_calendar`, `put_calendar`, `call_diagonal`,
+  `put_diagonal`, `double_diagonal`, `double_calendar`, `call_butterfly`, `put_butterfly`, `broken_wing_butterfly`,
+  `protective_put`, `cash_secured_put`, `risk_reversal`, `put_ratio`, `custom`), `structure_label` («Бичачий
+  колл-спред (дебет)»), `legs` — **лише** `[{"side": "buy|sell", "type": "call|put", "strike": 60000, "expiry": "18DEC26", "qty": 0.1}]`
+  (qty = мінімальний контракт: BTC 0.1, ETH 1), `contracts` (0.1 / 1), `expiry_choice_reason`, `exit_plan`
+  (1–2 речення: коли фіксуємо, коли ріжемо). Ціни, греки, payoff, `expiry`, `dte` — **не пиши**, їх дасть 5.7.
+- Голих проданих опціонів немає: `--price` і 5.8 знімають структуру, де проданий колл не покритий купленим
+  (необмежений збиток) або проданий пут не покритий купленим путом (cash-secured put, risk reversal, ratio).
+  `protective_put` — лише хедж відкритої позиції: payoff на табло показано без споту.
+
+**5.7 Влити й оцінити.** `python3 scripts/desk_assemble.py --date <DATE> --merge /tmp/desk_in.json --price`.
+Скрипт вливає тексти, оцінює кожну опціонну структуру (`✓ id: debit … $, макс. +… / −…, BE …, pop …`), рахує `rr`
+лінійних, `used_by`, `pick_score` і `picks` (≤5; S13 лише `fit: ok`). `✗ id: знято — <чому>` → сетап прибрано, у
+методі стоїть `none_reason`; можна виправити ноги в `/tmp/desk_in.json` і повторити. `--sample-quotes` **не вживай
+ніколи** (лише для превʼю; перевірка 5.8 таке відхилить).
+
+**5.8 Перевірка:** `python3 scripts/validate_desk.py --latest`. Помилка → виправ `/tmp/desk_in.json`, повтори 5.7 і 5.8.
+Не виходить за 2 спроби → **не пуш денний файл**: `rm -f data/desk/<DATE>.json && git checkout -- data/desk/`
+(новий файл git checkout не прибирає — без `rm` він піде в пуш),
+табло лишиться на вчорашньому з міткою «застаріло».
+
+**5.9 Рахунок, статистика, пуш.** `python3 scripts/desk_assemble.py --date <DATE> --plan --stats`:
+- `--plan` — нові паперові угоди з `picks` за правилами рахунку (A 1% / B 0.5%, ≤2% на угоду, відкритий ризик ≤3%,
+  денний стоп −3%, ≤2 угоди на день, BTC і ETH в один бік = одна угода, плече ≤5); решта `active`-сетапів і опціони,
+  яким мінімальний контракт дає ризик > 2%, ідуть у **модельну доріжку** (`infeasible`: у R рахуються, у капітал ні).
+- `--stats` — `data/desk/stats.json` з нуля: методи **side-by-side** (DOUBLETOP · Claude · Savage · S13): опубліковано,
+  спрацювало, закрито, win-rate з ДІ (лише при ≥10), сер. R, очікування, за оцінками, за типом (лінійні / опціони),
+  Брайер pop, макс. просадка в R; прогнози з `journal.md`; сигнали з `data/signals.jsonl`.
+- **Уроки** (`stats.json → lessons[]`, лише цей масив редагуєш руками; поля `id` `L-NNN`, `date`, `scope`
+  (`all|forecasts|savage|doubletop|s13|claude|paper|signals`), `text`, `evidence {n, metric, value}`, `status`
+  (`hypothesis|confirmed|rejected|applied`), `applied_to`). Скрипт друкує «кандидати в уроки»: `setups[].n ≥ 10` і
+  `avg_r < 0` → урок `applied`, `applied_to: "оцінка <метод>/<код> −1 літера"`, одне речення **чому** програє; з
+  наступного дня ставиш цьому сетапу оцінку на літеру нижче (C у picks не йде). Повертаєш літеру, коли `avg_r ≥ 0`
+  при n ≥ 10. 5–9 закритих з сер. R ≤ −0.3 → урок `hypothesis`. Правила плейбуків сам не переписуєш.
+- Ще раз `python3 scripts/validate_desk.py --latest` (денний файл + `portfolio.json` + `stats.json`). Далі
+  `git add data/desk && git commit -m "Табло v3 <DATE>" && git push`.
+
+**Публічність** (перевіряє 5.8): текст ≤280 символів; лапки ≤12 слів; без `t.me`, локальних шляхів, приватних файлів
+і імен людей; трейдер — лише «S13»; лише власні вижимки своїми словами. Денний файл ≤80 КБ. Якщо 5.8 пише «список імен:
+НЕМАЄ» (у середовищі немає `DESK_DENYLIST_TEXT`) — імена ніхто не перевірить, тож жодних імен, міст і чужих результатів.
+
+### Для листа
+
+`mail_lines` у `/tmp/desk_in.json` — **3–5 рядків «🧭 Сетапи дня»**: найкращий сетап кожного методу одним рядком
+простими словами (≤160 симв.), без жаргону. Формат: `🧭 <Метод>: <що> <на чому> <до коли> — <чому одним словом> (<оцінка>)`.
+Метод мовчить → так і пиши, з причиною. Приклади тону (числа умовні):
+- `🧭 Savage: лонг BTC від $57.8–58.1k, стоп $57.3k, ціль $59k — накопичення в дискаунті (B).`
+- `🧭 DOUBLETOP: колл-спред BTC 60k/64k до 18.12, ризик $148 на 0.1 BTC — тренд угору, IV помірна (B).`
+- `🧭 Claude: пут-спред ETH 1 670/1 500 до 25.12 — опціони дешевші за реальний рух (B).`
+- `🧭 S13: сьогодні без угоди — у всіх тижневих серіях ФРС або CPI.`
+
+Рутина вставляє ці рядки в лист і у фінальне повідомлення **перед посиланням на дашборд**. Числа в рядках — лише з
+денного файлу після 5.7.

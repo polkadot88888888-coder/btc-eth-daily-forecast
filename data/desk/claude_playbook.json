@@ -1,0 +1,907 @@
+{
+ "schema": "claude_playbook/v1",
+ "updated": "2026-12-02",
+ "version": "1.1",
+ "author_alias": "Claude",
+ "playbook": "research/methodologies/claude.md",
+ "disclaimer": "Навчальна аналітика, не фінпорада. Рахунок паперовий, реальних угод немає. Пороги з позначкою derived перевіряються власною статистикою.",
+ "scope": {
+  "assets": [
+   "BTC",
+   "ETH"
+  ],
+  "venue": "Deribit",
+  "min_contract": {
+   "BTC": 0.1,
+   "ETH": 1.0
+  },
+  "expiry_time_utc": "08:00",
+  "fee_rule": "за ногу min(0.0003*S, 0.125*option_price_usd); перевірено public/get_instruments 01.12.2026, межа 12.5% за сторонніми оглядами",
+  "fill_rule": "кожна нога mid ± 0.25*(ask-bid) проти нас, плюс комісія; так само на виході. Вихід — завжди за котируваннями в момент перевірки, навіть якщо стоп спрацював між перевірками (без заднього числа)",
+  "endpoints": [
+   "public/get_index_price?index_name=btc_usd|eth_usd",
+   "public/get_volatility_index_data?currency=BTC|ETH&resolution=1D|3600",
+   "public/get_book_summary_by_currency?currency=BTC|ETH&kind=option",
+   "public/ticker?instrument_name=<instrument>",
+   "public/get_tradingview_chart_data?instrument_name=BTC-PERPETUAL|ETH-PERPETUAL&resolution=1D|60",
+   "public/get_delivery_prices?index_name=btc_usd|eth_usd",
+   "macro calendar: federalreserve.gov (FOMC), bls.gov (CPI, NFP)"
+  ],
+  "helper_script": "scripts/claude_desk.py (експірація за §4 з драбини, фільтр ціни за bid/ask)",
+  "check_time": "одна перевірка на добу о 12:00 UTC; «остання перевірка перед експірацією» = та, після якої до 08:00 UTC експірації < 24 год"
+ },
+ "metrics": {
+  "S": "індекс Deribit (get_index_price)",
+  "dvol": "останнє значення get_volatility_index_data, resolution=3600",
+  "dvol_chg24": "dvol - dvol 24 год тому (resolution=3600), пункти",
+  "ivp365": "100 * частка денних закриттів DVOL за 365 днів, нижчих за dvol",
+  "rv10": "stdev денних лог-повернень 10 закритих днів (PERPETUAL 1D) * sqrt(365) * 100",
+  "rv30": "те саме за 30 закритих днів",
+  "rv_ref": "0.6*rv10 + 0.4*rv30 (derived, за ідеєю HAR, Corsi 2009)",
+  "rv_pk": "0.6*park10 + 0.4*park30, park_n = sqrt(mean(ln(high/low)^2 за n закритих днів)/(4*ln2)) * sqrt(365) * 100 (PERPETUAL 1D)",
+  "F(e)": "underlying_price експірації e з книги",
+  "dte(e)": "дні до 08:00 UTC дня e, дробові",
+  "iv(e)": "середнє mark_iv колла і пута на страйку, найближчому до F(e)",
+  "vrp(e)": "iv(e) - rv_ref, пункти",
+  "vrp_pk(e)": "iv(e) - rv_pk, пункти; друга перевірка дорожнечі (Vine [4]: VRP чутлива до оцінювача)",
+  "em(e)": "S * iv(e)/100 * sqrt(dte(e)/365), $ (1 сигма)",
+  "term": "iv(експірація з dte, найближчим до 30) - iv(найближчим до 7); >0 контанго",
+  "rr25(e)": "mark_iv колла з delta≈+0.25 - mark_iv пута з delta≈-0.25",
+  "delta(leg)": "форвардна дельта Блека з mark_iv, F(e), r=0; для обраних ніг звірити з ticker.greeks.delta, розбіжність >0.05 → брати ticker",
+  "ema20": "EMA20 денних закриттів PERPETUAL",
+  "z10": "ln(S / close 10 закритих днів тому) / (dvol/100 * sqrt(10/365))",
+  "trend": "up якщо z10>=1 і S>ema20; down якщо z10<=-1 і S<ema20; інакше range (derived)",
+  "move24": "|ln(S / S 24 год тому)| / (dvol/100 * sqrt(1/365)), свічки 1H",
+  "oi_share(e)": "100 * OI експірації / весь OI опціонів валюти",
+  "max_pain(e)": "страйк із мінімальною сумою виплат OI*max(0, intrinsic) по всіх опціонах e — лише довідка, у правилах v1.1 не використовується",
+  "events(e)": "рішення ФРС, CPI, NFP між зараз і 08:00 UTC дня e (як events_before у s13_setups.json)",
+  "fuel": "поле code = '9b' / '9c' у data/skew.json signals_now[] і data/night.json night_monitor.signals[]; інакше none",
+  "spread_pct(leg)": "100 * (ask - bid) / mid",
+  "credit_w": "чиста премія / ширина спреду (для кондора — сума премій / ширше крило)",
+  "debit_w": "чистий дебет / ширина спреду",
+  "max_loss_min": "максимальний збиток на мінімальний контракт, $ з комісіями"
+ },
+ "regimes": [
+  {
+   "id": "no_data",
+   "order": 0,
+   "name": "Немає даних",
+   "when": "немає S, dvol, книги або свічок",
+   "structures": [],
+   "action": "угод немає; sources ok:false"
+  },
+  {
+   "id": "weekend",
+   "order": 1,
+   "name": "Вихідні",
+   "when": "weekday_utc in (Sat, Sun)",
+   "structures": [],
+   "action": "лише ведення відкритих"
+  },
+  {
+   "id": "shock",
+   "order": 2,
+   "name": "Шок",
+   "when": "move24 >= 2.5 or dvol_chg24 >= 5 or term <= -5",
+   "structures": [],
+   "action": "сьогодні нових угод немає, лише ведення",
+   "evidence": [
+    "Johnson 2017",
+    "Block Scholes (епізод)"
+   ]
+  },
+  {
+   "id": "rich",
+   "order": 3,
+   "name": "Дорога волатильність",
+   "when": "vrp(e*) >= 4 and vrp_pk(e*) >= 0, e* з вікна 7–14",
+   "structures": [
+    "cl-condor",
+    "cl-put-credit",
+    "cl-call-credit"
+   ],
+   "action": "якщо кожна експірація 7–14 містить подію → regime 'event', угод немає; інакше range → cl-condor; up → cl-put-credit; down → cl-call-credit",
+   "evidence": [
+    "Almeida et al. 2024",
+    "Carr & Wu 2009",
+    "Vine (оцінювачі RV)"
+   ]
+  },
+  {
+   "id": "event",
+   "order": "3a",
+   "name": "Подія в усьому вікні продажу",
+   "when": "rich, але кожна експірація з dte 7–14 має len(events(e))>0",
+   "structures": [],
+   "action": "угод немає (cl-event-condor вимкнено у v1.1)"
+  },
+  {
+   "id": "cheap",
+   "order": 4,
+   "name": "Дешева волатильність",
+   "when": "vrp(e*) <= 0, e* з вікна 14–30",
+   "structures": [
+    "cl-debit-vertical"
+   ],
+   "action": "up/down → cl-debit-vertical за трендом; range → угод немає",
+   "evidence": [
+    "Israelov & Nielsen 2015"
+   ]
+  },
+  {
+   "id": "fair",
+   "order": 5,
+   "name": "Справедлива волатильність",
+   "when": "інакше (0 < vrp < 4, або vrp >= 4 при vrp_pk < 0)",
+   "structures": [
+    "cl-debit-vertical"
+   ],
+   "action": "up/down → cl-debit-vertical за трендом; range → угод немає",
+   "grade_cap": "B"
+  }
+ ],
+ "structures": [
+  {
+   "id": "cl-condor",
+   "name": "Залізний кондор",
+   "family": "short_premium",
+   "enabled": true,
+   "when": "regime == 'rich' and trend == 'range'",
+   "legs_template": [
+    {
+     "side": "buy",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_put_long",
+     "expiry": "e"
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_put_short",
+     "expiry": "e"
+    },
+    {
+     "side": "sell",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_call_short",
+     "expiry": "e"
+    },
+    {
+     "side": "buy",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_call_long",
+     "expiry": "e"
+    }
+   ],
+   "strike_rule": {
+    "short": "|delta| = 0.16 з обох боків; якщо |rr25| >= 4 — дорожча сторона 0.20, дешевша 0.12",
+    "long": "на 0.3*em(e) далі від короткої, мінімум 1 крок страйків",
+    "price_filter": "credit_w >= 0.5 * (|delta_put_short| + |delta_call_short|)"
+   },
+   "expiry_rule": {
+    "dte_min": 7,
+    "dte_max": 14,
+    "target": 10,
+    "prefer": "до події, якщо подія ближче; далі найбільший oi_share; dte>=3 для всіх проданих ніг"
+   },
+   "exit_rules": [
+    {
+     "id": "tp50",
+     "kind": "take_profit",
+     "rule": "cost_to_close <= 0.5 * credit",
+     "action": "закрити все"
+    },
+    {
+     "id": "stop_cost",
+     "kind": "stop",
+     "rule": "cost_to_close >= 2 * credit",
+     "action": "закрити все"
+    },
+    {
+     "id": "stop_delta",
+     "kind": "stop",
+     "rule": "будь-яка коротка нога |delta| >= 0.40",
+     "action": "закрити все"
+    },
+    {
+     "id": "stop_touch",
+     "kind": "stop",
+     "rule": "1H-свічка з минулої перевірки закрилась за будь-яким коротким страйком",
+     "action": "закрити все"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "остання перевірка перед 08:00 UTC експірації",
+     "action": "закрити все"
+    }
+   ],
+   "max_risk_pct": 1.0,
+   "max_loss": "ширше крило - сума премій",
+   "grade_cap": null,
+   "evidence": [
+    "Almeida et al. 2024",
+    "Bondarenko 2019",
+    "Alexander et al. 2023",
+    "tastylive 50% (практика, не доказ)"
+   ],
+   "grade_cap_eth": "B"
+  },
+  {
+   "id": "cl-put-credit",
+   "name": "Кредитний пут-спред (bull put) під висхідним трендом",
+   "family": "short_premium",
+   "enabled": true,
+   "when": "regime == 'rich' and trend == 'up' and fuel != '9c'",
+   "legs_template": [
+    {
+     "side": "sell",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_short",
+     "expiry": "e"
+    },
+    {
+     "side": "buy",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_long",
+     "expiry": "e"
+    }
+   ],
+   "strike_rule": {
+    "short": "delta = -0.25 (діапазон -0.20…-0.30)",
+    "long": "на 0.3*em(e) нижче короткої, мінімум 1 крок",
+    "price_filter": "credit_w >= 0.5 * |delta_short|"
+   },
+   "expiry_rule": {
+    "dte_min": 7,
+    "dte_max": 14,
+    "target": 10,
+    "prefer": "до події; далі найбільший oi_share"
+   },
+   "exit_rules": [
+    {
+     "id": "tp50",
+     "kind": "take_profit",
+     "rule": "cost_to_close <= 0.5 * credit",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_cost",
+     "kind": "stop",
+     "rule": "cost_to_close >= 2 * credit",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_delta",
+     "kind": "stop",
+     "rule": "|delta_short| >= 0.40",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_touch",
+     "kind": "stop",
+     "rule": "1H-свічка закрилась нижче K_short",
+     "action": "закрити"
+    },
+    {
+     "id": "trend_break",
+     "kind": "stop",
+     "rule": "z10 < 0",
+     "action": "закрити"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "остання перевірка перед експірацією",
+     "action": "закрити"
+    }
+   ],
+   "max_risk_pct": 1.0,
+   "max_loss": "ширина - премія",
+   "grade_cap": null,
+   "evidence": [
+    "Carr & Wu 2009",
+    "Almeida et al. 2024",
+    "tastylive 50% (практика, не доказ)"
+   ],
+   "grade_cap_eth": "B"
+  },
+  {
+   "id": "cl-call-credit",
+   "name": "Кредитний колл-спред (bear call) під низхідним трендом",
+   "family": "short_premium",
+   "enabled": true,
+   "when": "regime == 'rich' and trend == 'down' and fuel != '9b'",
+   "legs_template": [
+    {
+     "side": "sell",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_short",
+     "expiry": "e"
+    },
+    {
+     "side": "buy",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_long",
+     "expiry": "e"
+    }
+   ],
+   "strike_rule": {
+    "short": "delta = +0.25 (діапазон 0.20…0.30)",
+    "long": "на 0.3*em(e) вище короткої, мінімум 1 крок",
+    "price_filter": "credit_w >= 0.5 * |delta_short|"
+   },
+   "expiry_rule": {
+    "dte_min": 7,
+    "dte_max": 14,
+    "target": 10,
+    "prefer": "до події; далі найбільший oi_share"
+   },
+   "exit_rules": [
+    {
+     "id": "tp50",
+     "kind": "take_profit",
+     "rule": "cost_to_close <= 0.5 * credit",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_cost",
+     "kind": "stop",
+     "rule": "cost_to_close >= 2 * credit",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_delta",
+     "kind": "stop",
+     "rule": "delta_short >= 0.40",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_touch",
+     "kind": "stop",
+     "rule": "1H-свічка закрилась вище K_short",
+     "action": "закрити"
+    },
+    {
+     "id": "trend_break",
+     "kind": "stop",
+     "rule": "z10 > 0",
+     "action": "закрити"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "остання перевірка перед експірацією",
+     "action": "закрити"
+    }
+   ],
+   "max_risk_pct": 1.0,
+   "max_loss": "ширина - премія",
+   "grade_cap": null,
+   "evidence": [
+    "Carr & Wu 2009",
+    "Hou et al. 2020 (стрибки вгору теж)"
+   ],
+   "grade_cap_eth": "B"
+  },
+  {
+   "id": "cl-event-condor",
+   "name": "Подієвий кондор (продаж премії ФРС/CPI/NFP)",
+   "family": "short_premium",
+   "enabled": false,
+   "disabled_reason": "вимкнено у v1.1: подієва премія в крипті підтверджена лише окремими епізодами (CryptoSlate — один знімок, Block Scholes — один епізод ETF); окрема гілка ускладнює рутину. Повернути може лише власник.",
+   "when": "ніколи (вимкнено)",
+   "legs_template": [
+    {
+     "side": "buy",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_put_long",
+     "expiry": "e_after_event"
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "qty": 1,
+     "strike": "K_put_short",
+     "expiry": "e_after_event"
+    },
+    {
+     "side": "sell",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_call_short",
+     "expiry": "e_after_event"
+    },
+    {
+     "side": "buy",
+     "type": "call",
+     "qty": 1,
+     "strike": "K_call_long",
+     "expiry": "e_after_event"
+    }
+   ],
+   "strike_rule": {
+    "short": "|delta| 0.10–0.12 і поза S ± 1.0*em(e)",
+    "long": "на 0.3*em(e) далі, мінімум 1 крок",
+    "price_filter": "credit_w >= 0.5 * (|delta_put_short| + |delta_call_short|)"
+   },
+   "expiry_rule": {
+    "dte_min": 3,
+    "dte_max": 10,
+    "target": "перша експірація після події",
+    "prefer": "найближча після події з dte>=3"
+   },
+   "exit_rules": [
+    {
+     "id": "event_exit",
+     "kind": "event",
+     "rule": "перша перевірка після оголошення події",
+     "action": "закрити все"
+    },
+    {
+     "id": "tp50",
+     "kind": "take_profit",
+     "rule": "cost_to_close <= 0.5 * credit",
+     "action": "закрити все"
+    },
+    {
+     "id": "stop_cost",
+     "kind": "stop",
+     "rule": "cost_to_close >= 2 * credit",
+     "action": "закрити все"
+    },
+    {
+     "id": "stop_delta",
+     "kind": "stop",
+     "rule": "будь-яка коротка нога |delta| >= 0.40",
+     "action": "закрити все"
+    }
+   ],
+   "max_risk_pct": 0.5,
+   "max_loss": "ширше крило - сума премій",
+   "grade_cap": "B",
+   "evidence": [
+    "Dubinsky et al. 2019",
+    "CryptoSlate (премія тижня ФРС)",
+    "Block Scholes"
+   ]
+  },
+  {
+   "id": "cl-debit-vertical",
+   "name": "Дебетовий спред за трендом (bull call / bear put)",
+   "family": "long_premium",
+   "enabled": true,
+   "when": "regime in ('cheap', 'fair') and trend in ('up', 'down')",
+   "legs_template": [
+    {
+     "side": "buy",
+     "type": "call_if_up_else_put",
+     "qty": 1,
+     "strike": "K_long",
+     "expiry": "e"
+    },
+    {
+     "side": "sell",
+     "type": "call_if_up_else_put",
+     "qty": 1,
+     "strike": "K_short",
+     "expiry": "e"
+    }
+   ],
+   "strike_rule": {
+    "long": "|delta| = 0.50 (0.45–0.55)",
+    "short": "|delta| = 0.25, той самий тип і експірація",
+    "price_filter": "debit_w <= 0.50"
+   },
+   "expiry_rule": {
+    "dte_min": 14,
+    "dte_max": 30,
+    "target": 21,
+    "prefer": "найбільший oi_share"
+   },
+   "exit_rules": [
+    {
+     "id": "tp",
+     "kind": "take_profit",
+     "rule": "value >= 2 * debit or value >= 0.8 * width",
+     "action": "закрити"
+    },
+    {
+     "id": "stop_value",
+     "kind": "stop",
+     "rule": "value <= 0.5 * debit",
+     "action": "закрити"
+    },
+    {
+     "id": "trend_break",
+     "kind": "stop",
+     "rule": "z10 змінив знак або денне закриття за ema20 проти позиції",
+     "action": "закрити"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "dte <= dte_entry/3 and pnl <= 0",
+     "action": "закрити"
+    }
+   ],
+   "max_risk_pct": 0.75,
+   "max_loss": "дебет",
+   "grade_cap": null,
+   "evidence": [
+    "Israelov & Nielsen 2015 (голі опціони дорогі; спред зменшує вегу)",
+    "продовження тренду — derived, без джерела; перевіряти статистикою"
+   ]
+  },
+  {
+   "id": "cl-calendar",
+   "name": "Календар ATM",
+   "family": "long_premium",
+   "enabled": false,
+   "disabled_reason": "вимкнено у v1.1: календар продає ближню ATM-гаму в режимі cheap, коли реалізована вища за IV, — суперечить логіці VRP; скрипт календар не рахує.",
+   "when": "ніколи (вимкнено)",
+   "legs_template": [
+    {
+     "side": "sell",
+     "type": "call_or_put_tighter_spread",
+     "qty": 1,
+     "strike": "K_atm",
+     "expiry": "e_front"
+    },
+    {
+     "side": "buy",
+     "type": "call_or_put_tighter_spread",
+     "qty": 1,
+     "strike": "K_atm",
+     "expiry": "e_back"
+    }
+   ],
+   "strike_rule": {
+    "strike": "страйк, найближчий до F(e_front)",
+    "price_filter": "debit <= 1.2 * ціна ближньої ноги (derived)"
+   },
+   "expiry_rule": {
+    "front_dte": [
+     5,
+     10
+    ],
+    "back_dte": [
+     25,
+     40
+    ],
+    "target": "7 / 30"
+   },
+   "exit_rules": [
+    {
+     "id": "tp25",
+     "kind": "take_profit",
+     "rule": "pnl >= 0.25 * debit",
+     "action": "закрити обидві"
+    },
+    {
+     "id": "stop40",
+     "kind": "stop",
+     "rule": "pnl <= -0.40 * debit",
+     "action": "закрити обидві"
+    },
+    {
+     "id": "stop_move",
+     "kind": "stop",
+     "rule": "|S - K_atm| >= em(e_front) на вході",
+     "action": "закрити обидві"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "остання перевірка перед експірацією e_front",
+     "action": "закрити обидві"
+    }
+   ],
+   "max_risk_pct": 0.5,
+   "max_loss": "дебет (наближено)",
+   "grade_cap": "B",
+   "evidence": [
+    "Johnson 2017 (крива строків)"
+   ]
+  },
+  {
+   "id": "cl-bwb",
+   "name": "Батерфляй зі зламаним крилом (експеримент)",
+   "family": "experimental",
+   "enabled": false,
+   "disabled_reason": "вимкнено у v1.1: центр на max pain, доказу пінінгу в BTC немає (CryptoQuant: чотири останні експірації промахнулись на 6–9%); три ноги з різною кількістю скрипт не рахує.",
+   "when": "ніколи (вимкнено)",
+   "legs_template": [
+    {
+     "side": "buy",
+     "type": "put_or_call_rich_side",
+     "qty": 1,
+     "strike": "K_center + w (пут) / K_center - w (колл)",
+     "expiry": "e"
+    },
+    {
+     "side": "sell",
+     "type": "put_or_call_rich_side",
+     "qty": 2,
+     "strike": "K_center",
+     "expiry": "e"
+    },
+    {
+     "side": "buy",
+     "type": "put_or_call_rich_side",
+     "qty": 1,
+     "strike": "K_center - 2w (пут) / K_center + 2w (колл)",
+     "expiry": "e"
+    }
+   ],
+   "strike_rule": {
+    "center": "max_pain(e), якщо |max_pain - F| <= 0.5*em(e); інакше ATM",
+    "w": "крок страйків, найближчий до 0.25*em(e)",
+    "price_filter": "кредит, або дебет <= 0.10*w"
+   },
+   "expiry_rule": {
+    "dte_min": 3,
+    "dte_max": 7,
+    "target": "велика п'ятнична експірація",
+    "prefer": "найбільший oi_share"
+   },
+   "exit_rules": [
+    {
+     "id": "tp",
+     "kind": "take_profit",
+     "rule": "pnl >= 0.25 * (w + credit)",
+     "action": "закрити"
+    },
+    {
+     "id": "stop",
+     "kind": "stop",
+     "rule": "pnl <= -0.5 * max_loss or ціна за широким крилом",
+     "action": "закрити"
+    },
+    {
+     "id": "time",
+     "kind": "time",
+     "rule": "остання перевірка перед експірацією",
+     "action": "закрити"
+    }
+   ],
+   "max_risk_pct": 0.5,
+   "max_loss": "w - кредит (або w + дебет)",
+   "grade_cap": "C",
+   "promotion_rule": "стеля C знімається після >=20 закритих угод із expectancy_r >= 0 і лише рішенням власника",
+   "evidence": [
+    "Ni, Pearson, Poteshman 2005",
+    "CryptoQuant max pain (слабкий доказ)"
+   ]
+  }
+ ],
+ "no_trade": [
+  {
+   "id": "nt-data",
+   "rule": "немає S, dvol, книги або свічок",
+   "why": "без даних не вгадуємо"
+  },
+  {
+   "id": "nt-weekend",
+   "rule": "субота або неділя UTC — нових позицій немає",
+   "why": "тонка ліквідність, шоки вихідних"
+  },
+  {
+   "id": "nt-shock",
+   "rule": "move24 >= 2.5 or dvol_chg24 >= 5 or term <= -5",
+   "why": "реалізована обганяє IV"
+  },
+  {
+   "id": "nt-vrp",
+   "rule": "short_premium при vrp(e*) < 4 або vrp_pk(e*) < 0",
+   "why": "премія не покриває рух (з урахуванням оцінювача RV)"
+  },
+  {
+   "id": "nt-daily",
+   "rule": "будь-яка продана нога з dte < 3",
+   "why": "стрибки і гама"
+  },
+  {
+   "id": "nt-event-leg",
+   "rule": "short_premium (кредитні спреди, кондор): подія (ФРС/CPI/NFP) до експірації будь-якої проданої ноги",
+   "why": "ризик події не оплачено; доказу подієвої премії в крипті немає",
+   "applies_to": "short_premium",
+   "debit_note": "cl-debit-vertical: не заборона, а −1 бал за подію всередині (grading)"
+  },
+  {
+   "id": "nt-liq",
+   "rule": "будь-яка нога bid == 0 or spread_pct > 15",
+   "why": "премія за неліквідність"
+  },
+  {
+   "id": "nt-cost",
+   "rule": "не пройдено price_filter структури",
+   "why": "витрати з'їдають перевагу"
+  },
+  {
+   "id": "nt-fuel",
+   "rule": "fuel == '9b' і продаємо колл-бік; fuel == '9c' і продаємо пут-бік",
+   "why": "паливо сквізу проти проданої сторони"
+  },
+  {
+   "id": "nt-slot",
+   "rule": "уже відкрито short_premium у BTC або ETH",
+   "why": "одна ставка на волатильність крипти"
+  },
+  {
+   "id": "nt-overlap",
+   "rule": "у методу вже 2 відкриті конструкції",
+   "why": "ліміт портфеля"
+  },
+  {
+   "id": "nt-dec",
+   "rule": "15–31 грудня: стеля B (не заборона)",
+   "why": "тонкі свята"
+  }
+ ],
+ "sizing": {
+  "risk_pct_by_grade": {
+   "A": 1.0,
+   "B": 0.5
+  },
+  "hard_cap_pct": 2.0,
+  "contracts": "n = floor(equity * min(risk_pct, max_risk_pct)/100 / max_loss_min) мінімальних контрактів",
+  "infeasible": "n == 0 → status 'infeasible' у ledger: у статистику методу в R, у капітал ні (PROMPT 5.7)",
+  "ivp_high": "ivp365 >= 90 → розмір * 0.5 і стеля B",
+  "portfolio": "не більше 1 short_premium (кондор або кредитний спред) на BTC+ETH разом; не більше 2 конструкцій методу; сумарний відкритий ризик <= 3%",
+  "reality_check_2026_12_01": "max_loss_min: BTC кредитний спред $1000 ≈ $87, дебетовий 25DEC ≈ $147–184; ETH кредитний $50 ≈ $44 → при equity $500 майже все infeasible; 02.12.2026 повторно: BTC put 57000/56000 11DEC max_loss_min $86, ETH call 1750/1800 $42",
+  "eth_short_premium": "продаж премії в ETH → стеля B (0.5%): за Vine перевага в ETH у 2024–26 зникла"
+ },
+ "grading": {
+  "parts_short_premium": {
+   "vrp": "vrp>=8 → 3; 4–8 → 2; 2–4 → 1",
+   "price_regime": "кондор: |z10|<=0.5 → 2, <=1 → 1; спреди: |z10|>=1.5 → 2, >=1 → 1",
+   "skew": "продаємо дорожчу сторону за знаком rr25 → 1",
+   "term": "term >= 1 → 1",
+   "liquidity": "усі ноги spread_pct <= 8 → 1",
+   "events": "жодної події до експірації → 1 (з подією продажу немає: nt-event-leg)",
+   "price": "credit_w >= 0.6*|delta_short| (для кондора сума дельт) → 1"
+  },
+  "parts_long_premium": {
+   "vrp": "vrp<=-3 → 2; vrp<=0 → 1",
+   "price_regime": "дебет: |z10|>=1.5 → 2, >=1 → 1",
+   "skew": "купуємо дешевшу сторону → 1",
+   "term": "term>=0 → 1",
+   "liquidity": "усі ноги spread_pct <= 8 → 1",
+   "events": "жодної події до експірації → 1; подія всередині → −1 (nt-event-leg дебет не забороняє)",
+   "price": "debit_w <= 0.40 → 1"
+  },
+  "thresholds": {
+   "A": 8,
+   "B": 6,
+   "C": 4,
+   "publish_min": 4
+  },
+  "caps": [
+   "regime fair <= B",
+   "ivp365 >= 90 <= B",
+   "15–31.12 <= B",
+   "short_premium в ETH <= B",
+   "уроки stats.json (PROMPT 5.9): -1 літера при n>=10 і expectancy_r<0"
+  ]
+ },
+ "record_fields": {
+  "trade": [
+   "id",
+   "date",
+   "asset",
+   "regime",
+   "structure",
+   "grade",
+   "score",
+   "expiry",
+   "dte_entry",
+   "legs[{instrument, side, qty, bid, ask, fill, iv, delta}]",
+   "credit_or_debit_usd",
+   "max_loss_usd",
+   "max_profit_usd",
+   "breakevens",
+   "inputs{S, dvol, ivp365, rv10, rv30, rv_pk, vrp, vrp_pk, term, rr25, z10, events}",
+   "status",
+   "exit_date",
+   "exit_reason",
+   "pnl_usd",
+   "r",
+   "days_held",
+   "mae_r",
+   "hold_to_expiry_r",
+   "fees_usd"
+  ],
+  "exit_reason_enum": [
+   "tp",
+   "stop_cost",
+   "stop_delta",
+   "stop_touch",
+   "trend_break",
+   "time",
+   "expiry"
+  ],
+  "daily": [
+   "date",
+   "asset",
+   "regime",
+   "chosen_expiry",
+   "vrp",
+   "vrp_pk",
+   "ivp365",
+   "term",
+   "rr25",
+   "trend",
+   "no_trade_reason"
+  ],
+  "expiry_check": [
+   "expiry",
+   "asset",
+   "S_entry",
+   "em_entry",
+   "settlement",
+   "in_1sigma"
+  ],
+  "evaluation": "висновки лише після >=30 закритих; головна метрика expectancy_r з довірчим інтервалом; порівняти r з hold_to_expiry_r; результат по режимах; частка in_1sigma проти 0.68; дебетові вертикалі окремо: при n>=30 і expectancy_r<0 власник вимикає гілку"
+ },
+ "routine_order": [
+  "python3 scripts/claude_desk.py BTC і ETH (~1–2 с кожен)",
+  "ведення відкритих угод методу: стоп → прибуток → час; ціна виходу — поточні котирування ticker, не момент торкання",
+  "BTC, потім ETH: режим → експірація → страйки (credit_vertical / condor / debit_vertical зі скрипта) → фільтри no_trade → бали → розмір",
+  "звірити обрані ноги через ticker (delta, bid/ask)",
+  "записати trade / daily / expiry_check; «угод немає» з причиною — нормальний результат",
+  "брак часу → лише ведення відкритих"
+ ],
+ "output_template": {
+  "_note": "чернетка; у desk_day.v1 поля для цього методу ще немає — підключення окремим кроком за рішенням власника",
+  "claude": {
+   "btc": {
+    "regime": "rich|cheap|fair|event|shock|weekend|no_data",
+    "metrics": {
+     "dvol": null,
+     "ivp365": null,
+     "rv_ref": null,
+     "rv_pk": null,
+     "vrp": null,
+     "vrp_pk": null,
+     "term": null,
+     "rr25": null,
+     "z10": null,
+     "trend": null
+    },
+    "expiry": null,
+    "setup": null,
+    "why": "≤280 симв., своїми словами"
+   },
+   "eth": {
+    "regime": null,
+    "metrics": {},
+    "expiry": null,
+    "setup": null,
+    "why": null
+   },
+   "setup_shape": {
+    "id": "cl-…",
+    "grade": "A|B|C",
+    "score": 0,
+    "status": "active|watch|infeasible|none",
+    "legs": [],
+    "credit_or_debit_usd": null,
+    "max_loss_min_usd": null,
+    "exit_plan": "одне речення"
+   }
+  }
+ },
+ "changelog": [
+  "1.1 (02.12.2026, скептична ревізія): rich вимагає ще vrp_pk >= 0 (Паркінсон, Vine [4]); ETH-продаж премії стеля B; cl-event-condor, cl-calendar, cl-bwb вимкнено (enabled:false); fair більше не продає премію; cheap лише за vrp <= 0 (без ivp365 <= 15); stop_touch = закриття 1H-свічки; вихід лише за котируваннями моменту перевірки; додано condor() у скрипт."
+ ]
+}

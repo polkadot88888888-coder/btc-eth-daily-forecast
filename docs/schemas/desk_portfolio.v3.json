@@ -1,0 +1,568 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://desk.local/schemas/desk_portfolio.v3.json",
+ "title": "data/desk/portfolio.json — паперовий рахунок 500$ → 5M (docs/board-v3-spec.md §6)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "updated",
+  "mode",
+  "currency",
+  "start_date",
+  "start_equity",
+  "target_equity",
+  "rules",
+  "rules_changes",
+  "equity",
+  "progress",
+  "milestones",
+  "pace",
+  "realism",
+  "open",
+  "ledger",
+  "equity_curve",
+  "halts"
+ ],
+ "properties": {
+  "schema": {
+   "const": "desk_portfolio/v3"
+  },
+  "updated": {
+   "$ref": "desk_day.v3.json#/$defs/ts"
+  },
+  "mode": {
+   "const": "paper"
+  },
+  "currency": {
+   "const": "USD"
+  },
+  "start_date": {
+   "$ref": "desk_day.v3.json#/$defs/date"
+  },
+  "start_equity": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "target_equity": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "rules": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "risk_per_trade_pct",
+    "risk_per_trade_max_pct",
+    "daily_loss_stop_pct",
+    "max_open_risk_pct",
+    "max_leverage",
+    "max_trades_per_day",
+    "allowed_grades",
+    "instruments",
+    "naked_short_options",
+    "partials",
+    "breakeven",
+    "fees",
+    "slippage_pct",
+    "fill_model",
+    "same_candle",
+    "pause_rule"
+   ],
+   "properties": {
+    "risk_per_trade_pct": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "A",
+      "B"
+     ],
+     "properties": {
+      "A": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      },
+      "B": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      },
+      "C": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "risk_per_trade_max_pct": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 2
+    },
+    "daily_loss_stop_pct": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 10
+    },
+    "max_open_risk_pct": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 6
+    },
+    "max_leverage": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "max_trades_per_day": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "allowed_grades": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    },
+    "instruments": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "perp",
+       "option_long",
+       "option_spread",
+       "option_multi"
+      ]
+     }
+    },
+    "naked_short_options": {
+     "const": false
+    },
+    "partials": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "close_pct"
+      ],
+      "properties": {
+       "at": {
+        "enum": [
+         "tp1",
+         "tp2",
+         "tp3"
+        ]
+       },
+       "close_pct": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 100
+       }
+      }
+     }
+    },
+    "breakeven": {
+     "$ref": "desk_day.v3.json#/$defs/text"
+    },
+    "fees": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "perp_taker_pct"
+     ],
+     "properties": {
+      "perp_taker_pct": {
+       "type": "number",
+       "minimum": 0
+      },
+      "option_pct_of_underlying": {
+       "type": "number",
+       "minimum": 0
+      },
+      "option_cap_pct_of_premium": {
+       "type": "number",
+       "minimum": 0
+      }
+     }
+    },
+    "slippage_pct": {
+     "type": "number",
+     "minimum": 0
+    },
+    "fill_model": {
+     "const": "touch_5m"
+    },
+    "same_candle": {
+     "const": "stop_first"
+    },
+    "pause_rule": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "drawdown_pct",
+      "days"
+     ],
+     "properties": {
+      "drawdown_pct": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "days": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "rules_changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "date",
+     "change",
+     "why"
+    ],
+    "properties": {
+     "date": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "change": {
+      "$ref": "desk_day.v3.json#/$defs/text"
+     },
+     "why": {
+      "$ref": "desk_day.v3.json#/$defs/text"
+     }
+    }
+   }
+  },
+  "equity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "now",
+    "peak",
+    "open_risk_usd",
+    "return_total_pct",
+    "multiple",
+    "max_drawdown_pct",
+    "drawdown_now_pct"
+   ],
+   "properties": {
+    "now": {
+     "type": "number",
+     "minimum": 0
+    },
+    "peak": {
+     "type": "number",
+     "minimum": 0
+    },
+    "open_risk_usd": {
+     "type": "number",
+     "minimum": 0
+    },
+    "return_total_pct": {
+     "type": "number",
+     "minimum": -100
+    },
+    "multiple": {
+     "type": "number",
+     "minimum": 0
+    },
+    "max_drawdown_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "drawdown_now_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    }
+   }
+  },
+  "progress": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "log_pct",
+    "next_milestone"
+   ],
+   "properties": {
+    "log_pct": {
+     "type": "number",
+     "minimum": -100,
+     "maximum": 100
+    },
+    "next_milestone": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   }
+  },
+  "milestones": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "equity",
+     "reached"
+    ],
+    "properties": {
+     "equity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "reached": {
+      "anyOf": [
+       {
+        "$ref": "desk_day.v3.json#/$defs/date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "pace": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "days_elapsed",
+    "actual_daily_pct",
+    "required",
+    "expectancy_r",
+    "trades_needed",
+    "eta_years"
+   ],
+   "properties": {
+    "days_elapsed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "actual_daily_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "required": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "years",
+       "daily_pct",
+       "monthly_pct"
+      ],
+      "properties": {
+       "years": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "daily_pct": {
+        "type": "number"
+       },
+       "monthly_pct": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "expectancy_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "trades_needed": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "eta_years": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   }
+  },
+  "realism": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "text",
+    "mc",
+    "min_size_note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "unrealistic",
+      "very_unlikely",
+      "unlikely",
+      "possible"
+     ]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 420
+    },
+    "mc": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "runs",
+      "trades",
+      "p_ruin",
+      "p_reach",
+      "median_multiple",
+      "basis"
+     ],
+     "properties": {
+      "runs": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "trades": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "p_ruin": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1
+      },
+      "p_reach": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "equity",
+         "p"
+        ],
+        "properties": {
+         "equity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "p": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        }
+       }
+      },
+      "median_multiple": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "basis": {
+       "$ref": "desk_day.v3.json#/$defs/text"
+      }
+     }
+    },
+    "min_size_note": {
+     "$ref": "desk_day.v3.json#/$defs/text"
+    }
+   }
+  },
+  "open": {
+   "type": "array",
+   "items": {
+    "$ref": "desk_day.v3.json#/$defs/paper_trade"
+   }
+  },
+  "ledger": {
+   "type": "array",
+   "items": {
+    "$ref": "desk_day.v3.json#/$defs/paper_trade"
+   }
+  },
+  "equity_curve": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "date",
+     "equity",
+     "drawdown_pct"
+    ],
+    "properties": {
+     "date": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "equity": {
+      "type": "number",
+      "minimum": 0
+     },
+     "drawdown_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   }
+  },
+  "halts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from",
+     "to",
+     "reason"
+    ],
+    "properties": {
+     "from": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "to": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "reason": {
+      "$ref": "desk_day.v3.json#/$defs/text"
+     }
+    }
+   }
+  }
+ }
+}

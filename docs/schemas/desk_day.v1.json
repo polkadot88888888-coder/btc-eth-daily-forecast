@@ -1,0 +1,2177 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://desk.local/schemas/desk_day.v1.json",
+ "title": "data/desk/<YYYY-MM-DD>.json — щоденний файл табло v2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "date",
+  "generated_at",
+  "summary",
+  "night_monitor",
+  "cme_gap",
+  "options",
+  "polymarket",
+  "levels",
+  "skew_index",
+  "methodologies",
+  "picks",
+  "paper_trades"
+ ],
+ "properties": {
+  "schema": {
+   "const": "desk_day/v1"
+  },
+  "date": {
+   "$ref": "#/$defs/date"
+  },
+  "generated_at": {
+   "$ref": "#/$defs/ts"
+  },
+  "summary": {
+   "$ref": "#/$defs/summary"
+  },
+  "night_monitor": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/night_monitor"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "cme_gap": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/cme_gap"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "options": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/options"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "polymarket": {
+   "type": "array",
+   "maxItems": 8,
+   "items": {
+    "$ref": "#/$defs/pm_market"
+   }
+  },
+  "levels": {
+   "$ref": "#/$defs/levels"
+  },
+  "skew_index": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/skew_index"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "methodologies": {
+   "$ref": "#/$defs/methodologies"
+  },
+  "picks": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/pick"
+   }
+  },
+  "paper_trades": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/paper_trade"
+   }
+  },
+  "forecasts": {
+   "$ref": "#/$defs/forecasts"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/source"
+   }
+  }
+ },
+ "$defs": {
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "ts": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?Z$"
+  },
+  "ts_or_null": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ts"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "price": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "price_or_null": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/price"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "num_or_null": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "prob": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "text": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 280
+  },
+  "text_or_null": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/text"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "short": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 90
+  },
+  "method": {
+   "enum": [
+    "savage",
+    "doubletop",
+    "s13"
+   ]
+  },
+  "asset": {
+   "enum": [
+    "BTC",
+    "ETH"
+   ]
+  },
+  "side": {
+   "enum": [
+    "long",
+    "short",
+    "neutral"
+   ]
+  },
+  "grade": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    null
+   ]
+  },
+  "setup_status": {
+   "enum": [
+    "active",
+    "watch",
+    "none",
+    "cancelled",
+    "observe"
+   ]
+  },
+  "bias": {
+   "enum": [
+    "long_only",
+    "long_bias",
+    "neutral",
+    "short_bias",
+    "short_only",
+    "stand_aside"
+   ]
+  },
+  "regime": {
+   "enum": [
+    "trend_up",
+    "trend_down",
+    "range",
+    "mixed"
+   ]
+  },
+  "expiry_code": {
+   "type": "string",
+   "pattern": "^\\d{1,2}[A-Z]{3}\\d{2}$"
+  },
+  "zone": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lo",
+    "hi"
+   ],
+   "properties": {
+    "lo": {
+     "$ref": "#/$defs/price"
+    },
+    "hi": {
+     "$ref": "#/$defs/price"
+    }
+   }
+  },
+  "zone_or_null": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/zone"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "targets": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "$ref": "#/$defs/price"
+   }
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mood",
+    "dir",
+    "headline"
+   ],
+   "properties": {
+    "mood": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "dir": {
+     "enum": [
+      "up",
+      "down",
+      "flat"
+     ]
+    },
+    "headline": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 160
+    },
+    "tldr": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   }
+  },
+  "nm_metric": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key",
+    "label",
+    "value",
+    "unit",
+    "threshold",
+    "triggered"
+   ],
+   "properties": {
+    "key": {
+     "enum": [
+      "price_move",
+      "liq_4h",
+      "oi_4h",
+      "funding",
+      "cvd_4h",
+      "dvol",
+      "dvol_4h",
+      "blocks"
+     ]
+    },
+    "label": {
+     "$ref": "#/$defs/short"
+    },
+    "value": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 8
+    },
+    "threshold": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "triggered": {
+     "type": "boolean"
+    },
+    "detail": {
+     "$ref": "#/$defs/text_or_null"
+    }
+   }
+  },
+  "night_monitor": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "window",
+    "checked_at",
+    "metrics",
+    "blocks",
+    "signals",
+    "alarms_count",
+    "verdict"
+   ],
+   "properties": {
+    "window": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from_utc",
+      "to_utc",
+      "label"
+     ],
+     "properties": {
+      "from_utc": {
+       "$ref": "#/$defs/ts"
+      },
+      "to_utc": {
+       "$ref": "#/$defs/ts"
+      },
+      "label": {
+       "$ref": "#/$defs/short"
+      }
+     }
+    },
+    "checked_at": {
+     "$ref": "#/$defs/ts"
+    },
+    "metrics": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "$ref": "#/$defs/nm_metric"
+     }
+    },
+    "blocks": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "instrument",
+       "side",
+       "size_btc"
+      ],
+      "properties": {
+       "at": {
+        "$ref": "#/$defs/ts"
+       },
+       "instrument": {
+        "type": "string",
+        "pattern": "^(BTC|ETH)-[A-Z0-9-]+$"
+       },
+       "side": {
+        "enum": [
+         "buy",
+         "sell"
+        ]
+       },
+       "size_btc": {
+        "type": "number",
+        "minimum": 0
+       },
+       "structure": {
+        "$ref": "#/$defs/text_or_null"
+       }
+      }
+     }
+    },
+    "signals": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "code",
+       "at",
+       "fuel",
+       "text",
+       "check_due",
+       "result"
+      ],
+      "properties": {
+       "code": {
+        "enum": [
+         "9a",
+         "9b",
+         "9c",
+         "9d",
+         "alarm"
+        ]
+       },
+       "at": {
+        "$ref": "#/$defs/ts"
+       },
+       "fuel": {
+        "enum": [
+         "short_squeeze",
+         "long_squeeze",
+         "none"
+        ]
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "check_due": {
+        "$ref": "#/$defs/ts"
+       },
+       "result": {
+        "enum": [
+         "confirmed",
+         "failed",
+         null
+        ]
+       }
+      }
+     }
+    },
+    "alarms_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "verdict": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "futures",
+      "options"
+     ],
+     "properties": {
+      "futures": {
+       "$ref": "#/$defs/text"
+      },
+      "options": {
+       "$ref": "#/$defs/text"
+      }
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     }
+    }
+   }
+  },
+  "cme_gap": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode",
+    "fri_close",
+    "open",
+    "gap_usd",
+    "gap_pct",
+    "dir",
+    "filled",
+    "stats"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "weekend",
+      "24x7_artifact",
+      "none"
+     ]
+    },
+    "fri_close": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "open": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "open_at": {
+     "$ref": "#/$defs/ts_or_null"
+    },
+    "gap_usd": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "gap_pct": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "dir": {
+     "enum": [
+      "up",
+      "down",
+      "none"
+     ]
+    },
+    "filled": {
+     "type": "boolean"
+    },
+    "filled_at": {
+     "$ref": "#/$defs/ts_or_null"
+    },
+    "mirror_level": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "open_gaps": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "date",
+       "level",
+       "dir",
+       "age_days"
+      ],
+      "properties": {
+       "date": {
+        "$ref": "#/$defs/date"
+       },
+       "level": {
+        "$ref": "#/$defs/price"
+       },
+       "dir": {
+        "enum": [
+         "up",
+         "down"
+        ]
+       },
+       "age_days": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "size_pct": {
+        "$ref": "#/$defs/num_or_null"
+       }
+      }
+     }
+    },
+    "stats": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sample_n",
+      "fill_1d_pct",
+      "fill_5d_pct"
+     ],
+     "properties": {
+      "sample_n": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "fill_1d_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "fill_5d_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "small_gap_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "fill_1d_small_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      }
+     }
+    },
+    "note": {
+     "$ref": "#/$defs/text_or_null"
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 40
+    }
+   }
+  },
+  "strike_oi": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "strike",
+    "oi"
+   ],
+   "properties": {
+    "strike": {
+     "$ref": "#/$defs/price"
+    },
+    "oi": {
+     "type": "number",
+     "minimum": 0,
+     "$comment": "у монетах активу (BTC або ETH)"
+    }
+   }
+  },
+  "options_core": {
+   "type": "object",
+   "required": [
+    "asset",
+    "expiry",
+    "code",
+    "dte",
+    "spot",
+    "max_pain",
+    "pc_ratio",
+    "top_calls",
+    "top_puts",
+    "meaning"
+   ],
+   "properties": {
+    "asset": {
+     "$ref": "#/$defs/asset"
+    },
+    "expiry": {
+     "$ref": "#/$defs/date"
+    },
+    "code": {
+     "$ref": "#/$defs/expiry_code"
+    },
+    "dte": {
+     "type": "number",
+     "minimum": 0
+    },
+    "spot": {
+     "$ref": "#/$defs/price"
+    },
+    "max_pain": {
+     "$ref": "#/$defs/price"
+    },
+    "max_pain_sigma": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "pc_ratio": {
+     "type": "number",
+     "minimum": 0
+    },
+    "call_oi": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "put_oi": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "wall_call": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "wall_put": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "em_1sigma_usd": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "top_calls": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "$ref": "#/$defs/strike_oi"
+     }
+    },
+    "top_puts": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "$ref": "#/$defs/strike_oi"
+     }
+    },
+    "put_payout_at": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "price",
+       "usd"
+      ],
+      "properties": {
+       "price": {
+        "$ref": "#/$defs/price"
+       },
+       "usd": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "meaning": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   }
+  },
+  "options": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/options_core"
+    }
+   ],
+   "properties": {
+    "asset": {
+     "const": "BTC"
+    },
+    "eth": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/options_eth"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "unevaluatedProperties": false
+  },
+  "options_eth": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/options_core"
+    }
+   ],
+   "properties": {
+    "asset": {
+     "const": "ETH"
+    }
+   },
+   "unevaluatedProperties": false
+  },
+  "pm_market": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "slug",
+    "url",
+    "title",
+    "outcome",
+    "prob",
+    "volume_usd",
+    "end_date",
+    "weak",
+    "topic"
+   ],
+   "properties": {
+    "slug": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]{3,120}$"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://polymarket\\.com/"
+    },
+    "title": {
+     "$ref": "#/$defs/short"
+    },
+    "outcome": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "prob": {
+     "$ref": "#/$defs/prob"
+    },
+    "prob_chg_24h": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -1,
+     "maximum": 1
+    },
+    "volume_usd": {
+     "type": "number",
+     "minimum": 0
+    },
+    "end_date": {
+     "$ref": "#/$defs/date"
+    },
+    "weak": {
+     "type": "boolean"
+    },
+    "topic": {
+     "enum": [
+      "fed",
+      "macro",
+      "btc_price",
+      "eth_price",
+      "crypto_policy",
+      "other"
+     ]
+    },
+    "note": {
+     "$ref": "#/$defs/text_or_null"
+    }
+   }
+  },
+  "level": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "price",
+    "src",
+    "strength"
+   ],
+   "properties": {
+    "price": {
+     "$ref": "#/$defs/price"
+    },
+    "src": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "enum": [
+       "put_wall",
+       "call_wall",
+       "max_pain",
+       "ema20_1d",
+       "ema_zone",
+       "cme_gap",
+       "liq_cluster",
+       "round",
+       "open_do",
+       "open_wo",
+       "open_mo",
+       "nymo",
+       "pdh",
+       "pdl",
+       "pwh",
+       "pwl",
+       "poc",
+       "val",
+       "vah",
+       "vwap",
+       "swing",
+       "report"
+      ]
+     }
+    },
+    "strength": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    },
+    "note": {
+     "$ref": "#/$defs/text_or_null"
+    }
+   }
+  },
+  "coin_levels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "support",
+    "resistance"
+   ],
+   "properties": {
+    "support": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/level"
+     }
+    },
+    "resistance": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/level"
+     }
+    }
+   }
+  },
+  "levels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "btc",
+    "eth"
+   ],
+   "properties": {
+    "btc": {
+     "$ref": "#/$defs/coin_levels"
+    },
+    "eth": {
+     "$ref": "#/$defs/coin_levels"
+    }
+   }
+  },
+  "skew_component": {
+   "type": "object",
+   "required": [
+    "score"
+   ],
+   "properties": {
+    "score": {
+     "type": "integer",
+     "minimum": -1,
+     "maximum": 1
+    }
+   }
+  },
+  "skew_index": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "label",
+    "components",
+    "meaning"
+   ],
+   "properties": {
+    "value": {
+     "type": "integer",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "label": {
+     "$ref": "#/$defs/short"
+    },
+    "components": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "oi",
+      "funding",
+      "cvd"
+     ],
+     "properties": {
+      "oi": {
+       "allOf": [
+        {
+         "$ref": "#/$defs/skew_component"
+        }
+       ],
+       "properties": {
+        "score": true,
+        "oi_chg_pct_4h": {
+         "$ref": "#/$defs/num_or_null"
+        },
+        "price_chg_pct_4h": {
+         "$ref": "#/$defs/num_or_null"
+        }
+       },
+       "unevaluatedProperties": false
+      },
+      "funding": {
+       "allOf": [
+        {
+         "$ref": "#/$defs/skew_component"
+        }
+       ],
+       "properties": {
+        "score": true,
+        "funding_pct": {
+         "$ref": "#/$defs/num_or_null"
+        }
+       },
+       "unevaluatedProperties": false
+      },
+      "cvd": {
+       "allOf": [
+        {
+         "$ref": "#/$defs/skew_component"
+        }
+       ],
+       "properties": {
+        "score": true,
+        "cvd_btc_4h": {
+         "$ref": "#/$defs/num_or_null"
+        }
+       },
+       "unevaluatedProperties": false
+      }
+     }
+    },
+    "meaning": {
+     "$ref": "#/$defs/text"
+    },
+    "prev": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": -3,
+     "maximum": 3
+    },
+    "history": {
+     "type": "array",
+     "maxItems": 14,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "date",
+       "value"
+      ],
+      "properties": {
+       "date": {
+        "$ref": "#/$defs/date"
+       },
+       "value": {
+        "type": "integer",
+        "minimum": -3,
+        "maximum": 3
+       }
+      }
+     }
+    }
+   }
+  },
+  "m_zone": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "side",
+    "lo",
+    "hi",
+    "weight",
+    "factors"
+   ],
+   "properties": {
+    "side": {
+     "enum": [
+      "long",
+      "short",
+      "tp"
+     ]
+    },
+    "lo": {
+     "$ref": "#/$defs/price"
+    },
+    "hi": {
+     "$ref": "#/$defs/price"
+    },
+    "weight": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "factors": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 24
+     }
+    }
+   }
+  },
+  "setup": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "side",
+    "asset",
+    "status",
+    "grade",
+    "entry",
+    "stop",
+    "target",
+    "why"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^([ABC]|T[1-8][a-c]?|O[1-7])$"
+    },
+    "name": {
+     "$ref": "#/$defs/short"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "asset": {
+     "$ref": "#/$defs/asset"
+    },
+    "status": {
+     "$ref": "#/$defs/setup_status"
+    },
+    "grade": {
+     "$ref": "#/$defs/grade"
+    },
+    "score": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 10
+    },
+    "entry": {
+     "$ref": "#/$defs/zone_or_null"
+    },
+    "stop": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "target": {
+     "$ref": "#/$defs/targets"
+    },
+    "rr": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "risk_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 3
+    },
+    "trigger": {
+     "$ref": "#/$defs/text_or_null"
+    },
+    "why": {
+     "$ref": "#/$defs/text"
+    }
+   }
+  },
+  "savage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bias",
+    "bias_text",
+    "state",
+    "summary",
+    "zones",
+    "scenarios",
+    "setups",
+    "avoid"
+   ],
+   "properties": {
+    "bias": {
+     "$ref": "#/$defs/bias"
+    },
+    "bias_text": {
+     "$ref": "#/$defs/short"
+    },
+    "state": {
+     "enum": [
+      "accumulation",
+      "distribution",
+      "balance"
+     ]
+    },
+    "state_approx": {
+     "type": "boolean"
+    },
+    "summary": {
+     "$ref": "#/$defs/text"
+    },
+    "window": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "nyse_open_utc": {
+       "type": "string",
+       "pattern": "^\\d{2}:\\d{2}$"
+      },
+      "events": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/short"
+       }
+      },
+      "us_holiday": {
+       "type": "boolean"
+      },
+      "weekend": {
+       "type": "boolean"
+      }
+     }
+    },
+    "zones": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "$ref": "#/$defs/m_zone"
+     }
+    },
+    "scenarios": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    },
+    "setups": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/setup"
+     }
+    },
+    "avoid": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    },
+    "retro": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "text"
+     ],
+     "properties": {
+      "text": {
+       "$ref": "#/$defs/text"
+      },
+      "zone_touched": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "first_hit": {
+       "enum": [
+        "tp1",
+        "stop",
+        "none",
+        null
+       ]
+      }
+     }
+    }
+   }
+  },
+  "doubletop": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bias",
+    "bias_text",
+    "regime",
+    "summary",
+    "hypothesis",
+    "zones",
+    "scenarios",
+    "setups",
+    "options_angle",
+    "avoid"
+   ],
+   "properties": {
+    "bias": {
+     "$ref": "#/$defs/bias"
+    },
+    "bias_text": {
+     "$ref": "#/$defs/short"
+    },
+    "regime": {
+     "$ref": "#/$defs/regime"
+    },
+    "summary": {
+     "$ref": "#/$defs/text"
+    },
+    "context": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "htf": {
+       "enum": [
+        "up",
+        "down",
+        "mixed"
+       ]
+      },
+      "range": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "$ref": "#/$defs/price"
+       }
+      },
+      "range_pos_pct": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": -50,
+       "maximum": 150
+      },
+      "dvol": {
+       "$ref": "#/$defs/num_or_null"
+      },
+      "iv_state": {
+       "enum": [
+        "cheap",
+        "neutral",
+        "expensive"
+       ]
+      },
+      "risk": {
+       "enum": [
+        "on",
+        "off",
+        "dead"
+       ]
+      },
+      "events_48h": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/short"
+       }
+      }
+     }
+    },
+    "hypothesis": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "hold",
+      "lose"
+     ],
+     "properties": {
+      "hold": {
+       "$ref": "#/$defs/text"
+      },
+      "lose": {
+       "$ref": "#/$defs/text"
+      }
+     }
+    },
+    "zones": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "$ref": "#/$defs/m_zone"
+     }
+    },
+    "scenarios": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    },
+    "setups": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "$ref": "#/$defs/setup"
+     }
+    },
+    "options_angle": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "structure",
+      "why"
+     ],
+     "properties": {
+      "structure": {
+       "enum": [
+        "buy_call",
+        "buy_put",
+        "vertical",
+        "diagonal",
+        "straddle",
+        "condor_buy",
+        "hedge_put",
+        "covered_put",
+        "none"
+       ]
+      },
+      "why": {
+       "$ref": "#/$defs/text"
+      }
+     }
+    },
+    "flows": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "funding_pct": {
+       "$ref": "#/$defs/num_or_null"
+      },
+      "oi_chg_24h_pct": {
+       "$ref": "#/$defs/num_or_null"
+      },
+      "liq_side": {
+       "enum": [
+        "long",
+        "short",
+        "mixed",
+        null
+       ]
+      },
+      "aligned": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     }
+    },
+    "avoid": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    },
+    "cancelled": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "why"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "maxLength": 8
+       },
+       "why": {
+        "$ref": "#/$defs/text"
+       }
+      }
+     }
+    }
+   }
+  },
+  "leg": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "side",
+    "type",
+    "strike",
+    "expiry",
+    "qty"
+   ],
+   "properties": {
+    "side": {
+     "enum": [
+      "buy",
+      "sell"
+     ]
+    },
+    "type": {
+     "enum": [
+      "call",
+      "put"
+     ]
+    },
+    "strike": {
+     "$ref": "#/$defs/price"
+    },
+    "expiry": {
+     "$ref": "#/$defs/expiry_code"
+    },
+    "qty": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "price_usd": {
+     "$ref": "#/$defs/num_or_null"
+    }
+   }
+  },
+  "s13_setup": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "fit",
+    "why",
+    "structure"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^s13-[0-9x]-[a-z0-9-]+$"
+    },
+    "name": {
+     "$ref": "#/$defs/short"
+    },
+    "fit": {
+     "enum": [
+      "ok",
+      "wait",
+      "no"
+     ]
+    },
+    "no_data": {
+     "type": "boolean"
+    },
+    "why": {
+     "$ref": "#/$defs/text"
+    },
+    "structure": {
+     "$ref": "#/$defs/text"
+    },
+    "gates_failed": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 40
+     }
+    },
+    "example": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "legs",
+        "max_loss_usd"
+       ],
+       "properties": {
+        "legs": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 6,
+         "items": {
+          "$ref": "#/$defs/leg"
+         }
+        },
+        "credit_usd": {
+         "$ref": "#/$defs/num_or_null"
+        },
+        "debit_usd": {
+         "$ref": "#/$defs/num_or_null"
+        },
+        "max_loss_usd": {
+         "type": "number",
+         "minimum": 0
+        },
+        "theta_usd_day": {
+         "$ref": "#/$defs/num_or_null"
+        },
+        "breakeven": {
+         "type": "array",
+         "maxItems": 2,
+         "items": {
+          "$ref": "#/$defs/price"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "s13": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "label",
+    "summary",
+    "regime",
+    "iv",
+    "expiry",
+    "setups",
+    "avoid"
+   ],
+   "properties": {
+    "label": {
+     "const": "S13"
+    },
+    "summary": {
+     "$ref": "#/$defs/text"
+    },
+    "regime": {
+     "$ref": "#/$defs/regime"
+    },
+    "iv": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "dvol",
+      "state",
+      "trend"
+     ],
+     "properties": {
+      "dvol": {
+       "$ref": "#/$defs/num_or_null"
+      },
+      "state": {
+       "enum": [
+        "high",
+        "mid",
+        "low"
+       ]
+      },
+      "trend": {
+       "enum": [
+        "falling",
+        "rising",
+        "flat"
+       ]
+      }
+     }
+    },
+    "expiry": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code",
+      "dte",
+      "em_usd"
+     ],
+     "properties": {
+      "code": {
+       "$ref": "#/$defs/expiry_code"
+      },
+      "dte": {
+       "type": "number",
+       "minimum": 0
+      },
+      "em_usd": {
+       "$ref": "#/$defs/num_or_null"
+      }
+     }
+    },
+    "events_before_expiry": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/short"
+     }
+    },
+    "fuel": {
+     "enum": [
+      "none",
+      "9b",
+      "9c",
+      "9d"
+     ]
+    },
+    "setups": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "$ref": "#/$defs/s13_setup"
+     }
+    },
+    "avoid": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   }
+  },
+  "methodologies": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "savage",
+    "doubletop",
+    "s13"
+   ],
+   "properties": {
+    "savage": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/savage"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "doubletop": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/doubletop"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "s13": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/s13"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "pick": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rank",
+    "method",
+    "setup_id",
+    "asset",
+    "side",
+    "title",
+    "grade",
+    "pick_score",
+    "status",
+    "entry",
+    "stop",
+    "target",
+    "rr",
+    "why"
+   ],
+   "properties": {
+    "rank": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "method": {
+     "$ref": "#/$defs/method"
+    },
+    "setup_id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "asset": {
+     "$ref": "#/$defs/asset"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "title": {
+     "$ref": "#/$defs/short"
+    },
+    "grade": {
+     "$ref": "#/$defs/grade"
+    },
+    "pick_score": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "status": {
+     "enum": [
+      "active",
+      "watch"
+     ]
+    },
+    "entry": {
+     "$ref": "#/$defs/zone_or_null"
+    },
+    "stop": {
+     "$ref": "#/$defs/price_or_null"
+    },
+    "target": {
+     "$ref": "#/$defs/targets"
+    },
+    "rr": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "risk_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 3
+    },
+    "why": {
+     "$ref": "#/$defs/text"
+    },
+    "agree_with": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/method"
+     }
+    },
+    "paper": {
+     "type": "boolean"
+    }
+   }
+  },
+  "paper_trade": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "opened",
+    "method",
+    "setup_id",
+    "asset",
+    "instrument",
+    "side",
+    "plan",
+    "status",
+    "fill",
+    "exit",
+    "r_multiple",
+    "pnl_usd",
+    "fees_usd"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^PT-\\d{4}-\\d{2}-\\d{2}-\\d{1,2}$"
+    },
+    "opened": {
+     "$ref": "#/$defs/date"
+    },
+    "method": {
+     "$ref": "#/$defs/method"
+    },
+    "setup_id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "pick_rank": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "asset": {
+     "$ref": "#/$defs/asset"
+    },
+    "instrument": {
+     "enum": [
+      "perp",
+      "option_long",
+      "option_spread"
+     ]
+    },
+    "side": {
+     "enum": [
+      "long",
+      "short"
+     ]
+    },
+    "plan": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "risk_pct",
+      "risk_usd",
+      "valid_until"
+     ],
+     "properties": {
+      "entry": {
+       "$ref": "#/$defs/zone_or_null"
+      },
+      "stop": {
+       "$ref": "#/$defs/price_or_null"
+      },
+      "targets": {
+       "$ref": "#/$defs/targets"
+      },
+      "risk_pct": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      },
+      "risk_usd": {
+       "type": "number",
+       "minimum": 0
+      },
+      "size_usd": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "qty": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "leverage": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 5
+      },
+      "legs": {
+       "type": "array",
+       "maxItems": 6,
+       "items": {
+        "$ref": "#/$defs/leg"
+       }
+      },
+      "valid_until": {
+       "$ref": "#/$defs/ts"
+      }
+     }
+    },
+    "status": {
+     "enum": [
+      "planned",
+      "open",
+      "closed",
+      "cancelled",
+      "expired",
+      "infeasible"
+     ]
+    },
+    "fill": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "price",
+        "at"
+       ],
+       "properties": {
+        "price": {
+         "$ref": "#/$defs/price"
+        },
+        "at": {
+         "$ref": "#/$defs/ts"
+        }
+       }
+      }
+     ]
+    },
+    "exit": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "price",
+        "at",
+        "reason"
+       ],
+       "properties": {
+        "price": {
+         "$ref": "#/$defs/price"
+        },
+        "at": {
+         "$ref": "#/$defs/ts"
+        },
+        "reason": {
+         "enum": [
+          "tp1",
+          "tp2",
+          "tp3",
+          "stop",
+          "breakeven",
+          "time",
+          "invalidated",
+          "expiry"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "r_multiple": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "pnl_usd": {
+     "$ref": "#/$defs/num_or_null"
+    },
+    "fees_usd": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "note": {
+     "$ref": "#/$defs/text_or_null"
+    }
+   }
+  },
+  "forecasts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "open",
+    "closed_today"
+   ],
+   "properties": {
+    "open": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "text",
+       "deadline",
+       "p"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "deadline": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "p": {
+        "$ref": "#/$defs/prob"
+       },
+       "type": {
+        "enum": [
+         "touch",
+         "range",
+         "close",
+         "gap",
+         "other"
+        ]
+       }
+      }
+     }
+    },
+    "closed_today": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "text",
+       "p",
+       "outcome",
+       "brier"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "text": {
+        "$ref": "#/$defs/text"
+       },
+       "p": {
+        "$ref": "#/$defs/prob"
+       },
+       "outcome": {
+        "enum": [
+         0,
+         1
+        ]
+       },
+       "brier": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "where": {
+        "$ref": "#/$defs/text_or_null"
+       }
+      }
+     }
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key",
+    "ok"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]{2,30}$"
+    },
+    "ok": {
+     "type": "boolean"
+    },
+    "fetched_at": {
+     "$ref": "#/$defs/ts_or_null"
+    },
+    "note": {
+     "$ref": "#/$defs/text_or_null"
+    }
+   }
+  }
+ }
+}

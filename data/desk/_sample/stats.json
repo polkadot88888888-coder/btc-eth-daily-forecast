@@ -1,0 +1,615 @@
+{
+ "sample": true,
+ "sample_note": "ПРИКЛАДОВІ ДАНІ для превʼю верстки, не реальний ринок.",
+ "schema": "desk_stats/v3",
+ "updated": "2026-12-02T13:26:00Z",
+ "since": "2026-11-03",
+ "min_n": 10,
+ "forecasts": {
+  "n": 141,
+  "brier": 0.202,
+  "brier_30d": 0.207,
+  "coin": 0.25,
+  "skill_pct": 19.2,
+  "by_type": [
+   {
+    "type": "touch",
+    "n": 88,
+    "brier": 0.198
+   },
+   {
+    "type": "range",
+    "n": 31,
+    "brier": 0.221
+   },
+   {
+    "type": "close",
+    "n": 22,
+    "brier": 0.19
+   }
+  ],
+  "calibration": [
+   {
+    "bin": "0.1-0.2",
+    "p_mean": 0.17,
+    "hit_rate": 0.14,
+    "n": 14
+   },
+   {
+    "bin": "0.2-0.3",
+    "p_mean": 0.25,
+    "hit_rate": 0.29,
+    "n": 21
+   },
+   {
+    "bin": "0.3-0.4",
+    "p_mean": 0.36,
+    "hit_rate": 0.31,
+    "n": 24
+   },
+   {
+    "bin": "0.4-0.5",
+    "p_mean": 0.44,
+    "hit_rate": 0.52,
+    "n": 25
+   },
+   {
+    "bin": "0.5-0.6",
+    "p_mean": 0.55,
+    "hit_rate": 0.5,
+    "n": 12
+   },
+   {
+    "bin": "0.6-0.7",
+    "p_mean": 0.64,
+    "hit_rate": 0.7,
+    "n": 27
+   },
+   {
+    "bin": "0.7-0.8",
+    "p_mean": 0.74,
+    "hit_rate": 0.86,
+    "n": 14
+   },
+   {
+    "bin": "0.8-0.9",
+    "p_mean": 0.83,
+    "hit_rate": 0.75,
+    "n": 4
+   }
+  ],
+  "curve": [
+   {
+    "date": "2026-11-03",
+    "brier_roll30": 0.226
+   },
+   {
+    "date": "2026-11-04",
+    "brier_roll30": 0.226
+   },
+   {
+    "date": "2026-11-05",
+    "brier_roll30": 0.223
+   },
+   {
+    "date": "2026-11-06",
+    "brier_roll30": 0.216
+   },
+   {
+    "date": "2026-11-07",
+    "brier_roll30": 0.219
+   },
+   {
+    "date": "2026-11-08",
+    "brier_roll30": 0.218
+   },
+   {
+    "date": "2026-11-09",
+    "brier_roll30": 0.22
+   },
+   {
+    "date": "2026-11-10",
+    "brier_roll30": 0.222
+   },
+   {
+    "date": "2026-11-11",
+    "brier_roll30": 0.222
+   },
+   {
+    "date": "2026-11-12",
+    "brier_roll30": 0.221
+   },
+   {
+    "date": "2026-11-13",
+    "brier_roll30": 0.218
+   },
+   {
+    "date": "2026-11-14",
+    "brier_roll30": 0.218
+   },
+   {
+    "date": "2026-11-15",
+    "brier_roll30": 0.22
+   },
+   {
+    "date": "2026-11-16",
+    "brier_roll30": 0.223
+   },
+   {
+    "date": "2026-11-17",
+    "brier_roll30": 0.221
+   },
+   {
+    "date": "2026-11-18",
+    "brier_roll30": 0.222
+   },
+   {
+    "date": "2026-11-19",
+    "brier_roll30": 0.223
+   },
+   {
+    "date": "2026-11-20",
+    "brier_roll30": 0.221
+   },
+   {
+    "date": "2026-11-21",
+    "brier_roll30": 0.223
+   },
+   {
+    "date": "2026-11-22",
+    "brier_roll30": 0.222
+   },
+   {
+    "date": "2026-11-23",
+    "brier_roll30": 0.224
+   },
+   {
+    "date": "2026-11-24",
+    "brier_roll30": 0.221
+   },
+   {
+    "date": "2026-11-25",
+    "brier_roll30": 0.22
+   },
+   {
+    "date": "2026-11-26",
+    "brier_roll30": 0.218
+   },
+   {
+    "date": "2026-11-27",
+    "brier_roll30": 0.215
+   },
+   {
+    "date": "2026-11-28",
+    "brier_roll30": 0.213
+   },
+   {
+    "date": "2026-11-29",
+    "brier_roll30": 0.212
+   },
+   {
+    "date": "2026-11-30",
+    "brier_roll30": 0.213
+   },
+   {
+    "date": "2026-12-01",
+    "brier_roll30": 0.208
+   },
+   {
+    "date": "2026-12-02",
+    "brier_roll30": 0.207
+   }
+  ]
+ },
+ "methodologies": {
+  "savage": {
+   "published": 17,
+   "triggered": 13,
+   "closed": 13,
+   "wins": 7,
+   "losses": 3,
+   "breakeven": 3,
+   "win_rate": 0.7,
+   "win_rate_ci": [
+    0.397,
+    0.892
+   ],
+   "avg_r": 0.45,
+   "expectancy_r": 0.45,
+   "by_grade": {
+    "A": {
+     "n": 4,
+     "win_rate": null,
+     "avg_r": 0.9
+    },
+    "B": {
+     "n": 9,
+     "win_rate": null,
+     "avg_r": 0.2
+    },
+    "C": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    }
+   },
+   "last_30d": {
+    "n": 13,
+    "win_rate": 0.7,
+    "avg_r": 0.45
+   },
+   "by_type": {
+    "linear": {
+     "n": 13,
+     "win_rate": null,
+     "avg_r": 0.45
+    },
+    "options": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    }
+   },
+   "brier_pop": {
+    "n": 0,
+    "brier": null
+   },
+   "max_dd_r": -2.0
+  },
+  "doubletop": {
+   "published": 19,
+   "triggered": 9,
+   "closed": 9,
+   "wins": 5,
+   "losses": 4,
+   "breakeven": 0,
+   "win_rate": null,
+   "win_rate_ci": null,
+   "avg_r": 0.17,
+   "expectancy_r": 0.17,
+   "by_grade": {
+    "A": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "B": {
+     "n": 7,
+     "win_rate": null,
+     "avg_r": 0.48
+    },
+    "C": {
+     "n": 2,
+     "win_rate": null,
+     "avg_r": 0.05
+    }
+   },
+   "last_30d": {
+    "n": 9,
+    "win_rate": null,
+    "avg_r": 0.17
+   },
+   "by_type": {
+    "linear": {
+     "n": 6,
+     "win_rate": null,
+     "avg_r": 0.19
+    },
+    "options": {
+     "n": 3,
+     "win_rate": null,
+     "avg_r": 0.13
+    }
+   },
+   "brier_pop": {
+    "n": 3,
+    "brier": 0.231
+   },
+   "max_dd_r": -2.0
+  },
+  "s13": {
+   "published": 3,
+   "triggered": 2,
+   "closed": 2,
+   "wins": 2,
+   "losses": 0,
+   "breakeven": 0,
+   "win_rate": null,
+   "win_rate_ci": null,
+   "avg_r": 0.3,
+   "expectancy_r": 0.3,
+   "by_grade": {
+    "A": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "B": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "C": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    }
+   },
+   "last_30d": {
+    "n": 2,
+    "win_rate": null,
+    "avg_r": 0.3
+   },
+   "by_type": {
+    "linear": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "options": {
+     "n": 2,
+     "win_rate": null,
+     "avg_r": 0.3
+    }
+   },
+   "brier_pop": {
+    "n": 2,
+    "brier": 0.18
+   },
+   "fit_counts": {
+    "ok": 3,
+    "wait": 9,
+    "no": 88,
+    "no_data": 5
+   },
+   "evaluated_days": 22,
+   "max_dd_r": 0.0
+  },
+  "claude": {
+   "published": 4,
+   "triggered": 2,
+   "closed": 1,
+   "wins": 1,
+   "losses": 0,
+   "breakeven": 0,
+   "win_rate": null,
+   "win_rate_ci": null,
+   "avg_r": 0.62,
+   "expectancy_r": 0.62,
+   "by_grade": {
+    "A": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "B": {
+     "n": 1,
+     "win_rate": null,
+     "avg_r": 0.62
+    },
+    "C": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    }
+   },
+   "last_30d": {
+    "n": 1,
+    "win_rate": null,
+    "avg_r": 0.62
+   },
+   "by_type": {
+    "linear": {
+     "n": 0,
+     "win_rate": null,
+     "avg_r": null
+    },
+    "options": {
+     "n": 1,
+     "win_rate": null,
+     "avg_r": 0.62
+    }
+   },
+   "brier_pop": {
+    "n": 1,
+    "brier": 0.36
+   },
+   "max_dd_r": 0.0
+  }
+ },
+ "setups": [
+  {
+   "method": "savage",
+   "id": "sav-a-btc",
+   "n": 11,
+   "win_rate": null,
+   "avg_r": 0.33,
+   "last_seen": "2026-12-02",
+   "type": "linear"
+  },
+  {
+   "method": "savage",
+   "id": "sav-b-btc",
+   "n": 2,
+   "win_rate": null,
+   "avg_r": 1.1,
+   "last_seen": "2026-11-26",
+   "type": "linear"
+  },
+  {
+   "method": "doubletop",
+   "id": "dt-t2-btc",
+   "n": 3,
+   "win_rate": null,
+   "avg_r": -0.29,
+   "last_seen": "2026-12-01",
+   "type": "linear"
+  },
+  {
+   "method": "doubletop",
+   "id": "dt-t5-btc",
+   "n": 3,
+   "win_rate": null,
+   "avg_r": 0.67,
+   "last_seen": "2026-11-24",
+   "type": "linear"
+  },
+  {
+   "method": "doubletop",
+   "id": "dt-o2-btc",
+   "n": 3,
+   "win_rate": null,
+   "avg_r": 0.13,
+   "last_seen": "2026-12-02",
+   "type": "options"
+  },
+  {
+   "method": "s13",
+   "id": "s13-5-put-credit-spread",
+   "n": 1,
+   "win_rate": null,
+   "avg_r": 0.4,
+   "last_seen": "2026-11-28",
+   "type": "options"
+  },
+  {
+   "method": "s13",
+   "id": "s13-3-sell-leg-on-spike",
+   "n": 1,
+   "win_rate": null,
+   "avg_r": 0.2,
+   "last_seen": "2026-11-27",
+   "type": "options"
+  },
+  {
+   "method": "claude",
+   "id": "cl-put-credit-btc",
+   "n": 1,
+   "win_rate": null,
+   "avg_r": 0.62,
+   "last_seen": "2026-11-23",
+   "type": "options"
+  },
+  {
+   "method": "claude",
+   "id": "cl-debit-vertical-eth",
+   "n": 0,
+   "win_rate": null,
+   "avg_r": null,
+   "last_seen": "2026-12-02",
+   "type": "options"
+  }
+ ],
+ "picks": {
+  "n": 12,
+  "win_rate": 0.583,
+  "avg_r": 0.352,
+  "baseline": {
+   "name": "той самий бік, вхід на відкритті NYSE без зони",
+   "win_rate": 0.45,
+   "avg_r": 0.05
+  }
+ },
+ "signals": {
+  "window_hours": 24,
+  "criterion": "сквіз = рух ≥1.5% у бік палива протягом 24 год після сигналу",
+  "by_code": [
+   {
+    "code": "9b",
+    "n": 6,
+    "confirmed": 2,
+    "rate": null,
+    "ci": null
+   },
+   {
+    "code": "9c",
+    "n": 3,
+    "confirmed": 1,
+    "rate": null,
+    "ci": null
+   }
+  ]
+ },
+ "paper": {
+  "trades": 12,
+  "win_rate": 0.583,
+  "avg_r": 0.352,
+  "max_dd_pct": 0.7,
+  "equity": 507.65
+ },
+ "weights": {
+  "savage": 1.0,
+  "doubletop": 1.0,
+  "s13": 1.0,
+  "claude": 1.0,
+  "updated": "2026-12-01",
+  "rule": "вага змінюється лише при n ≥ 20 закритих за 60 днів"
+ },
+ "lessons": [
+  {
+   "id": "L-001",
+   "date": "2026-12-01",
+   "scope": "all",
+   "text": "При DVOL ≈ 54 дотик ±1.5% за добу трапляється приблизно в половині днів, а не в 38–40%: ставити p вище.",
+   "evidence": {
+    "n": 34,
+    "metric": "частота дотику ±1.5% за 24 год",
+    "value": 0.5
+   },
+   "status": "applied",
+   "applied_to": "PROMPT.md крок 2, правило волатильності"
+  },
+  {
+   "id": "L-002",
+   "date": "2026-12-01",
+   "scope": "s13",
+   "text": "Сигнал 9b сам по собі не дає напряму: перевіряти, чи був сквіз за 24 год, до того як давати йому вагу.",
+   "evidence": {
+    "n": 6,
+    "metric": "частка 9b, що підтвердились",
+    "value": 0.33
+   },
+   "status": "hypothesis",
+   "applied_to": null
+  },
+  {
+   "id": "L-005",
+   "date": "2026-11-27",
+   "scope": "claude",
+   "text": "Перший закритий кредитний пут-спред Claude (BTC, відкрито 23.11): вихід на 50% премії спрацював за 4 дні. Одна угода — ще не доказ.",
+   "evidence": {
+    "n": 1,
+    "metric": "сер. R",
+    "value": 0.62
+   },
+   "status": "hypothesis",
+   "applied_to": null
+  },
+  {
+   "id": "L-003",
+   "date": "2026-11-24",
+   "scope": "savage",
+   "text": "Лонги з зони, що збігається зі стіною путів, частіше доходять до TP1, ніж лонги без неї.",
+   "evidence": {
+    "n": 9,
+    "metric": "частка TP1 першим",
+    "value": 0.67
+   },
+   "status": "confirmed",
+   "applied_to": null
+  },
+  {
+   "id": "L-004",
+   "date": "2026-11-20",
+   "scope": "doubletop",
+   "text": "Вхід на тіні 1H замість закритої 4H погіршував результат.",
+   "evidence": {
+    "n": 5,
+    "metric": "сер. R",
+    "value": -0.4
+   },
+   "status": "rejected",
+   "applied_to": null
+  }
+ ]
+}

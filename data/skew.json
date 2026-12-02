@@ -1,0 +1,69 @@
+{
+  "schema": "skew/v1",
+  "generated_at": "2026-12-02T01:54:23Z",
+  "ok": true,
+  "skew_index": {
+    "value": 0,
+    "label": "рівновага",
+    "components": {
+      "oi": {
+        "score": 0,
+        "oi_chg_pct_4h": -2.47,
+        "price_chg_pct_4h": -1.04
+      },
+      "funding": {
+        "score": 0,
+        "funding_pct": 0.0078
+      },
+      "cvd": {
+        "score": 0,
+        "cvd_btc_4h": -1249.0
+      }
+    },
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "prev": null,
+    "history": [
+      {
+        "date": "2026-12-02",
+        "value": 0
+      }
+    ]
+  },
+  "signals_now": [],
+  "inputs": {
+    "price": 59805.0,
+    "price_chg_pct_4h": -1.04,
+    "oi": 33002.8497,
+    "oi_chg_pct_4h": -2.4743,
+    "oi_up_max_pct": -0.0891,
+    "cvd_btc_4h": -1249.2716,
+    "funding_pct": 0.0078,
+    "at_24h_low": false,
+    "at_24h_high": false,
+    "liq_long_4h": null,
+    "liq_short_4h": null
+  },
+  "source": "≈ OKX (без ключа Coinalyze; пороги S13 задані для Binance)",
+  "errors": [
+    "oi coinalyze: немає COINALYZE_API_KEY",
+    "cvd coinalyze: немає COINALYZE_API_KEY",
+    "liq: немає COINALYZE_API_KEY",
+    "funding coinalyze: немає COINALYZE_API_KEY"
+  ],
+  "history": [
+    {
+      "date": "2026-12-02",
+      "value": 0
+    }
+  ],
+  "sources": {
+    "price": "deribit",
+    "dvol": "deribit",
+    "oi": "okx",
+    "cvd": "okx",
+    "funding": "okx"
+  },
+  "at": "2026-12-02T01:00:00Z",
+  "signals_logged": 0,
+  "backchecked": 0
+}

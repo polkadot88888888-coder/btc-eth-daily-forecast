@@ -1,0 +1,712 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://desk.local/schemas/desk_stats.v3.json",
+ "title": "data/desk/stats.json — статистика табло v3 (docs/board-v3-spec.md §8)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "updated",
+  "since",
+  "min_n",
+  "forecasts",
+  "methodologies",
+  "setups",
+  "picks",
+  "signals",
+  "paper",
+  "weights",
+  "lessons"
+ ],
+ "properties": {
+  "schema": {
+   "const": "desk_stats/v3"
+  },
+  "updated": {
+   "$ref": "desk_day.v3.json#/$defs/ts"
+  },
+  "since": {
+   "$ref": "desk_day.v3.json#/$defs/date"
+  },
+  "min_n": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "forecasts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "brier",
+    "brier_30d",
+    "coin",
+    "skill_pct",
+    "by_type",
+    "calibration",
+    "curve"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "brier": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "brier_30d": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "coin": {
+     "const": 0.25
+    },
+    "skill_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "by_type": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "n",
+       "brier"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "touch",
+         "range",
+         "close",
+         "gap",
+         "other"
+        ]
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "brier": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     }
+    },
+    "calibration": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "bin",
+       "p_mean",
+       "hit_rate",
+       "n"
+      ],
+      "properties": {
+       "bin": {
+        "type": "string",
+        "pattern": "^0\\.\\d-(0\\.\\d|1\\.0)$"
+       },
+       "p_mean": {
+        "$ref": "desk_day.v3.json#/$defs/prob"
+       },
+       "hit_rate": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "curve": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "date",
+       "brier_roll30"
+      ],
+      "properties": {
+       "date": {
+        "$ref": "desk_day.v3.json#/$defs/date"
+       },
+       "brier_roll30": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "methodologies": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "savage",
+    "doubletop",
+    "s13",
+    "claude"
+   ],
+   "properties": {
+    "savage": {
+     "$ref": "#/$defs/mstat"
+    },
+    "doubletop": {
+     "$ref": "#/$defs/mstat"
+    },
+    "s13": {
+     "$ref": "#/$defs/mstat"
+    },
+    "claude": {
+     "$ref": "#/$defs/mstat"
+    }
+   }
+  },
+  "setups": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "method",
+     "id",
+     "n",
+     "win_rate",
+     "avg_r",
+     "last_seen"
+    ],
+    "properties": {
+     "method": {
+      "$ref": "desk_day.v3.json#/$defs/method"
+     },
+     "id": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "win_rate": {
+      "$ref": "#/$defs/rate"
+     },
+     "avg_r": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "last_seen": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "type": {
+      "enum": [
+       "linear",
+       "options"
+      ]
+     }
+    }
+   }
+  },
+  "picks": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "win_rate",
+    "avg_r",
+    "baseline"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "win_rate": {
+     "$ref": "#/$defs/rate"
+    },
+    "avg_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "baseline": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "win_rate",
+      "avg_r"
+     ],
+     "properties": {
+      "name": {
+       "$ref": "desk_day.v3.json#/$defs/text"
+      },
+      "win_rate": {
+       "$ref": "#/$defs/rate"
+      },
+      "avg_r": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "signals": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "window_hours",
+    "criterion",
+    "by_code"
+   ],
+   "properties": {
+    "window_hours": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "criterion": {
+     "$ref": "desk_day.v3.json#/$defs/text"
+    },
+    "by_code": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "code",
+       "n",
+       "confirmed",
+       "rate",
+       "ci"
+      ],
+      "properties": {
+       "code": {
+        "enum": [
+         "9a",
+         "9b",
+         "9c",
+         "9d",
+         "alarm"
+        ]
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "confirmed": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "rate": {
+        "$ref": "#/$defs/rate"
+       },
+       "ci": {
+        "$ref": "#/$defs/ci"
+       }
+      }
+     }
+    }
+   }
+  },
+  "paper": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "trades",
+    "win_rate",
+    "avg_r",
+    "max_dd_pct",
+    "equity"
+   ],
+   "properties": {
+    "trades": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "win_rate": {
+     "$ref": "#/$defs/rate"
+    },
+    "avg_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "max_dd_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "equity": {
+     "type": "number",
+     "minimum": 0
+    }
+   }
+  },
+  "weights": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "savage",
+    "doubletop",
+    "s13",
+    "claude",
+    "updated",
+    "rule"
+   ],
+   "properties": {
+    "savage": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5
+    },
+    "doubletop": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5
+    },
+    "s13": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5
+    },
+    "updated": {
+     "$ref": "desk_day.v3.json#/$defs/date"
+    },
+    "rule": {
+     "$ref": "desk_day.v3.json#/$defs/text"
+    },
+    "claude": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.5
+    }
+   }
+  },
+  "lessons": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "date",
+     "scope",
+     "text",
+     "evidence",
+     "status",
+     "applied_to"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^L-\\d{3,4}$"
+     },
+     "date": {
+      "$ref": "desk_day.v3.json#/$defs/date"
+     },
+     "scope": {
+      "enum": [
+       "all",
+       "forecasts",
+       "savage",
+       "doubletop",
+       "s13",
+       "claude",
+       "paper",
+       "signals"
+      ]
+     },
+     "text": {
+      "$ref": "desk_day.v3.json#/$defs/text"
+     },
+     "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "metric",
+       "value"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "metric": {
+        "$ref": "desk_day.v3.json#/$defs/short"
+       },
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     "status": {
+      "enum": [
+       "hypothesis",
+       "confirmed",
+       "rejected",
+       "applied"
+      ]
+     },
+     "applied_to": {
+      "$ref": "desk_day.v3.json#/$defs/text_or_null"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "rate": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 1
+  },
+  "ci": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   ]
+  },
+  "gstat": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "win_rate",
+    "avg_r"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "win_rate": {
+     "$ref": "#/$defs/rate"
+    },
+    "avg_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "mstat": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "published",
+    "triggered",
+    "closed",
+    "wins",
+    "losses",
+    "breakeven",
+    "win_rate",
+    "win_rate_ci",
+    "avg_r",
+    "expectancy_r",
+    "by_grade",
+    "last_30d",
+    "by_type",
+    "brier_pop"
+   ],
+   "properties": {
+    "published": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "triggered": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "closed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "wins": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "losses": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "breakeven": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "win_rate": {
+     "$ref": "#/$defs/rate"
+    },
+    "win_rate_ci": {
+     "$ref": "#/$defs/ci"
+    },
+    "avg_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "expectancy_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "by_grade": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "A",
+      "B",
+      "C"
+     ],
+     "properties": {
+      "A": {
+       "$ref": "#/$defs/gstat"
+      },
+      "B": {
+       "$ref": "#/$defs/gstat"
+      },
+      "C": {
+       "$ref": "#/$defs/gstat"
+      }
+     }
+    },
+    "last_30d": {
+     "$ref": "#/$defs/gstat"
+    },
+    "by_type": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "linear",
+      "options"
+     ],
+     "properties": {
+      "linear": {
+       "$ref": "#/$defs/gstat"
+      },
+      "options": {
+       "$ref": "#/$defs/gstat"
+      }
+     }
+    },
+    "brier_pop": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "n",
+      "brier"
+     ],
+     "properties": {
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "brier": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "$comment": "Брайер прогнозу pop опціонних сетапів проти факту «прибуток > 0 на експірацію»"
+    },
+    "fit_counts": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ok",
+      "wait",
+      "no",
+      "no_data"
+     ],
+     "properties": {
+      "ok": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "wait": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "no": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "no_data": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "evaluated_days": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "max_dd_r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

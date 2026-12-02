@@ -1,0 +1,1226 @@
+{
+ "sample": true,
+ "sample_note": "ПРИКЛАДОВІ ДАНІ для превʼю верстки, не реальний ринок.",
+ "schema": "desk_portfolio/v3",
+ "updated": "2026-12-02T13:25:00Z",
+ "mode": "paper",
+ "currency": "USD",
+ "start_date": "2026-11-03",
+ "start_equity": 500,
+ "target_equity": 5000000,
+ "rules": {
+  "risk_per_trade_pct": {
+   "A": 1.0,
+   "B": 0.5
+  },
+  "risk_per_trade_max_pct": 2.0,
+  "daily_loss_stop_pct": 3.0,
+  "max_open_risk_pct": 3.0,
+  "max_leverage": 5,
+  "max_trades_per_day": 2,
+  "allowed_grades": [
+   "A",
+   "B"
+  ],
+  "instruments": [
+   "perp",
+   "option_long",
+   "option_spread",
+   "option_multi"
+  ],
+  "naked_short_options": false,
+  "partials": [
+   {
+    "at": "tp1",
+    "close_pct": 75
+   }
+  ],
+  "breakeven": "після TP1 або +1R, що раніше",
+  "fees": {
+   "perp_taker_pct": 0.05,
+   "option_pct_of_underlying": 0.03,
+   "option_cap_pct_of_premium": 12.5
+  },
+  "slippage_pct": 0.02,
+  "fill_model": "touch_5m",
+  "same_candle": "stop_first",
+  "pause_rule": {
+   "drawdown_pct": 20,
+   "days": 7
+  }
+ },
+ "rules_changes": [],
+ "equity": {
+  "now": 507.65,
+  "peak": 507.65,
+  "open_risk_usd": 0,
+  "return_total_pct": 1.53,
+  "multiple": 1.0153,
+  "max_drawdown_pct": 0.7,
+  "drawdown_now_pct": 0.0
+ },
+ "progress": {
+  "log_pct": 0.165,
+  "next_milestone": 5000
+ },
+ "milestones": [
+  {
+   "equity": 5000,
+   "reached": null
+  },
+  {
+   "equity": 50000,
+   "reached": null
+  },
+  {
+   "equity": 500000,
+   "reached": null
+  },
+  {
+   "equity": 5000000,
+   "reached": null
+  }
+ ],
+ "pace": {
+  "days_elapsed": 28,
+  "actual_daily_pct": 0.0542,
+  "required": [
+   {
+    "years": 1,
+    "daily_pct": 2.555,
+    "monthly_pct": 115.4
+   },
+   {
+    "years": 2,
+    "daily_pct": 1.27,
+    "monthly_pct": 46.8
+   },
+   {
+    "years": 3,
+    "daily_pct": 0.845,
+    "monthly_pct": 29.2
+   },
+   {
+    "years": 5,
+    "daily_pct": 0.506,
+    "monthly_pct": 16.6
+   },
+   {
+    "years": 10,
+    "daily_pct": 0.253,
+    "monthly_pct": 8.0
+   }
+  ],
+  "expectancy_r": 0.352,
+  "trades_needed": 5243,
+  "eta_years": 33.5
+ },
+ "realism": {
+  "verdict": "unrealistic",
+  "text": "×10 000 — це 13.3 подвоєння. Навіть при ризику 2% і дуже доброму очікуванні +0.3R треба ≈1 540 угод (≈6 років щоденної торгівлі) без жодного зламу правил. Поки методи не довели додатне очікування на n ≥ 30, оцінка — нереалістично.",
+  "mc": {
+   "runs": 0,
+   "trades": 0,
+   "p_ruin": null,
+   "p_reach": [],
+   "median_multiple": null,
+   "basis": "12 закритих угод, потрібно ≥ 30"
+  },
+  "min_size_note": "Опціонні сетапи недоступні до капіталу ≈$5–10 тис.: мінімальний контракт Deribit дає ризик понад 2%."
+ },
+ "open": [],
+ "ledger": [
+  {
+   "id": "PT-2026-11-04-1",
+   "opened": "2026-11-04",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 57421,
+     "hi": 57721
+    },
+    "stop": 56971,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 320.0,
+    "qty": 0.00556,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-11-04T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57581,
+    "at": "2026-11-04T14:45:00Z"
+   },
+   "exit": {
+    "price": 58571,
+    "at": "2026-11-04T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.14,
+   "pnl_usd": 2.61,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-05-2",
+   "opened": "2026-11-05",
+   "method": "savage",
+   "setup_id": "sav-b-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-05T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-05T14:45:00Z"
+   },
+   "exit": {
+    "price": 59250.0,
+    "at": "2026-11-05T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.0,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: ліміт угод на день"
+  },
+  {
+   "id": "PT-2026-11-06-1",
+   "opened": "2026-11-06",
+   "method": "doubletop",
+   "setup_id": "dt-t2-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 57681,
+     "hi": 57981
+    },
+    "stop": 57231,
+    "risk_pct": 0.5,
+    "risk_usd": 2.51,
+    "size_usd": 323.0,
+    "qty": 0.00558,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-11-06T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57841,
+    "at": "2026-11-06T14:45:00Z"
+   },
+   "exit": {
+    "price": 57231,
+    "at": "2026-11-06T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": -2.75,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-09-3",
+   "opened": "2026-11-09",
+   "method": "doubletop",
+   "setup_id": "dt-o2-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_spread",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-13T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-09T14:45:00Z"
+   },
+   "exit": {
+    "price": 59520.0,
+    "at": "2026-11-13T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.8,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-10-1",
+   "opened": "2026-11-10",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 56821,
+     "hi": 57121
+    },
+    "stop": 56371,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 316.0,
+    "qty": 0.00555,
+    "leverage": 0.63,
+    "legs": [],
+    "valid_until": "2026-11-10T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 56981,
+    "at": "2026-11-10T14:45:00Z"
+   },
+   "exit": {
+    "price": 56981,
+    "at": "2026-11-10T17:10:00Z",
+    "reason": "breakeven"
+   },
+   "r_multiple": 0.02,
+   "pnl_usd": -0.19,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-11-2",
+   "opened": "2026-11-11",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-11T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-11T14:45:00Z"
+   },
+   "exit": {
+    "price": 58350.0,
+    "at": "2026-11-11T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: ліміт угод на день"
+  },
+  {
+   "id": "PT-2026-11-12-1",
+   "opened": "2026-11-12",
+   "method": "doubletop",
+   "setup_id": "dt-t5-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "short",
+   "plan": {
+    "entry": {
+     "lo": 57188,
+     "hi": 57488
+    },
+    "stop": 57938,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 318.0,
+    "qty": 0.00555,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-11-12T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57348,
+    "at": "2026-11-12T14:45:00Z"
+   },
+   "exit": {
+    "price": 56088,
+    "at": "2026-11-12T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.62,
+   "pnl_usd": 3.81,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-13-1",
+   "opened": "2026-11-13",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 56505,
+     "hi": 56805
+    },
+    "stop": 56055,
+    "risk_pct": 0.5,
+    "risk_usd": 2.52,
+    "size_usd": 317.0,
+    "qty": 0.00559,
+    "leverage": 0.63,
+    "legs": [],
+    "valid_until": "2026-11-13T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 56665,
+    "at": "2026-11-13T14:45:00Z"
+   },
+   "exit": {
+    "price": 56055,
+    "at": "2026-11-13T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": -2.76,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-14-2",
+   "opened": "2026-11-14",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-14T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-14T14:45:00Z"
+   },
+   "exit": {
+    "price": 58800.0,
+    "at": "2026-11-14T17:10:00Z",
+    "reason": "time"
+   },
+   "r_multiple": 0.0,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: поза picks"
+  },
+  {
+   "id": "PT-2026-11-16-3",
+   "opened": "2026-11-16",
+   "method": "doubletop",
+   "setup_id": "dt-o2-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_spread",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-20T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-16T14:45:00Z"
+   },
+   "exit": {
+    "price": 57900.0,
+    "at": "2026-11-20T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-17-1",
+   "opened": "2026-11-17",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 57144,
+     "hi": 57444
+    },
+    "stop": 56694,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 319.0,
+    "qty": 0.00556,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-11-17T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57304,
+    "at": "2026-11-17T14:45:00Z"
+   },
+   "exit": {
+    "price": 58294,
+    "at": "2026-11-17T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.9,
+   "pnl_usd": 2.01,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-18-2",
+   "opened": "2026-11-18",
+   "method": "savage",
+   "setup_id": "sav-b-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "short",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-18T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-18T14:45:00Z"
+   },
+   "exit": {
+    "price": 58260.0,
+    "at": "2026-11-18T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.2,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: поза picks"
+  },
+  {
+   "id": "PT-2026-11-19-1",
+   "opened": "2026-11-19",
+   "method": "doubletop",
+   "setup_id": "dt-t2-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 56834,
+     "hi": 57134
+    },
+    "stop": 56384,
+    "risk_pct": 0.5,
+    "risk_usd": 2.51,
+    "size_usd": 318.0,
+    "qty": 0.00559,
+    "leverage": 0.63,
+    "legs": [],
+    "valid_until": "2026-11-19T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 56994,
+    "at": "2026-11-19T14:45:00Z"
+   },
+   "exit": {
+    "price": 56384,
+    "at": "2026-11-19T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": -2.75,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-20-2",
+   "opened": "2026-11-20",
+   "method": "doubletop",
+   "setup_id": "dt-t5-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "short",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-21T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-20T14:45:00Z"
+   },
+   "exit": {
+    "price": 58170.0,
+    "at": "2026-11-21T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.4,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: поза picks"
+  },
+  {
+   "id": "PT-2026-11-21-1",
+   "opened": "2026-11-21",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 56366,
+     "hi": 56666
+    },
+    "stop": 55916,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 314.0,
+    "qty": 0.00556,
+    "leverage": 0.63,
+    "legs": [],
+    "valid_until": "2026-11-21T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 56526,
+    "at": "2026-11-21T14:45:00Z"
+   },
+   "exit": {
+    "price": 57516,
+    "at": "2026-11-21T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 2.1,
+   "pnl_usd": 5.01,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-21-3",
+   "opened": "2026-11-21",
+   "method": "s13",
+   "setup_id": "s13-5-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_spread",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-28T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-21T14:45:00Z"
+   },
+   "exit": {
+    "price": 59160.0,
+    "at": "2026-11-28T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.4,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-23-3",
+   "opened": "2026-11-23",
+   "method": "claude",
+   "setup_id": "cl-put-credit-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_spread",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-27T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-23T14:45:00Z"
+   },
+   "exit": {
+    "price": 59358.0,
+    "at": "2026-11-27T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.62,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-24-1",
+   "opened": "2026-11-24",
+   "method": "doubletop",
+   "setup_id": "dt-t5-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "short",
+   "plan": {
+    "entry": {
+     "lo": 55880,
+     "hi": 56180
+    },
+    "stop": 56630,
+    "risk_pct": 0.5,
+    "risk_usd": 2.52,
+    "size_usd": 314.0,
+    "qty": 0.00561,
+    "leverage": 0.62,
+    "legs": [],
+    "valid_until": "2026-11-24T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 56040,
+    "at": "2026-11-24T14:45:00Z"
+   },
+   "exit": {
+    "price": 56630,
+    "at": "2026-11-24T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -1.0,
+   "pnl_usd": -2.76,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-24-2",
+   "opened": "2026-11-24",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-24T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-24T14:45:00Z"
+   },
+   "exit": {
+    "price": 58620.0,
+    "at": "2026-11-24T17:10:00Z",
+    "reason": "stop"
+   },
+   "r_multiple": -0.4,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: поза picks"
+  },
+  {
+   "id": "PT-2026-11-24-3",
+   "opened": "2026-11-24",
+   "method": "s13",
+   "setup_id": "s13-3-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_long",
+   "side": "short",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-27T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-24T14:45:00Z"
+   },
+   "exit": {
+    "price": 58620.0,
+    "at": "2026-11-27T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.2,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-25-1",
+   "opened": "2026-11-25",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 59652,
+     "hi": 59952
+    },
+    "stop": 59202,
+    "risk_pct": 0.5,
+    "risk_usd": 2.51,
+    "size_usd": 334.0,
+    "qty": 0.00558,
+    "leverage": 0.66,
+    "legs": [],
+    "valid_until": "2026-11-25T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 59812,
+    "at": "2026-11-25T14:45:00Z"
+   },
+   "exit": {
+    "price": 59812,
+    "at": "2026-11-25T17:10:00Z",
+    "reason": "breakeven"
+   },
+   "r_multiple": 0.0,
+   "pnl_usd": -0.24,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-11-25-3",
+   "opened": "2026-11-25",
+   "method": "doubletop",
+   "setup_id": "dt-o2-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "option_spread",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-28T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-25T14:45:00Z"
+   },
+   "exit": {
+    "price": 59340.0,
+    "at": "2026-11-28T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.6,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: мінімальний контракт 0.1 BTC"
+  },
+  {
+   "id": "PT-2026-11-26-2",
+   "opened": "2026-11-26",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-11-26T19:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": {
+    "price": 58800.0,
+    "at": "2026-11-26T14:45:00Z"
+   },
+   "exit": {
+    "price": 59070.0,
+    "at": "2026-11-26T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 0.6,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "модельна доріжка: поза picks"
+  },
+  {
+   "id": "PT-2026-11-27-1",
+   "opened": "2026-11-27",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 57052,
+     "hi": 57352
+    },
+    "stop": 56602,
+    "risk_pct": 0.5,
+    "risk_usd": 2.51,
+    "size_usd": 319.0,
+    "qty": 0.00558,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-11-27T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57212,
+    "at": "2026-11-27T14:45:00Z"
+   },
+   "exit": {
+    "price": 58202,
+    "at": "2026-11-27T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.3,
+   "pnl_usd": 3.02,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-12-01-1",
+   "opened": "2026-12-01",
+   "method": "doubletop",
+   "setup_id": "dt-t2-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "instrument": "perp",
+   "side": "long",
+   "plan": {
+    "entry": {
+     "lo": 57713,
+     "hi": 58013
+    },
+    "stop": 57263,
+    "risk_pct": 0.5,
+    "risk_usd": 2.53,
+    "size_usd": 325.0,
+    "qty": 0.00561,
+    "leverage": 0.64,
+    "legs": [],
+    "valid_until": "2026-12-01T19:00:00Z"
+   },
+   "status": "closed",
+   "fill": {
+    "price": 57873,
+    "at": "2026-12-01T14:45:00Z"
+   },
+   "exit": {
+    "price": 58863,
+    "at": "2026-12-01T17:10:00Z",
+    "reason": "tp1"
+   },
+   "r_multiple": 1.14,
+   "pnl_usd": 2.64,
+   "fees_usd": 0.24,
+   "note": null
+  },
+  {
+   "id": "PT-2026-12-02-1",
+   "opened": "2026-12-02",
+   "method": "claude",
+   "setup_id": "cl-debit-vertical-eth",
+   "pick_rank": 3,
+   "asset": "ETH",
+   "instrument": "option_spread",
+   "side": "short",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "risk_pct": 2.0,
+    "risk_usd": 10.15,
+    "size_usd": null,
+    "qty": null,
+    "leverage": null,
+    "legs": [],
+    "valid_until": "2026-12-25T08:00:00Z"
+   },
+   "status": "infeasible",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": 0,
+   "note": "мінімальний контракт 1 ETH: ризик $68.76 = 13.5% рахунку; у модельній доріжці методу рахується в R"
+  }
+ ],
+ "equity_curve": [
+  {
+   "date": "2026-11-03",
+   "equity": 500.0,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-04",
+   "equity": 502.61,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-05",
+   "equity": 502.61,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-06",
+   "equity": 499.86,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-07",
+   "equity": 499.86,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-08",
+   "equity": 499.86,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-09",
+   "equity": 499.86,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-10",
+   "equity": 499.67,
+   "drawdown_pct": 0.58
+  },
+  {
+   "date": "2026-11-11",
+   "equity": 499.67,
+   "drawdown_pct": 0.58
+  },
+  {
+   "date": "2026-11-12",
+   "equity": 503.48,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-13",
+   "equity": 500.72,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-14",
+   "equity": 500.72,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-15",
+   "equity": 500.72,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-16",
+   "equity": 500.72,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-17",
+   "equity": 502.73,
+   "drawdown_pct": 0.15
+  },
+  {
+   "date": "2026-11-18",
+   "equity": 502.73,
+   "drawdown_pct": 0.15
+  },
+  {
+   "date": "2026-11-19",
+   "equity": 499.98,
+   "drawdown_pct": 0.7
+  },
+  {
+   "date": "2026-11-20",
+   "equity": 499.98,
+   "drawdown_pct": 0.7
+  },
+  {
+   "date": "2026-11-21",
+   "equity": 504.99,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-22",
+   "equity": 504.99,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-23",
+   "equity": 504.99,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-24",
+   "equity": 502.23,
+   "drawdown_pct": 0.55
+  },
+  {
+   "date": "2026-11-25",
+   "equity": 501.99,
+   "drawdown_pct": 0.59
+  },
+  {
+   "date": "2026-11-26",
+   "equity": 501.99,
+   "drawdown_pct": 0.59
+  },
+  {
+   "date": "2026-11-27",
+   "equity": 505.01,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-28",
+   "equity": 505.01,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 505.01,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 505.01,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "equity": 507.65,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 507.65,
+   "drawdown_pct": 0.0
+  }
+ ],
+ "halts": []
+}

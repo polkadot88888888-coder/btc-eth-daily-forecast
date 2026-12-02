@@ -3,6 +3,11 @@ name: macro-snapshot
 # Тянет макро (акции, доходности, доллар, нефть, VIX) из FRED и кладёт снимок в
 # data/macro.json. Запускается до ежедневной рутины прогноза (она в 12:08 UTC),
 # чтобы та прочитала свежий снимок из склонированного репозитория.
+#
+# Увага (табло v2): cron у GitHub працює лише з дефолтної гілки, тож кроки v2 нижче (options, cme_gap,
+# polymarket, skew, night) почнуть запускатися за розкладом тільки після злиття board-v2 у main.
+# Пуш від GITHUB_TOKEN не запускає deploy-site за push, тому deploy-site слухає завершення цього
+# workflow через workflow_run (див. deploy-site.yml) — дані 11:00 з'являться на табло одразу.
 
 on:
   schedule:
@@ -29,7 +34,8 @@ jobs:
       - name: Fetch macro snapshot (FRED)
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python3 scripts/macro.py
+        # збій FRED не має зупиняти решту кроків (табло v2, деривативи): пишемо в лог і йдемо далі
+        run: python3 scripts/macro.py || echo "macro failed, skip"
 
       - name: Fetch cross-asset (gold, forex, BTC↔Nasdaq)
         env:
@@ -49,16 +55,56 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/directions.py || echo "directions failed, skip"
 
+      # ── Табло v2: дані (docs/board-v2-spec.md). Кожен крок незалежний: падіння
+      #    одного джерела не ламає інші; недоступне поле пишеться як null + причина.
+      - name: Options — nearest significant expiry (Deribit, BTC+ETH)
+        run: python3 scripts/options.py all || echo "options failed, skip"
+
+      - name: Options ladder — expiries ≤40d, ATM IV, EM, max pain, events (Deribit, BTC+ETH)
+        run: |
+          python3 scripts/options_ladder.py || echo "options_ladder failed, skip"
+          # нагадування: календар подій закінчується раніше за найдальшу серію → дописати звірені дати в data/events.json
+          python3 -c "import json;w=json.load(open('data/options_ladder.json')).get('events_warning');print('::warning title=Календар подій::'+w if w else 'календар подій: ок')" || true
+
+      - name: TA levels — EMA, VWAP, POC/VAH/VAL, fractals, 72h range (Deribit, BTC+ETH)
+        run: python3 scripts/ta_levels.py || echo "ta_levels failed, skip"
+
+      - name: CME gap + fill stats (Yahoo BTC=F)
+        run: python3 scripts/cme_gap.py || echo "cme_gap failed, skip"
+
+      - name: Polymarket markets (Gamma API)
+        run: python3 scripts/polymarket.py || echo "polymarket failed, skip"
+
+      - name: Skew index −3…+3 and signals 9a–9d (Coinalyze / OKX / Deribit)
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: python3 scripts/skew.py || echo "skew failed, skip"
+
+      - name: Order book imbalance + taker delta for Savage (OKX, Coinbase)
+        run: python3 scripts/orderbook.py --snapshots 5 --gap 30 || echo "orderbook failed, skip"
+
+      - name: Night monitor 21:30–06:30 UTC (winter) (Coinalyze / OKX / Deribit)
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: python3 scripts/night.py || echo "night failed, skip"
+
       - name: Commit and push
         run: |
           git config user.name "macro-bot"
           git config user.email "macro-bot@users.noreply.github.com"
-          git add data/macro.json data/crossasset.json data/crossasset_state.json \
-                  data/derivs.json data/derivs_state.json data/directions.json data/liqmap.json 2>/dev/null || true
+          # по одному файлу: git add із відсутнім шляхом не додав би нічого
+          for f in data/macro.json data/crossasset.json data/crossasset_state.json \
+                   data/derivs.json data/derivs_state.json data/directions.json data/liqmap.json \
+                   data/options_BTC.json data/options_ETH.json data/options_ladder.json data/ta_levels.json data/orderbook.json \
+                   data/desk/cme_gaps.json \
+                   data/polymarket.json data/skew.json data/night.json data/signals.jsonl; do
+            [ -e "$f" ] && git add "$f" || true
+          done
           if git diff --staged --quiet; then
             echo "No data changes"
           else
-            git commit -m "Снимок данных $(date -u +%Y-%m-%d) (макро + кросс-активы + деривативы)"
-            git pull --rebase --autostash origin main || true
-            git push
+            git commit -m "Снимок данных $(date -u +%Y-%m-%d) (макро + кросс-активы + деривативы + табло v2)"
+            # гілка, з якої запущено workflow (не main): ручний запуск на board-v2 не перебазує її на main
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

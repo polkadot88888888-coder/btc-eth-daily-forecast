@@ -7,6 +7,11 @@ name: deploy-site
 on:
   push:
     branches: [main]
+  # пуш від GITHUB_TOKEN (macro-snapshot) не запускає push-тригер — тому окремо слухаємо його завершення
+  workflow_run:
+    workflows: [macro-snapshot]
+    types: [completed]
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
@@ -29,6 +34,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # Перевірка денних файлів табло v2 (схема + смислові правила §7.4 + публічність).
+      # Невалідний файл переноситься в data/desk/_rejected/, і збірка бере попередній валідний
+      # (табло покаже бурштинову/червону мітку свіжості). Список заборонених імен — із секрету DESK_DENYLIST
+      # (рядки або коми; приватні фразові правила — рядками «re:…»; у репозиторії імен немає). Без секрету
+      # перевірку імен і приватних фраз пропущено з попередженням; решта правил --all-public однаково блокує деплой.
+      # Тести скриптів табло (≈0.2 с): зламаний скрипт не має дійти до Pages.
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+      - name: Validate desk files
+        env:
+          DESK_DENYLIST_TEXT: ${{ secrets.DESK_DENYLIST }}
+        run: |
+          if [ -z "$DESK_DENYLIST_TEXT" ]; then
+            echo "::warning title=DESK_DENYLIST::секрету DESK_DENYLIST немає — імена й приватні фрази S13 НЕ перевіряються (Settings → Secrets → Actions)"
+          fi
+          python3 scripts/validate_desk.py --quarantine || echo "validate_desk: є невалідні файли, вони відкладені"
+          # блокуючий крок: знахідка приватного (шлях, Telegram, ім'я чи приватна фраза зі списку) зупиняє деплой
+          python3 scripts/validate_desk.py --all-public
       - name: Build dashboard
         run: python3 scripts/build_site.py
       - uses: actions/configure-pages@v5

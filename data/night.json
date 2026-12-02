@@ -1,0 +1,135 @@
+{
+  "schema": "night/v1",
+  "generated_at": "2026-12-02T08:19:04Z",
+  "ok": true,
+  "approx": "≈ OKX (без ключа Coinalyze; пороги S13 задані для Binance)",
+  "night_monitor": {
+    "window": {
+      "from_utc": "2026-12-01T21:30:00Z",
+      "to_utc": "2026-12-02T06:30:00Z",
+      "label": "21:30–06:30 UTC"
+    },
+    "checked_at": "2026-12-02T08:19:04Z",
+    "metrics": [
+      {
+        "key": "price_move",
+        "label": "Рух BTC за 1 год (макс.)",
+        "value": 0.89,
+        "unit": "%",
+        "threshold": 1.5,
+        "triggered": false,
+        "detail": "напрям ▼; мінімум ночі $59 452, максимум $60 464"
+      },
+      {
+        "key": "liq_4h",
+        "label": "Ліквідації за 4 год",
+        "value": null,
+        "unit": "BTC",
+        "threshold": 300,
+        "triggered": false,
+        "detail": "немає даних: ліквідації в BTC лише з Coinalyze (потрібен ключ)"
+      },
+      {
+        "key": "oi_4h",
+        "label": "OI за 4 год",
+        "value": -2.64,
+        "unit": "%",
+        "threshold": 4.0,
+        "triggered": false,
+        "detail": "OI 33.3 тис. BTC, ≈ OKX BTC-USDT-SWAP"
+      },
+      {
+        "key": "funding",
+        "label": "Funding",
+        "value": 0.0047,
+        "unit": "%",
+        "threshold": 0.02,
+        "triggered": false,
+        "detail": "норма; ≈ OKX: поточна ставка на момент запуску, не нічна"
+      },
+      {
+        "key": "cvd_4h",
+        "label": "CVD перпа за 4 год",
+        "value": -1249,
+        "unit": "BTC",
+        "threshold": 4000,
+        "triggered": false,
+        "detail": "≈ OKX taker-volume, поріг для Binance"
+      },
+      {
+        "key": "dvol",
+        "label": "DVOL",
+        "value": 45.7,
+        "unit": "п.",
+        "threshold": 45,
+        "triggered": true,
+        "detail": "найбільша зміна за 4 год -3.6 п."
+      },
+      {
+        "key": "blocks",
+        "label": "Блоки ≥200 BTC",
+        "value": 0,
+        "unit": "шт.",
+        "threshold": 1,
+        "triggered": false,
+        "detail": "переглянуто угод: 1795"
+      }
+    ],
+    "blocks": [],
+    "signals": [],
+    "alarms_count": 1,
+    "verdict": {
+      "futures": "Ліквідацій у BTC немає в даних. OI змінювався до -2.6% за 4 год. Палива для сквізу за сигналами №9 немає.",
+      "options": "DVOL 45.7 — вище 45: опціони дорогі, купувати рух дорого. Різка зміна волатильності -3.6 п. за 4 год."
+    },
+    "sources": [
+      "deribit",
+      "okx"
+    ]
+  },
+  "skew_index": {
+    "value": 0,
+    "label": "рівновага",
+    "components": {
+      "oi": {
+        "score": 0,
+        "oi_chg_pct_4h": 0.74,
+        "price_chg_pct_4h": 0.16
+      },
+      "funding": {
+        "score": 0,
+        "funding_pct": 0.0047
+      },
+      "cvd": {
+        "score": 0,
+        "cvd_btc_4h": 485.0
+      }
+    },
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "prev": null,
+    "history": [
+      {
+        "date": "2026-12-02",
+        "value": 0
+      }
+    ]
+  },
+  "thresholds": {
+    "price_move": 1.5,
+    "liq_4h": 300,
+    "oi_4h": 4.0,
+    "funding": 0.02,
+    "funding_neg": -0.01,
+    "cvd_4h": 4000,
+    "dvol": 45,
+    "dvol_4h": 3,
+    "blocks": 1,
+    "block_size": 200
+  },
+  "errors": [
+    "oi coinalyze: немає COINALYZE_API_KEY",
+    "cvd coinalyze: немає COINALYZE_API_KEY",
+    "liq: немає COINALYZE_API_KEY",
+    "funding coinalyze: немає COINALYZE_API_KEY"
+  ]
+}
