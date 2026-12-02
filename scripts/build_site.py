@@ -2075,13 +2075,13 @@ def render_directions(dd, C):
 
 # ============================================================ 0. Навігація, шапка, банери
 
-NAV = [("today", "Сьогодні"), ("setups", "Сетапи"), ("methods", "Методи"), ("options", "Опціони"),
-       ("night", "Ніч"), ("cme", "CME"), ("pm", "Polymarket"), ("levels", "Рівні"), ("forecasts", "Прогнози"),
+NAV = [("today", "Сьогодні"), ("levels", "Рівні"), ("setups", "Сетапи"), ("methods", "Методи"), ("options", "Опціони"),
+       ("night", "Ніч"), ("cme", "CME"), ("pm", "Polymarket"), ("forecasts", "Прогнози"),
        ("stats", "Статистика"), ("paper", "Паперовий рахунок"), ("bg", "Фон")]
 NAV_SUB = {"options": [("ladder", "Драбина експірацій"), ("walls", "Стіни й max pain")],
            "methods": [("m-savage", "Savage"), ("m-doubletop", "DOUBLETOP"), ("m-s13", "S13"), ("m-claude", "Claude"),
                        ("m-compare", "Порівняння")]}
-TABBAR = ["today", "setups", "options", "methods"]
+TABBAR = ["today", "levels", "setups", "options", "methods"]
 NAV_SHORT = {"paper": "Рахунок", "pm": "Polymkt", "stats": "Статист."}   # вузька іконкова смуга 768–1099 px
 _IC = {
     "today": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
@@ -4809,7 +4809,7 @@ nav.side{display:none}
 .mtop{margin:0;min-height:48px}
 .banner.sample{padding:6px 12px;min-height:32px;font-size:12.5px}
 .banner.sample .ph{display:inline!important}
-nav.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;
+nav.tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;
 height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
 background:rgba(12,14,29,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 nav.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--mut);
@@ -5043,10 +5043,11 @@ def build(args):
     C["fresh"] = freshness(C)
 
     blocks = [(render_mtop, None, "шапка"), (render_banners, None, "банери"),
-              (render_today, "today", "Сьогодні"), (render_setups, "setups", "Сетапи"),
+              (render_today, "today", "Сьогодні"), (render_levels, "levels", "Рівні"),
+              (render_setups, "setups", "Сетапи"),
               (render_methods, "methods", "Методи"), (render_options, "options", "Опціони"),
               (render_night, "night", "Ніч"), (render_cme, "cme", "Геп CME"), (render_pm, "pm", "Polymarket"),
-              (render_levels, "levels", "Рівні"), (render_forecasts, "forecasts", "Прогнози"),
+              (render_forecasts, "forecasts", "Прогнози"),
               (render_stats, "stats", "Статистика"), (render_paper, "paper", "500$ → 5M · папір"),
               (render_bg, "bg", "Фон"), (render_footer, None, "підвал"), (render_navlist, None, "список розділів")]
     parts = []

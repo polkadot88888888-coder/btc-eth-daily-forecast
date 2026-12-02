@@ -731,9 +731,9 @@ def semantic_errors_v3(d, portfolio=None, live=False):
             errs.append(f"$.paper_trades[{i}]: risk_pct вище межі правил (v3 п.11)")
         if isnum(plan.get("leverage")) and isnum(rules.get("max_leverage")) and plan["leverage"] > rules["max_leverage"]:
             errs.append(f"$.paper_trades[{i}]: плече вище межі правил (v3 п.11)")
-    # Лист: сетап з оцінкою C у рядку «🧭 Сетапи дня» прямо названий «слабкий» (інакше читач приймає його
-    # за рекомендацію, а на табло він поза «найкращими»).
-    labels = {"savage": "savage", "doubletop": "doubletop", "s13": "s13", "claude": "claude"}
+    # Лист: оцінка сетапу в рядку «🧭 Сетапи дня» — словом (A «сильний», B «середній», C «слабкий»), інакше
+    # читач не відрізнить рекомендацію від слабкої ідеї (C на табло поза «найкращими»).
+    word = {"A": "сильн", "B": "середн", "C": "слабк"}
     best = {}
     for s in setups:
         if s.get("status") in ("active", "watch") and s.get("grade") in GRADE_RANK:
@@ -741,13 +741,19 @@ def semantic_errors_v3(d, portfolio=None, live=False):
             if m not in best or GRADE_RANK[s["grade"]] < GRADE_RANK[best[m]]:
                 best[m] = s["grade"]
     for i, line in enumerate(d.get("mail_lines") or []):
-        if not isinstance(line, str) or "слабк" in line.lower():
+        if not isinstance(line, str):
             continue
         low = line.lower()
-        m = next((k for k, v in labels.items() if v in low.split(":")[0]), None)
-        if "(c)" in low or "(с)" in low or (m and best.get(m) == "C" and "без угоди" not in low):
-            errs.append(f"$.mail_lines[{i}]: сетап з оцінкою C назви в листі «слабкий» "
-                        f"(напр. «🧭 DOUBLETOP: слабкий сетап (C) — …»)")
+        head = low.split(":")[0]
+        m = next((k for k in ("savage", "doubletop", "s13", "claude") if k in head), None)
+        g = next((x for x in ("A", "B", "C") if f"({x.lower()})" in low or (x == "C" and "(с)" in low)), None)
+        if g is None and m and "без угоди" not in low:
+            g = best.get(m)
+        if g and word[g] not in low:
+            errs.append(f"$.mail_lines[{i}]: оцінку {g} напиши словом «{word[g]}{'ий' if g != 'B' else 'ій'}» "
+                        f"(напр. «… (слабкий, лише вивчати)»)")
+        if len(line) > 160:
+            warns.append(f"$.mail_lines[{i}]: рядок {len(line)} симв. — у листі лише конкретика, ≤120")
     size = len(json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))   # як пише desk_assemble
     if size > MAX_DAY_BYTES_V3:
         errs.append(f"$: денний файл {size} байт > {MAX_DAY_BYTES_V3} (v3 п.12)")
