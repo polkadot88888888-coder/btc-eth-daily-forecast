@@ -1,69 +1,91 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-02T01:54:23Z",
+  "generated_at": "2026-12-03T12:59:44Z",
   "ok": true,
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": -2,
+    "label": "шорти переповнені",
     "components": {
       "oi": {
-        "score": 0,
-        "oi_chg_pct_4h": -2.47,
-        "price_chg_pct_4h": -1.04
+        "score": -1,
+        "oi_chg_pct_4h": 2.72,
+        "price_chg_pct_4h": -6.56
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0078
+        "funding_pct": 0.0002
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": -1249.0
+        "score": -1,
+        "cvd_btc_4h": -17340.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
-    "prev": null,
+    "meaning": "Шорти набрали багато позицій: є паливо для сквізу вгору. Індекс показує паливо, а не напрям.",
+    "prev": 0,
     "history": [
       {
         "date": "2026-12-02",
         "value": 0
+      },
+      {
+        "date": "2026-12-03",
+        "value": -2
       }
     ]
   },
-  "signals_now": [],
+  "signals_now": [
+    {
+      "code": "9a",
+      "at": "2026-12-03T12:00:00Z",
+      "fuel": "none",
+      "text": "CVD перпа за 4 год −17 340 BTC: дуже сильні ринкові продажі.",
+      "check_due": "2026-12-04T12:00:00Z",
+      "result": null
+    },
+    {
+      "code": "9b",
+      "at": "2026-12-03T12:00:00Z",
+      "fuel": "short_squeeze",
+      "text": "Ціна й CVD униз, OI +2.7%: шорти набирають, є паливо для сквізу вгору.",
+      "check_due": "2026-12-04T12:00:00Z",
+      "result": null
+    }
+  ],
   "inputs": {
-    "price": 59805.0,
-    "price_chg_pct_4h": -1.04,
-    "oi": 33002.8497,
-    "oi_chg_pct_4h": -2.4743,
-    "oi_up_max_pct": -0.0891,
-    "cvd_btc_4h": -1249.2716,
-    "funding_pct": 0.0078,
+    "price": 52393.5,
+    "price_chg_pct_4h": -6.5611,
+    "oi": 117798.003,
+    "oi_chg_pct_4h": 2.7217,
+    "oi_up_max_pct": 2.7217,
+    "cvd_btc_4h": -17339.666,
+    "funding_pct": 0.0002,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": null,
-    "liq_short_4h": null
+    "liq_long_4h": 2660.73,
+    "liq_short_4h": 250.254
   },
-  "source": "≈ OKX (без ключа Coinalyze; пороги S13 задані для Binance)",
-  "errors": [
-    "oi coinalyze: немає COINALYZE_API_KEY",
-    "cvd coinalyze: немає COINALYZE_API_KEY",
-    "liq: немає COINALYZE_API_KEY",
-    "funding coinalyze: немає COINALYZE_API_KEY"
-  ],
+  "source": "Coinalyze, Binance BTCUSDT-перп",
+  "errors": [],
   "history": [
     {
       "date": "2026-12-02",
       "value": 0
+    },
+    {
+      "date": "2026-12-03",
+      "value": -2
     }
   ],
   "sources": {
     "price": "deribit",
     "dvol": "deribit",
-    "oi": "okx",
-    "cvd": "okx",
-    "funding": "okx"
+    "oi": "coinalyze",
+    "cvd": "coinalyze",
+    "liq": "coinalyze",
+    "funding": "coinalyze"
   },
-  "at": "2026-12-02T01:00:00Z",
-  "signals_logged": 0,
+  "at": "2026-12-03T12:00:00Z",
+  "signals_scanned": 14,
+  "signals_logged": 4,
   "backchecked": 0
 }

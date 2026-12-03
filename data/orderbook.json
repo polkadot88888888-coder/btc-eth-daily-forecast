@@ -1,0 +1,105 @@
+{
+ "generated_at": "2026-12-03T13:02:05Z",
+ "source": "OKX books-full (spot, swap), Coinbase level2 (spot), OKX rubik taker-volume (spot, 1H)",
+ "method": "I(d) = (Σbids − Σasks)/(Σbids + Σasks) у межах d% від mid; середнє з N знімків; savage.md §3.3",
+ "snapshots": 5,
+ "assets": {
+  "BTC": {
+   "spot": {
+    "I": {
+     "0.25": -0.037,
+     "0.5": -0.083,
+     "1.0": -0.16
+    },
+    "dominance": "asks",
+    "venues": {
+     "okx:BTC-USDT": {
+      "0.25": 0.104,
+      "0.5": 0.184,
+      "1.0": 0.125
+     },
+     "coinbase:BTC-USD": {
+      "0.25": -0.179,
+      "0.5": -0.351,
+      "1.0": -0.444
+     }
+    }
+   },
+   "perp": {
+    "I": {
+     "0.25": -0.048,
+     "0.5": -0.047,
+     "1.0": -0.045
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:BTC-USDT-SWAP": {
+      "0.25": -0.048,
+      "0.5": -0.047,
+      "1.0": -0.045
+     }
+    }
+   },
+   "taker_spot": {
+    "unit": "BTC",
+    "d6": -1430.1,
+    "d6_prev": -448.9,
+    "d24": -1870.1,
+    "d72": -1062.1,
+    "negative_weakening": false,
+    "last_hour_utc": "2026-12-03T12:00Z"
+   },
+   "spot_perp_divergence": false,
+   "state_data_ok": true
+  },
+  "ETH": {
+   "spot": {
+    "I": {
+     "0.25": 0.003,
+     "0.5": -0.089,
+     "1.0": -0.14
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:ETH-USDT": {
+      "0.25": 0.084,
+      "0.5": 0.055,
+      "1.0": 0.055
+     },
+     "coinbase:ETH-USD": {
+      "0.25": -0.079,
+      "0.5": -0.232,
+      "1.0": -0.334
+     }
+    }
+   },
+   "perp": {
+    "I": {
+     "0.25": -0.075,
+     "0.5": -0.109,
+     "1.0": -0.075
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:ETH-USDT-SWAP": {
+      "0.25": -0.075,
+      "0.5": -0.109,
+      "1.0": -0.075
+     }
+    }
+   },
+   "taker_spot": {
+    "unit": "ETH",
+    "d6": -8587.2,
+    "d6_prev": -3438.0,
+    "d24": -11880.6,
+    "d72": -8854.2,
+    "negative_weakening": false,
+    "last_hour_utc": "2026-12-03T12:00Z"
+   },
+   "spot_perp_divergence": false,
+   "state_data_ok": true
+  }
+ },
+ "errors": {}
+}
