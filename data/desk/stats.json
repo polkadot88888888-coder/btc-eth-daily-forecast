@@ -1,24 +1,29 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-02T12:14:30Z",
+ "updated": "2026-12-04T12:15:32Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 151,
-  "brier": 0.1963,
-  "brier_30d": 0.1877,
+  "n": 157,
+  "brier": 0.2002,
+  "brier_30d": 0.1972,
   "coin": 0.25,
-  "skill_pct": 21.5,
+  "skill_pct": 19.9,
   "by_type": [
    {
     "type": "touch",
-    "n": 107,
-    "brier": 0.2067
+    "n": 111,
+    "brier": 0.2071
    },
    {
     "type": "close",
-    "n": 25,
-    "brier": 0.1873
+    "n": 26,
+    "brier": 0.2017
+   },
+   {
+    "type": "range",
+    "n": 1,
+    "brier": 0.36
    },
    {
     "type": "other",
@@ -36,20 +41,20 @@
    {
     "bin": "0.2-0.3",
     "p_mean": 0.248,
-    "hit_rate": 0.2,
-    "n": 35
+    "hit_rate": 0.194,
+    "n": 36
    },
    {
     "bin": "0.3-0.4",
-    "p_mean": 0.341,
-    "hit_rate": 0.417,
-    "n": 36
+    "p_mean": 0.34,
+    "hit_rate": 0.405,
+    "n": 37
    },
    {
     "bin": "0.4-0.5",
     "p_mean": 0.416,
-    "hit_rate": 0.355,
-    "n": 31
+    "hit_rate": 0.394,
+    "n": 33
    },
    {
     "bin": "0.5-0.6",
@@ -59,15 +64,15 @@
    },
    {
     "bin": "0.6-0.7",
-    "p_mean": 0.651,
-    "hit_rate": 0.818,
-    "n": 11
+    "p_mean": 0.647,
+    "hit_rate": 0.75,
+    "n": 12
    },
    {
     "bin": "0.7-0.8",
-    "p_mean": 0.729,
-    "hit_rate": 0.667,
-    "n": 12
+    "p_mean": 0.731,
+    "hit_rate": 0.615,
+    "n": 13
    },
    {
     "bin": "0.8-0.9",
@@ -89,7 +94,7 @@
    },
    {
     "date": "2026-10-29",
-    "brier_roll30": 0.2783
+    "brier_roll30": 0.2782
    },
    {
     "date": "2026-10-30",
@@ -206,6 +211,14 @@
    {
     "date": "2026-11-30",
     "brier_roll30": 0.1877
+   },
+   {
+    "date": "2026-12-03",
+    "brier_roll30": 0.1951
+   },
+   {
+    "date": "2026-12-04",
+    "brier_roll30": 0.1972
    }
   ]
  },
@@ -364,11 +377,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 2,
-    "no": 6,
+    "wait": 3,
+    "no": 13,
     "no_data": 0
    },
-   "evaluated_days": 1
+   "evaluated_days": 2
   },
   "claude": {
    "published": 0,
