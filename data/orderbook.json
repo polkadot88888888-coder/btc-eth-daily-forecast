@@ -1,32 +1,105 @@
 {
- "generated_at": "2026-12-04T12:10:09Z",
+ "generated_at": "2026-12-04T19:32:23Z",
  "source": "OKX books-full (spot, swap), Coinbase level2 (spot), OKX rubik taker-volume (spot, 1H)",
  "method": "I(d) = (Σbids − Σasks)/(Σbids + Σasks) у межах d% від mid; середнє з N знімків; savage.md §3.3",
- "snapshots": 1,
+ "snapshots": 5,
  "assets": {
   "BTC": {
-   "spot": null,
-   "perp": null,
-   "taker_spot": null,
+   "spot": {
+    "I": {
+     "0.25": -0.088,
+     "0.5": -0.23,
+     "1.0": -0.179
+    },
+    "dominance": "asks",
+    "venues": {
+     "okx:BTC-USDT": {
+      "0.25": -0.103,
+      "0.5": -0.3,
+      "1.0": -0.123
+     },
+     "coinbase:BTC-USD": {
+      "0.25": -0.073,
+      "0.5": -0.16,
+      "1.0": -0.236
+     }
+    }
+   },
+   "perp": {
+    "I": {
+     "0.25": 0.011,
+     "0.5": 0.036,
+     "1.0": 0.071
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:BTC-USDT-SWAP": {
+      "0.25": 0.011,
+      "0.5": 0.036,
+      "1.0": 0.071
+     }
+    }
+   },
+   "taker_spot": {
+    "unit": "BTC",
+    "d6": -561.0,
+    "d6_prev": -280.2,
+    "d24": -824.5,
+    "d72": -2598.1,
+    "negative_weakening": false,
+    "last_hour_utc": "2026-12-04T19:00Z"
+   },
    "spot_perp_divergence": false,
-   "state_data_ok": false
+   "state_data_ok": true
   },
   "ETH": {
-   "spot": null,
-   "perp": null,
-   "taker_spot": null,
+   "spot": {
+    "I": {
+     "0.25": -0.033,
+     "0.5": -0.032,
+     "1.0": 0.011
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:ETH-USDT": {
+      "0.25": -0.027,
+      "0.5": -0.014,
+      "1.0": 0.006
+     },
+     "coinbase:ETH-USD": {
+      "0.25": -0.039,
+      "0.5": -0.049,
+      "1.0": 0.017
+     }
+    }
+   },
+   "perp": {
+    "I": {
+     "0.25": 0.081,
+     "0.5": 0.037,
+     "1.0": 0.003
+    },
+    "dominance": "none",
+    "venues": {
+     "okx:ETH-USDT-SWAP": {
+      "0.25": 0.081,
+      "0.5": 0.037,
+      "1.0": 0.003
+     }
+    }
+   },
+   "taker_spot": {
+    "unit": "ETH",
+    "d6": -5057.6,
+    "d6_prev": -461.3,
+    "d24": -8669.9,
+    "d72": -23191.8,
+    "negative_weakening": false,
+    "last_hour_utc": "2026-12-04T19:00Z"
+   },
    "spot_perp_divergence": false,
-   "state_data_ok": false
+   "state_data_ok": true
   }
  },
- "errors": {
-  "okx:BTC-USDT": "RuntimeError: https://www.okx.com/api/v5/market/books-full: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo",
-  "coinbase:BTC-USD": "RuntimeError: https://api.exchange.coinbase.com/products/BTC-USD/book: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network s",
-  "okx:BTC-USDT-SWAP": "RuntimeError: https://www.okx.com/api/v5/market/books-full: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo",
-  "okx:ETH-USDT": "RuntimeError: https://www.okx.com/api/v5/market/books-full: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo",
-  "coinbase:ETH-USD": "RuntimeError: https://api.exchange.coinbase.com/products/ETH-USD/book: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network s",
-  "okx:ETH-USDT-SWAP": "RuntimeError: https://www.okx.com/api/v5/market/books-full: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo",
-  "taker:BTC": "RuntimeError: https://www.okx.com/api/v5/rubik/stat/taker-volume: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network settin",
-  "taker:ETH": "RuntimeError: https://www.okx.com/api/v5/rubik/stat/taker-volume: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network settin"
- }
+ "errors": {}
 }

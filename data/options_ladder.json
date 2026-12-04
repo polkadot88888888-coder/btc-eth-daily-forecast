@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T12:09:08Z",
+  "generated_at": "2026-12-04T19:29:57Z",
   "source": "deribit public API",
   "max_days": 40,
   "events_source": "builtin",
@@ -7,57 +7,57 @@
   "note": "Навчальна аналітика, не фінпорада. em = spot × ATM IV × √(dte/365), 1σ.",
   "assets": {
     "BTC": {
-      "spot": 51104.59,
+      "spot": 49403.6,
       "expiries": [
         {
           "code": "5DEC26",
           "expiry_utc": "2026-12-05T08:00:00Z",
           "kind": "daily",
-          "dte": 0.83,
-          "forward": 51103.78,
-          "atm_iv": 140.3,
-          "em_usd": 3412,
-          "em_pct": 6.68,
+          "dte": 0.52,
+          "forward": 49425.1,
+          "atm_iv": 110.8,
+          "em_usd": 2068,
+          "em_pct": 4.19,
           "range_1s": [
-            47693,
-            54516
+            47336,
+            51471
           ],
-          "max_pain": 55000.0,
-          "max_pain_sigma": 1.14,
-          "pc_ratio": 1.09,
-          "call_oi": 1951.9,
-          "put_oi": 2128.4,
-          "oi_share_pct": 1.0,
-          "oi_usd": 208522059,
+          "max_pain": 54000.0,
+          "max_pain_sigma": 2.22,
+          "pc_ratio": 1.0,
+          "call_oi": 2667.5,
+          "put_oi": 2663.0,
+          "oi_share_pct": 1.3,
+          "oi_usd": 263345890,
           "top_calls": [
             {
-              "strike": 55000.0,
-              "oi": 315.0
+              "strike": 52000.0,
+              "oi": 486.8
             },
             {
-              "strike": 52000.0,
-              "oi": 294.9
+              "strike": 55000.0,
+              "oi": 473.7
             },
             {
               "strike": 60000.0,
-              "oi": 199.1
+              "oi": 200.3
             }
           ],
           "top_puts": [
             {
+              "strike": 40000.0,
+              "oi": 398.9
+            },
+            {
               "strike": 45000.0,
-              "oi": 293.3
+              "oi": 342.2
             },
             {
               "strike": 55000.0,
-              "oi": 263.2
-            },
-            {
-              "strike": 52000.0,
-              "oi": 228.9
+              "oi": 258.6
             }
           ],
-          "atm_spread_pct": 4.7,
+          "atm_spread_pct": 6.0,
           "strikes_n": 37,
           "strikes": [
             45000,
@@ -74,87 +74,70 @@
             53500,
             54000,
             54500,
-            55000,
-            56000,
-            56500,
-            57000,
-            57500,
-            58000,
-            58500,
-            59000,
-            59500,
-            60000,
-            60500,
-            61000
+            55000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "6DEC26",
           "expiry_utc": "2026-12-06T08:00:00Z",
           "kind": "daily",
-          "dte": 1.83,
-          "forward": 51103.48,
-          "atm_iv": 108.9,
-          "em_usd": 3937,
-          "em_pct": 7.7,
+          "dte": 1.52,
+          "forward": 49412.15,
+          "atm_iv": 89.3,
+          "em_usd": 2848,
+          "em_pct": 5.76,
           "range_1s": [
-            47168,
-            55041
+            46556,
+            52251
           ],
-          "max_pain": 57000.0,
-          "max_pain_sigma": 1.5,
-          "pc_ratio": 1.27,
-          "call_oi": 1142.8,
-          "put_oi": 1449.0,
-          "oi_share_pct": 0.6,
-          "oi_usd": 132452876,
+          "max_pain": 56500.0,
+          "max_pain_sigma": 2.49,
+          "pc_ratio": 1.17,
+          "call_oi": 1376.9,
+          "put_oi": 1616.0,
+          "oi_share_pct": 0.7,
+          "oi_usd": 147860034,
           "top_calls": [
             {
               "strike": 61000.0,
               "oi": 226.2
             },
             {
-              "strike": 64000.0,
-              "oi": 96.0
+              "strike": 60500.0,
+              "oi": 170.2
             },
             {
-              "strike": 60000.0,
-              "oi": 89.2
+              "strike": 62000.0,
+              "oi": 96.8
             }
           ],
           "top_puts": [
             {
               "strike": 54000.0,
-              "oi": 203.2
+              "oi": 201.2
             },
             {
-              "strike": 57000.0,
-              "oi": 144.8
+              "strike": 45000.0,
+              "oi": 186.9
             },
             {
-              "strike": 58500.0,
-              "oi": 143.0
+              "strike": 40000.0,
+              "oi": 155.7
             }
           ],
-          "atm_spread_pct": 4.9,
-          "strikes_n": 37,
+          "atm_spread_pct": 4.4,
+          "strikes_n": 38,
           "strikes": [
             45000,
             46000,
             47000,
             48000,
             49000,
+            49500,
             50000,
             50500,
             51000,
@@ -170,81 +153,64 @@
             56000,
             56500,
             57000,
-            57500,
-            58000,
-            58500,
-            59000,
-            59500,
-            60000,
-            60500,
-            61000,
-            61500,
-            62000
+            57500
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "7DEC26",
           "expiry_utc": "2026-12-07T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 51096.7,
-          "atm_iv": 102.7,
-          "em_usd": 4618,
-          "em_pct": 9.04,
+          "dte": 2.52,
+          "forward": 49417.3,
+          "atm_iv": 91.9,
+          "em_usd": 3773,
+          "em_pct": 7.64,
           "range_1s": [
-            46486,
-            55723
+            45630,
+            53177
           ],
           "max_pain": 53500.0,
-          "max_pain_sigma": 0.52,
-          "pc_ratio": 1.83,
-          "call_oi": 979.8,
-          "put_oi": 1795.4,
-          "oi_share_pct": 0.7,
-          "oi_usd": 141825458,
+          "max_pain_sigma": 1.09,
+          "pc_ratio": 2.06,
+          "call_oi": 1042.1,
+          "put_oi": 2150.4,
+          "oi_share_pct": 0.8,
+          "oi_usd": 157720993,
           "top_calls": [
             {
               "strike": 55000.0,
-              "oi": 92.4
+              "oi": 92.1
             },
             {
               "strike": 54500.0,
-              "oi": 74.0
+              "oi": 71.0
             },
             {
-              "strike": 61000.0,
-              "oi": 64.7
+              "strike": 63000.0,
+              "oi": 66.4
             }
           ],
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 488.0
-            },
-            {
-              "strike": 50000.0,
-              "oi": 202.3
+              "oi": 718.2
             },
             {
               "strike": 45000.0,
-              "oi": 194.6
+              "oi": 223.6
+            },
+            {
+              "strike": 50000.0,
+              "oi": 203.7
             }
           ],
-          "atm_spread_pct": 2.8,
+          "atm_spread_pct": 3.3,
           "strikes_n": 30,
           "strikes": [
-            38000,
             40000,
             45000,
             46000,
@@ -270,73 +236,63 @@
             57500,
             58000,
             59000,
-            60000,
-            61000,
-            62000,
-            63000
+            60000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "8DEC26",
           "expiry_utc": "2026-12-08T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 51098.64,
-          "atm_iv": 102.7,
-          "em_usd": 5377,
-          "em_pct": 10.52,
+          "dte": 3.52,
+          "forward": 49412.6,
+          "atm_iv": 94.0,
+          "em_usd": 4559,
+          "em_pct": 9.23,
           "range_1s": [
-            45728,
-            56481
+            44845,
+            53962
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
+          "max_pain": 50500.0,
+          "max_pain_sigma": 0.24,
+          "pc_ratio": 0.7,
+          "call_oi": 110.8,
+          "put_oi": 77.6,
           "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "oi_usd": 9307638,
           "top_calls": [
             {
-              "strike": 51000.0,
-              "oi": 0
+              "strike": 56000.0,
+              "oi": 38.5
             },
             {
-              "strike": 53000.0,
-              "oi": 0
+              "strike": 55000.0,
+              "oi": 24.7
             },
             {
-              "strike": 38000.0,
-              "oi": 0
+              "strike": 52500.0,
+              "oi": 19.0
             }
           ],
           "top_puts": [
             {
-              "strike": 52500.0,
-              "oi": 0
+              "strike": 45000.0,
+              "oi": 31.3
             },
             {
-              "strike": 57000.0,
-              "oi": 0
+              "strike": 46000.0,
+              "oi": 28.1
             },
             {
-              "strike": 52000.0,
-              "oi": 0
+              "strike": 53000.0,
+              "oi": 4.0
             }
           ],
-          "atm_spread_pct": 2.4,
-          "strikes_n": 20,
+          "atm_spread_pct": 3.4,
+          "strikes_n": 22,
           "strikes": [
             38000,
             40000,
@@ -354,72 +310,67 @@
             52000,
             52500,
             53000,
+            53500,
             54000,
             55000,
             56000,
-            57000
+            57000,
+            58000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 6.83,
-          "forward": 51096.2,
-          "atm_iv": 100.7,
-          "em_usd": 7037,
-          "em_pct": 13.77,
+          "dte": 6.52,
+          "forward": 49403.21,
+          "atm_iv": 97.3,
+          "em_usd": 6426,
+          "em_pct": 13.01,
           "range_1s": [
-            44068,
-            58141
+            42977,
+            55830
           ],
           "max_pain": 59000.0,
-          "max_pain_sigma": 1.12,
+          "max_pain_sigma": 1.49,
           "pc_ratio": 1.15,
-          "call_oi": 11402.0,
-          "put_oi": 13060.6,
-          "oi_share_pct": 5.9,
-          "oi_usd": 1250151143,
+          "call_oi": 11838.0,
+          "put_oi": 13666.9,
+          "oi_share_pct": 6.0,
+          "oi_usd": 1260033878,
           "top_calls": [
             {
               "strike": 59000.0,
-              "oi": 2020.9
+              "oi": 1960.4
             },
             {
               "strike": 62000.0,
-              "oi": 1187.3
+              "oi": 1157.5
             },
             {
               "strike": 66000.0,
-              "oi": 1099.0
+              "oi": 1114.4
             }
           ],
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 1840.5
+              "oi": 1928.3
             },
             {
               "strike": 50000.0,
-              "oi": 1551.0
+              "oi": 1804.4
             },
             {
               "strike": 58000.0,
-              "oi": 1331.6
+              "oi": 1324.6
             }
           ],
-          "atm_spread_pct": 1.8,
+          "atm_spread_pct": 2.4,
           "strikes_n": 25,
           "strikes": [
             35000,
@@ -444,17 +395,10 @@
             65000,
             66000,
             67000,
-            68000,
-            70000
+            68000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -475,40 +419,40 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 13.83,
-          "forward": 51128.07,
-          "atm_iv": 88.7,
-          "em_usd": 8818,
-          "em_pct": 17.25,
+          "dte": 13.52,
+          "forward": 49410.78,
+          "atm_iv": 88.3,
+          "em_usd": 8395,
+          "em_pct": 16.99,
           "range_1s": [
-            42287,
-            59922
+            41009,
+            57799
           ],
           "max_pain": 58000.0,
-          "max_pain_sigma": 0.78,
-          "pc_ratio": 0.77,
-          "call_oi": 6531.3,
-          "put_oi": 5049.0,
-          "oi_share_pct": 2.8,
-          "oi_usd": 591806484,
+          "max_pain_sigma": 1.02,
+          "pc_ratio": 0.75,
+          "call_oi": 7215.6,
+          "put_oi": 5386.4,
+          "oi_share_pct": 3.0,
+          "oi_usd": 622584167,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 1887.0
+              "oi": 1844.8
             },
             {
               "strike": 66000.0,
-              "oi": 823.9
+              "oi": 823.8
             },
             {
               "strike": 62000.0,
-              "oi": 765.9
+              "oi": 783.0
             }
           ],
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 810.7
+              "oi": 1007.9
             },
             {
               "strike": 58000.0,
@@ -516,10 +460,10 @@
             },
             {
               "strike": 54000.0,
-              "oi": 596.0
+              "oi": 595.9
             }
           ],
-          "atm_spread_pct": 1.5,
+          "atm_spread_pct": 1.9,
           "strikes_n": 24,
           "strikes": [
             40000,
@@ -550,12 +494,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
-            {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
               "tier": "high",
@@ -581,30 +519,30 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 20.83,
-          "forward": 51180.56,
-          "atm_iv": 80.9,
-          "em_usd": 9873,
-          "em_pct": 19.32,
+          "dte": 20.52,
+          "forward": 49455.22,
+          "atm_iv": 81.2,
+          "em_usd": 9517,
+          "em_pct": 19.26,
           "range_1s": [
-            41231,
-            60978
+            39886,
+            58921
           ],
           "max_pain": 66000.0,
-          "max_pain_sigma": 1.51,
+          "max_pain_sigma": 1.74,
           "pc_ratio": 0.78,
-          "call_oi": 110768.0,
-          "put_oi": 86758.5,
-          "oi_share_pct": 47.7,
-          "oi_usd": 10094510797,
+          "call_oi": 112518.8,
+          "put_oi": 87296.5,
+          "oi_share_pct": 47.2,
+          "oi_usd": 9871595155,
           "top_calls": [
             {
               "strike": 80000.0,
-              "oi": 8477.7
+              "oi": 8502.8
             },
             {
               "strike": 60000.0,
-              "oi": 6674.9
+              "oi": 7128.1
             },
             {
               "strike": 100000.0,
@@ -614,18 +552,18 @@
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 8343.5
+              "oi": 8253.5
             },
             {
               "strike": 45000.0,
-              "oi": 7153.7
+              "oi": 7576.2
             },
             {
               "strike": 35000.0,
-              "oi": 6868.3
+              "oi": 7154.9
             }
           ],
-          "atm_spread_pct": 1.6,
+          "atm_spread_pct": 1.3,
           "strikes_n": 69,
           "strikes": [
             30000,
@@ -662,12 +600,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
-            {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
               "tier": "high",
@@ -693,51 +625,51 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 55.83,
-          "forward": 51353.91,
-          "atm_iv": 66.1,
-          "em_usd": 13210,
-          "em_pct": 25.85,
+          "dte": 55.52,
+          "forward": 49635.14,
+          "atm_iv": 68.1,
+          "em_usd": 13113,
+          "em_pct": 26.54,
           "range_1s": [
-            37895,
-            64314
+            36290,
+            62517
           ],
-          "max_pain": 62000.0,
-          "max_pain_sigma": 0.82,
-          "pc_ratio": 1.24,
-          "call_oi": 21797.2,
-          "put_oi": 27057.1,
+          "max_pain": 61000.0,
+          "max_pain_sigma": 0.88,
+          "pc_ratio": 1.19,
+          "call_oi": 22746.8,
+          "put_oi": 27044.3,
           "oi_share_pct": 11.8,
-          "oi_usd": 2496678971,
+          "oi_usd": 2459859588,
           "top_calls": [
             {
               "strike": 68000.0,
-              "oi": 1837.8
+              "oi": 1815.0
             },
             {
               "strike": 61000.0,
-              "oi": 1701.4
+              "oi": 1702.5
             },
             {
               "strike": 70000.0,
-              "oi": 1320.4
+              "oi": 1311.1
             }
           ],
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 4034.9
+              "oi": 4039.6
             },
             {
               "strike": 40000.0,
-              "oi": 3870.8
+              "oi": 3876.7
             },
             {
               "strike": 58000.0,
-              "oi": 2330.6
+              "oi": 2326.0
             }
           ],
-          "atm_spread_pct": 1.5,
+          "atm_spread_pct": 1.2,
           "strikes_n": 66,
           "strikes": [
             35000,
@@ -773,12 +705,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -829,53 +755,54 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 83.83,
-          "forward": 51516.18,
-          "atm_iv": 62.3,
-          "em_usd": 15263,
-          "em_pct": 29.87,
+          "dte": 83.52,
+          "forward": 49788.14,
+          "atm_iv": 64.3,
+          "em_usd": 15195,
+          "em_pct": 30.76,
           "range_1s": [
-            35841,
-            66368
+            34208,
+            64599
           ],
-          "max_pain": 58000.0,
-          "max_pain_sigma": 0.45,
-          "pc_ratio": 0.96,
-          "call_oi": 3653.4,
-          "put_oi": 3524.6,
-          "oi_share_pct": 1.7,
-          "oi_usd": 366828747,
+          "max_pain": 57000.0,
+          "max_pain_sigma": 0.5,
+          "pc_ratio": 0.94,
+          "call_oi": 4029.7,
+          "put_oi": 3799.8,
+          "oi_share_pct": 1.8,
+          "oi_usd": 386805486,
           "top_calls": [
             {
               "strike": 80000.0,
-              "oi": 560.7
+              "oi": 560.0
+            },
+            {
+              "strike": 58000.0,
+              "oi": 435.5
             },
             {
               "strike": 60000.0,
-              "oi": 350.0
-            },
-            {
-              "strike": 62000.0,
-              "oi": 336.3
+              "oi": 349.9
             }
           ],
           "top_puts": [
             {
               "strike": 52000.0,
-              "oi": 432.3
-            },
-            {
-              "strike": 48000.0,
-              "oi": 352.6
+              "oi": 441.4
             },
             {
               "strike": 35000.0,
-              "oi": 352.0
+              "oi": 354.6
+            },
+            {
+              "strike": 48000.0,
+              "oi": 353.7
             }
           ],
-          "atm_spread_pct": 1.1,
+          "atm_spread_pct": 1.0,
           "strikes_n": 42,
           "strikes": [
+            30000,
             35000,
             38000,
             40000,
@@ -904,17 +831,10 @@
             65000,
             66000,
             67000,
-            68000,
-            69000
+            68000
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -985,58 +905,58 @@
       ]
     },
     "ETH": {
-      "spot": 1566.54,
+      "spot": 1553.19,
       "expiries": [
         {
           "code": "5DEC26",
           "expiry_utc": "2026-12-05T08:00:00Z",
           "kind": "daily",
-          "dte": 0.83,
-          "forward": 1565.72,
-          "atm_iv": 126.6,
-          "em_usd": 94,
-          "em_pct": 6.02,
+          "dte": 0.52,
+          "forward": 1552.29,
+          "atm_iv": 93.7,
+          "em_usd": 55,
+          "em_pct": 3.54,
           "range_1s": [
-            1472,
-            1661
+            1498,
+            1608
           ],
-          "max_pain": 1620.0,
-          "max_pain_sigma": 0.57,
-          "pc_ratio": 0.9,
-          "call_oi": 13538.0,
-          "put_oi": 12135.0,
-          "oi_share_pct": 1.5,
-          "oi_usd": 40217781,
+          "max_pain": 1600.0,
+          "max_pain_sigma": 0.85,
+          "pc_ratio": 0.62,
+          "call_oi": 20871.0,
+          "put_oi": 13037.0,
+          "oi_share_pct": 2.0,
+          "oi_usd": 52665567,
           "top_calls": [
             {
               "strike": 1900.0,
-              "oi": 1523.0
+              "oi": 6446.0
+            },
+            {
+              "strike": 1600.0,
+              "oi": 1260.0
             },
             {
               "strike": 1680.0,
-              "oi": 1210.0
-            },
-            {
-              "strike": 1660.0,
-              "oi": 1027.0
+              "oi": 1172.0
             }
           ],
           "top_puts": [
             {
               "strike": 1500.0,
-              "oi": 2299.0
+              "oi": 2282.0
             },
             {
               "strike": 1660.0,
               "oi": 1381.0
             },
             {
-              "strike": 1680.0,
-              "oi": 972.0
+              "strike": 1400.0,
+              "oi": 1059.0
             }
           ],
-          "atm_spread_pct": 5.3,
-          "strikes_n": 27,
+          "atm_spread_pct": 7.0,
+          "strikes_n": 28,
           "strikes": [
             1400,
             1420,
@@ -1053,53 +973,40 @@
             1600,
             1620,
             1640,
+            1650,
             1660,
             1680,
-            1700,
-            1720,
-            1740,
-            1760,
-            1780,
-            1800,
-            1820,
-            1840
+            1700
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "6DEC26",
           "expiry_utc": "2026-12-06T08:00:00Z",
           "kind": "daily",
-          "dte": 1.83,
-          "forward": 1565.78,
-          "atm_iv": 97.7,
-          "em_usd": 108,
-          "em_pct": 6.91,
+          "dte": 1.52,
+          "forward": 1552.28,
+          "atm_iv": 76.5,
+          "em_usd": 77,
+          "em_pct": 4.94,
           "range_1s": [
-            1458,
-            1675
+            1476,
+            1630
           ],
           "max_pain": 1600.0,
-          "max_pain_sigma": 0.31,
-          "pc_ratio": 0.56,
-          "call_oi": 14010.0,
-          "put_oi": 7781.0,
-          "oi_share_pct": 1.3,
-          "oi_usd": 34136473,
+          "max_pain_sigma": 0.61,
+          "pc_ratio": 0.62,
+          "call_oi": 14329.0,
+          "put_oi": 8822.0,
+          "oi_share_pct": 1.4,
+          "oi_usd": 35957902,
           "top_calls": [
             {
               "strike": 1800.0,
-              "oi": 1856.0
+              "oi": 1858.0
             },
             {
               "strike": 1700.0,
@@ -1113,7 +1020,7 @@
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 2011.0
+              "oi": 2118.0
             },
             {
               "strike": 1620.0,
@@ -1121,13 +1028,12 @@
             },
             {
               "strike": 1500.0,
-              "oi": 809.0
+              "oi": 744.0
             }
           ],
-          "atm_spread_pct": 3.6,
+          "atm_spread_pct": 5.1,
           "strikes_n": 28,
           "strikes": [
-            1300,
             1400,
             1420,
             1440,
@@ -1150,72 +1056,62 @@
             1720,
             1740,
             1760,
-            1780,
-            1800,
-            1820,
-            1850
+            1780
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "7DEC26",
           "expiry_utc": "2026-12-07T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 1565.82,
-          "atm_iv": 91.6,
-          "em_usd": 126,
-          "em_pct": 8.07,
+          "dte": 2.52,
+          "forward": 1552.55,
+          "atm_iv": 80.1,
+          "em_usd": 103,
+          "em_pct": 6.66,
           "range_1s": [
-            1440,
-            1693
+            1450,
+            1657
           ],
           "max_pain": 1600.0,
-          "max_pain_sigma": 0.26,
-          "pc_ratio": 1.75,
-          "call_oi": 8021.0,
-          "put_oi": 14008.0,
-          "oi_share_pct": 1.3,
-          "oi_usd": 34509310,
+          "max_pain_sigma": 0.45,
+          "pc_ratio": 1.1,
+          "call_oi": 12355.0,
+          "put_oi": 13542.0,
+          "oi_share_pct": 1.5,
+          "oi_usd": 40222961,
           "top_calls": [
             {
-              "strike": 1700.0,
-              "oi": 2471.0
+              "strike": 1660.0,
+              "oi": 3988.0
             },
             {
-              "strike": 1640.0,
-              "oi": 689.0
+              "strike": 1700.0,
+              "oi": 2277.0
             },
             {
               "strike": 1580.0,
-              "oi": 679.0
+              "oi": 906.0
             }
           ],
           "top_puts": [
             {
               "strike": 1300.0,
-              "oi": 4543.0
+              "oi": 3530.0
             },
             {
               "strike": 1500.0,
-              "oi": 2934.0
+              "oi": 2802.0
             },
             {
               "strike": 1600.0,
               "oi": 2065.0
             }
           ],
-          "atm_spread_pct": 3.8,
+          "atm_spread_pct": 4.7,
           "strikes_n": 26,
           "strikes": [
             1300,
@@ -1242,76 +1138,69 @@
             1740,
             1750,
             1760,
-            1800,
-            1900
+            1800
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "8DEC26",
           "expiry_utc": "2026-12-08T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 1565.83,
-          "atm_iv": 90.7,
-          "em_usd": 146,
-          "em_pct": 9.29,
+          "dte": 3.52,
+          "forward": 1552.33,
+          "atm_iv": 81.1,
+          "em_usd": 124,
+          "em_pct": 7.97,
           "range_1s": [
-            1421,
-            1712
+            1429,
+            1677
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
+          "max_pain": 1520.0,
+          "max_pain_sigma": -0.27,
+          "pc_ratio": 0.31,
+          "call_oi": 297.0,
+          "put_oi": 91.0,
           "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "oi_usd": 602638,
           "top_calls": [
             {
-              "strike": 1560.0,
-              "oi": 0
+              "strike": 1700.0,
+              "oi": 123.0
             },
             {
-              "strike": 1420.0,
-              "oi": 0
+              "strike": 1600.0,
+              "oi": 71.0
             },
             {
-              "strike": 1640.0,
-              "oi": 0
+              "strike": 1520.0,
+              "oi": 50.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1680.0,
-              "oi": 0
+              "strike": 1500.0,
+              "oi": 33.0
             },
             {
               "strike": 1480.0,
-              "oi": 0
+              "oi": 20.0
             },
             {
-              "strike": 1600.0,
-              "oi": 0
+              "strike": 1560.0,
+              "oi": 20.0
             }
           ],
-          "atm_spread_pct": 3.4,
-          "strikes_n": 18,
+          "atm_spread_pct": 3.9,
+          "strikes_n": 19,
           "strikes": [
             1300,
             1400,
             1420,
             1440,
+            1450,
             1460,
             1480,
             1500,
@@ -1328,66 +1217,59 @@
             1800
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 6.83,
-          "forward": 1566.05,
-          "atm_iv": 87.6,
-          "em_usd": 188,
-          "em_pct": 11.98,
+          "dte": 6.52,
+          "forward": 1552.38,
+          "atm_iv": 83.9,
+          "em_usd": 174,
+          "em_pct": 11.22,
           "range_1s": [
             1379,
-            1754
+            1727
           ],
           "max_pain": 1650.0,
-          "max_pain_sigma": 0.44,
-          "pc_ratio": 0.91,
-          "call_oi": 67949.0,
-          "put_oi": 61498.0,
-          "oi_share_pct": 7.8,
-          "oi_usd": 202783903,
+          "max_pain_sigma": 0.56,
+          "pc_ratio": 0.89,
+          "call_oi": 70293.0,
+          "put_oi": 62550.0,
+          "oi_share_pct": 7.9,
+          "oi_usd": 206330419,
           "top_calls": [
             {
               "strike": 2200.0,
-              "oi": 12365.0
+              "oi": 12799.0
             },
             {
               "strike": 1800.0,
-              "oi": 9644.0
+              "oi": 10131.0
             },
             {
               "strike": 1700.0,
-              "oi": 8776.0
+              "oi": 8987.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 11220.0
+              "oi": 11319.0
             },
             {
               "strike": 1600.0,
-              "oi": 8502.0
+              "oi": 8532.0
             },
             {
               "strike": 1700.0,
-              "oi": 8231.0
+              "oi": 8244.0
             }
           ],
-          "atm_spread_pct": 3.1,
+          "atm_spread_pct": 2.2,
           "strikes_n": 16,
           "strikes": [
             1200,
@@ -1409,12 +1291,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
-            {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
               "tier": "high",
@@ -1434,51 +1310,51 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 13.83,
-          "forward": 1566.22,
-          "atm_iv": 82.4,
-          "em_usd": 251,
-          "em_pct": 16.04,
+          "dte": 13.52,
+          "forward": 1552.59,
+          "atm_iv": 78.4,
+          "em_usd": 234,
+          "em_pct": 15.08,
           "range_1s": [
-            1315,
-            1818
+            1319,
+            1787
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": -0.07,
-          "pc_ratio": 0.65,
-          "call_oi": 20700.0,
-          "put_oi": 13418.0,
-          "oi_share_pct": 2.1,
-          "oi_usd": 53447212,
+          "max_pain_sigma": -0.01,
+          "pc_ratio": 0.64,
+          "call_oi": 23422.0,
+          "put_oi": 14936.0,
+          "oi_share_pct": 2.3,
+          "oi_usd": 59577262,
           "top_calls": [
             {
-              "strike": 1800.0,
-              "oi": 3548.0
+              "strike": 1750.0,
+              "oi": 3573.0
             },
             {
-              "strike": 1750.0,
-              "oi": 3208.0
+              "strike": 1800.0,
+              "oi": 3493.0
             },
             {
               "strike": 2000.0,
-              "oi": 2986.0
+              "oi": 3161.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 4829.0
+              "oi": 4840.0
             },
             {
               "strike": 1650.0,
-              "oi": 1923.0
+              "oi": 2066.0
             },
             {
-              "strike": 1550.0,
-              "oi": 1689.0
+              "strike": 1500.0,
+              "oi": 1688.0
             }
           ],
-          "atm_spread_pct": 2.0,
+          "atm_spread_pct": 2.5,
           "strikes_n": 16,
           "strikes": [
             1200,
@@ -1500,12 +1376,6 @@
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -1532,22 +1402,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 20.83,
-          "forward": 1566.62,
-          "atm_iv": 78.0,
-          "em_usd": 292,
-          "em_pct": 18.64,
+          "dte": 20.52,
+          "forward": 1553.11,
+          "atm_iv": 74.5,
+          "em_usd": 274,
+          "em_pct": 17.66,
           "range_1s": [
-            1275,
-            1859
+            1279,
+            1828
           ],
           "max_pain": 2000.0,
-          "max_pain_sigma": 1.48,
+          "max_pain_sigma": 1.63,
           "pc_ratio": 0.43,
-          "call_oi": 523685.0,
-          "put_oi": 224200.0,
-          "oi_share_pct": 45.1,
-          "oi_usd": 1171591768,
+          "call_oi": 525727.0,
+          "put_oi": 225045.0,
+          "oi_share_pct": 44.4,
+          "oi_usd": 1166091563,
           "top_calls": [
             {
               "strike": 3200.0,
@@ -1555,7 +1425,7 @@
             },
             {
               "strike": 2200.0,
-              "oi": 55679.0
+              "oi": 55952.0
             },
             {
               "strike": 2300.0,
@@ -1565,18 +1435,18 @@
           "top_puts": [
             {
               "strike": 1500.0,
-              "oi": 23488.0
+              "oi": 23459.0
             },
             {
               "strike": 1000.0,
-              "oi": 21694.0
+              "oi": 22891.0
             },
             {
               "strike": 1400.0,
-              "oi": 19260.0
+              "oi": 19239.0
             }
           ],
-          "atm_spread_pct": 2.0,
+          "atm_spread_pct": 1.8,
           "strikes_n": 52,
           "strikes": [
             800,
@@ -1600,17 +1470,10 @@
             2000,
             2100,
             2200,
-            2300,
-            2400
+            2300
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -1637,48 +1500,48 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 55.83,
-          "forward": 1570.93,
-          "atm_iv": 70.6,
-          "em_usd": 433,
-          "em_pct": 27.61,
+          "dte": 55.52,
+          "forward": 1556.81,
+          "atm_iv": 68.5,
+          "em_usd": 415,
+          "em_pct": 26.73,
           "range_1s": [
-            1134,
-            1999
+            1138,
+            1968
           ],
           "max_pain": 1800.0,
-          "max_pain_sigma": 0.54,
-          "pc_ratio": 1.42,
-          "call_oi": 80384.0,
-          "put_oi": 113864.0,
-          "oi_share_pct": 11.7,
-          "oi_usd": 304297262,
+          "max_pain_sigma": 0.59,
+          "pc_ratio": 1.39,
+          "call_oi": 81925.0,
+          "put_oi": 113716.0,
+          "oi_share_pct": 11.6,
+          "oi_usd": 303867645,
           "top_calls": [
             {
               "strike": 1700.0,
-              "oi": 8361.0
+              "oi": 8347.0
             },
             {
               "strike": 1650.0,
               "oi": 4417.0
             },
             {
-              "strike": 1950.0,
-              "oi": 3884.0
+              "strike": 1900.0,
+              "oi": 4346.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 25606.0
+              "oi": 25607.0
             },
             {
               "strike": 1200.0,
-              "oi": 9869.0
+              "oi": 9730.0
             },
             {
               "strike": 1450.0,
-              "oi": 9072.0
+              "oi": 8533.0
             }
           ],
           "atm_spread_pct": 1.4,
@@ -1717,12 +1580,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
@@ -1773,26 +1630,26 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 83.83,
-          "forward": 1576.08,
-          "atm_iv": 68.7,
-          "em_usd": 516,
-          "em_pct": 32.93,
+          "dte": 83.52,
+          "forward": 1561.16,
+          "atm_iv": 67.0,
+          "em_usd": 498,
+          "em_pct": 32.06,
           "range_1s": [
-            1051,
-            2082
+            1055,
+            2051
           ],
           "max_pain": 1650.0,
-          "max_pain_sigma": 0.16,
-          "pc_ratio": 0.57,
-          "call_oi": 11931.0,
-          "put_oi": 6853.0,
-          "oi_share_pct": 1.1,
-          "oi_usd": 29425887,
+          "max_pain_sigma": 0.19,
+          "pc_ratio": 0.62,
+          "call_oi": 13268.0,
+          "put_oi": 8252.0,
+          "oi_share_pct": 1.3,
+          "oi_usd": 33424649,
           "top_calls": [
             {
               "strike": 2100.0,
-              "oi": 1554.0
+              "oi": 1508.0
             },
             {
               "strike": 2400.0,
@@ -1806,18 +1663,18 @@
           "top_puts": [
             {
               "strike": 1200.0,
-              "oi": 1392.0
+              "oi": 1556.0
             },
             {
               "strike": 1550.0,
-              "oi": 1202.0
+              "oi": 1237.0
             },
             {
               "strike": 1000.0,
               "oi": 1088.0
             }
           ],
-          "atm_spread_pct": 1.1,
+          "atm_spread_pct": 1.2,
           "strikes_n": 23,
           "strikes": [
             1000,
@@ -1845,12 +1702,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-04T13:30:00Z",
-              "name": "NFP (зайнятість, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-09T19:00:00Z",
               "name": "ФРС: рішення по ставці + прогнози (SEP)",
