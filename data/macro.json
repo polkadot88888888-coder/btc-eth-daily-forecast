@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-04 19:29:50Z",
-  "fetched_at_unix": 1796412590,
+  "fetched_at_utc": "2026-12-05 18:59:32Z",
+  "fetched_at_unix": 1796497172,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
@@ -12,29 +12,29 @@
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
-      "date": "2026-12-03",
-      "value": 24773.02,
-      "pct_change": 0.34
+      "date": "2026-12-04",
+      "value": 24186.78,
+      "pct_change": -2.37
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-12-03",
-      "value": 51156.87,
-      "pct_change": -0.2
+      "date": "2026-12-04",
+      "value": 50760.79,
+      "pct_change": -0.77
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-12-02",
-      "value": 5.07,
+      "date": "2026-12-03",
+      "value": 5.08,
       "change_bp": 1.0,
       "pct_change": 0.2
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "value": 4.86,
-      "change_bp": 2.0,
-      "pct_change": 0.41
+      "change_bp": 0.0,
+      "pct_change": 0.0
     },
     "DTWEXBGS": {
       "name": "Индекс доллара (широкий)",
