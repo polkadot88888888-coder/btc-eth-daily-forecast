@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-05T19:02:09Z",
+  "generated_at": "2026-12-06T18:59:36Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-04T21:30:00Z",
-      "to_utc": "2026-12-05T06:30:00Z",
+      "from_utc": "2026-12-05T21:30:00Z",
+      "to_utc": "2026-12-06T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-05T19:02:09Z",
+    "checked_at": "2026-12-06T18:59:36Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 4.29,
+        "value": 1.78,
         "unit": "%",
         "threshold": 1.5,
         "triggered": true,
-        "detail": "напрям ▼; мінімум ночі $40 958, максимум $48 817"
+        "detail": "напрям ▼; мінімум ночі $42 442, максимум $44 534"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 7838,
+        "value": 303,
         "unit": "BTC",
         "threshold": 300,
         "triggered": true,
-        "detail": "лонги 7321 / шорти 518 (Binance-перп, Coinalyze)"
+        "detail": "лонги 179 / шорти 124 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": -6.28,
+        "value": -4.02,
         "unit": "%",
         "threshold": 4.0,
         "triggered": true,
-        "detail": "OI 114.1 тис. BTC, Binance-перп"
+        "detail": "OI 117.0 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": 0.0013,
+        "value": 0.003,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,7 +50,7 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": -23271,
+        "value": -7977,
         "unit": "BTC",
         "threshold": 4000,
         "triggered": true,
@@ -59,73 +59,45 @@
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 102.7,
+        "value": 93.5,
         "unit": "п.",
         "threshold": 45,
         "triggered": true,
-        "detail": "найбільша зміна за 4 год +51.3 п."
+        "detail": "найбільша зміна за 4 год -8.3 п."
       },
       {
         "key": "blocks",
         "label": "Блоки ≥200 BTC",
-        "value": 5,
+        "value": 0,
         "unit": "шт.",
         "threshold": 1,
-        "triggered": true,
-        "detail": "календар/діагональ, ніг: 2; вибірку обрізано: переглянуто 15000 угод, частину ночі не охоплено"
+        "triggered": false,
+        "detail": "переглянуто угод: 2515"
       }
     ],
-    "blocks": [
-      {
-        "at": "2026-12-05T01:31:14Z",
-        "instrument": "BTC-25DEC26-68000-C",
-        "side": "buy",
-        "size_btc": 1100.0,
-        "structure": "календар/діагональ, ніг: 2"
-      },
-      {
-        "at": "2026-12-05T01:59:41Z",
-        "instrument": "BTC-25JUN27-42000-P",
-        "side": "buy",
-        "size_btc": 1050.0,
-        "structure": "календар/діагональ, ніг: 7"
-      },
-      {
-        "at": "2026-12-05T00:10:37Z",
-        "instrument": "BTC-25DEC26-55000-C",
-        "side": "sell",
-        "size_btc": 1000.0,
-        "structure": "календар/діагональ, ніг: 3"
-      },
-      {
-        "at": "2026-12-05T00:10:24Z",
-        "instrument": "BTC-18DEC26-64000-C",
-        "side": "buy",
-        "size_btc": 500.0,
-        "structure": "купівля коллів 18DEC26 64k (за ініціатором угоди)"
-      },
-      {
-        "at": "2026-12-05T05:19:46Z",
-        "instrument": "BTC-29JAN27-50000-C",
-        "side": "buy",
-        "size_btc": 200.0,
-        "structure": "спред, ніг: 2"
-      }
-    ],
+    "blocks": [],
     "signals": [
       {
         "code": "9a",
-        "at": "2026-12-04T22:00:00Z",
+        "at": "2026-12-05T22:00:00Z",
         "fuel": "none",
-        "text": "CVD перпа за 4 год −10 421 BTC: дуже сильні ринкові продажі.",
-        "check_due": "2026-12-05T22:00:00Z",
+        "text": "CVD перпа за 4 год −7 977 BTC: дуже сильні ринкові продажі.",
+        "check_due": "2026-12-06T22:00:00Z",
+        "result": null
+      },
+      {
+        "code": "9b",
+        "at": "2026-12-06T07:00:00Z",
+        "fuel": "short_squeeze",
+        "text": "Ціна й CVD униз, OI +1.6%: шорти набирають, є паливо для сквізу вгору.",
+        "check_due": "2026-12-07T07:00:00Z",
         "result": null
       }
     ],
-    "alarms_count": 6,
+    "alarms_count": 5,
     "verdict": {
-      "futures": "Ліквідації до 7838 BTC за 4 год (лонги 7321 / шорти 518). OI змінювався до -6.3% за 4 год — це тривога. Різкий рух ціни 4.3% за годину. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL 102.7 — вище 45: опціони дорогі, купувати рух дорого. Різка зміна волатильності +51.3 п. за 4 год. Великих блоків за ніч: 5."
+      "futures": "Ліквідації до 303 BTC за 4 год (лонги 179 / шорти 124). OI змінювався до -4.0% за 4 год — це тривога. Різкий рух ціни 1.8% за годину. Є паливо для сквізу вгору (шорти набирають).",
+      "options": "DVOL 93.5 — вище 45: опціони дорогі, купувати рух дорого. Різка зміна волатильності -8.3 п. за 4 год."
     },
     "sources": [
       "coinalyze",
@@ -133,25 +105,25 @@
     ]
   },
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": -1,
+    "label": "шорти трохи переповнені",
     "components": {
       "oi": {
-        "score": 0,
-        "oi_chg_pct_4h": 0.06,
-        "price_chg_pct_4h": 2.16
+        "score": -1,
+        "oi_chg_pct_4h": 1.57,
+        "price_chg_pct_4h": -0.27
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0013
+        "funding_pct": 0.003
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": 306.0
+        "cvd_btc_4h": -107.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
-    "prev": -1,
+    "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
+    "prev": 2,
     "history": [
       {
         "date": "2026-12-02",
@@ -167,7 +139,11 @@
       },
       {
         "date": "2026-12-05",
-        "value": 0
+        "value": 2
+      },
+      {
+        "date": "2026-12-06",
+        "value": -1
       }
     ]
   },
@@ -183,7 +159,5 @@
     "blocks": 1,
     "block_size": 200
   },
-  "errors": [
-    "blocks: вибірку обрізано на 15 сторінках (15000 угод), Deribit мав ще"
-  ]
+  "errors": []
 }
