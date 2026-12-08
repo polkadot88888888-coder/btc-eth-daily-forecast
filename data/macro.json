@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-06 18:56:59Z",
-  "fetched_at_unix": 1796583419,
+  "fetched_at_utc": "2026-12-08 00:07:19Z",
+  "fetched_at_unix": 1796688439,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
@@ -18,29 +18,29 @@
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-12-04",
-      "value": 50760.79,
-      "pct_change": -0.77
+      "date": "2026-12-07",
+      "value": 50420.61,
+      "pct_change": -0.67
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-12-03",
-      "value": 5.08,
-      "change_bp": 1.0,
-      "pct_change": 0.2
+      "date": "2026-12-04",
+      "value": 5.01,
+      "change_bp": -7.0,
+      "pct_change": -1.38
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-12-03",
-      "value": 4.86,
-      "change_bp": 0.0,
-      "pct_change": 0.0
+      "date": "2026-12-04",
+      "value": 4.79,
+      "change_bp": -7.0,
+      "pct_change": -1.44
     },
     "DTWEXBGS": {
       "name": "Индекс доллара (широкий)",
-      "date": "2026-11-27",
-      "value": 123.9881,
-      "pct_change": -0.09
+      "date": "2026-12-04",
+      "value": 124.5892,
+      "pct_change": -0.02
     },
     "DCOILWTICO": {
       "name": "Нефть WTI, $/барр",
@@ -56,9 +56,9 @@
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
-      "date": "2026-12-03",
-      "value": 18.46,
-      "pct_change": 0.44
+      "date": "2026-12-04",
+      "value": 21.67,
+      "pct_change": 17.39
     }
   },
   "errors": {}

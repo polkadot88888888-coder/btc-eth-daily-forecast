@@ -3,13 +3,13 @@
     {
       "key": "DXY",
       "name": "Доллар (DXY)",
-      "level": "105.20",
-      "move": 0.27,
+      "level": "104.68",
+      "move": -0.5,
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.96,
-      "why": "Nasdaq ↓2.37% (прямая связь +0.31); Bitcoin ↑4.70% (обратная связь -0.15)",
+      "lean": -0.9,
+      "why": "Nasdaq ↓2.37% (прямая связь +0.31); VIX ↑17.39% (обратная связь -0.11)",
       "drivers": [
         {
           "from": "Nasdaq",
@@ -21,76 +21,85 @@
           "mag": 0.6679090909090908
         },
         {
-          "from": "Bitcoin",
-          "corr": -0.15,
+          "from": "VIX",
+          "corr": -0.11,
           "src": "изм.",
-          "move": 4.7,
+          "move": 17.39,
           "push": "down",
           "stale": false,
-          "mag": 0.28200000000000003
+          "mag": 0.2732714285714286
         },
         {
-          "from": "VIX",
-          "corr": -0.18,
+          "from": "Bitcoin",
+          "corr": -0.13,
           "src": "изм.",
-          "move": 0.44,
-          "push": "down",
+          "move": -0.81,
+          "push": "up",
           "stale": false,
-          "mag": 0.011314285714285714
+          "mag": 0.042120000000000005
         }
       ]
     },
     {
       "key": "Gold",
       "name": "Золото (XAU)",
-      "level": "$3,795",
-      "move": 0.0,
+      "level": "$3,781",
+      "move": -0.38,
       "stale": false,
-      "dir": "flat",
-      "conf": "низкая",
-      "lean": -0.05,
-      "why": "Bitcoin ↑4.70% (обратная связь -0.06); Доллар (DXY) ↑0.27% (прямая связь +0.11)",
+      "dir": "down",
+      "conf": "средняя",
+      "lean": -1.33,
+      "why": "VIX ↑17.39% (обратная связь -0.47); Доллар (DXY) ↓0.50% (прямая связь +0.11)",
       "drivers": [
         {
-          "from": "Bitcoin",
-          "corr": -0.06,
+          "from": "VIX",
+          "corr": -0.47,
           "src": "изм.",
-          "move": 4.7,
+          "move": 17.39,
           "push": "down",
           "stale": false,
-          "mag": 0.1128
+          "mag": 1.1676142857142857
         },
         {
           "from": "Доллар (DXY)",
           "corr": 0.11,
           "src": "изм.",
-          "move": 0.27,
-          "push": "up",
-          "stale": false,
-          "mag": 0.09900000000000002
-        },
-        {
-          "from": "VIX",
-          "corr": -0.54,
-          "src": "изм.",
-          "move": 0.44,
+          "move": -0.5,
           "push": "down",
           "stale": false,
-          "mag": 0.03394285714285715
+          "mag": 0.18333333333333335
+        },
+        {
+          "from": "Bitcoin",
+          "corr": -0.05,
+          "src": "изм.",
+          "move": -0.81,
+          "push": "up",
+          "stale": false,
+          "mag": 0.016200000000000003
         }
       ]
     },
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$46.0k",
-      "move": 4.7,
+      "level": "$47.4k",
+      "move": -0.81,
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.88,
-      "why": "Nasdaq ↓2.37% (прямая связь +0.34); Доллар (DXY) ↑0.27% (обратная связь -0.15)",
+      "lean": -1.39,
+      "why": "VIX ↑17.39% (обратная связь -0.36); Nasdaq ↓2.37% (прямая связь +0.34)",
       "drivers": [
+        {
+          "from": "VIX",
+          "corr": -0.36,
+          "src": "изм.",
+          "move": 17.39,
+          "push": "down",
+          "stale": false,
+          "mag": 0.8943428571428572
+        },
         {
           "from": "Nasdaq",
           "corr": 0.34,
@@ -102,25 +111,16 @@
         },
         {
           "from": "Доллар (DXY)",
-          "corr": -0.15,
+          "corr": -0.13,
           "src": "изм.",
-          "move": 0.27,
-          "push": "down",
+          "move": -0.5,
+          "push": "up",
           "stale": false,
-          "mag": 0.135
-        },
-        {
-          "from": "VIX",
-          "corr": -0.27,
-          "src": "изм.",
-          "move": 0.44,
-          "push": "down",
-          "stale": false,
-          "mag": 0.016971428571428575
+          "mag": 0.21666666666666667
         }
       ]
     }
   ],
-  "updated": 1796583426,
+  "updated": 1796688447,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }

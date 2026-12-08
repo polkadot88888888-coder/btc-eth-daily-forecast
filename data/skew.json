@@ -1,27 +1,27 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-06T18:57:13Z",
+  "generated_at": "2026-12-08T00:07:33Z",
   "ok": true,
   "skew_index": {
-    "value": 1,
-    "label": "лонги трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.41,
-        "price_chg_pct_4h": 0.87
+        "oi_chg_pct_4h": -0.84,
+        "price_chg_pct_4h": -0.54
       },
       "funding": {
         "score": 0,
-        "funding_pct": -0.0024
+        "funding_pct": -0.0038
       },
       "cvd": {
-        "score": 1,
-        "cvd_btc_4h": 1690.0
+        "score": 0,
+        "cvd_btc_4h": 335.0
       }
     },
-    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
-    "prev": 2,
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "prev": 1,
     "history": [
       {
         "date": "2026-12-02",
@@ -42,22 +42,26 @@
       {
         "date": "2026-12-06",
         "value": 1
+      },
+      {
+        "date": "2026-12-08",
+        "value": 0
       }
     ]
   },
   "signals_now": [],
   "inputs": {
-    "price": 46397.0,
-    "price_chg_pct_4h": 0.8685,
-    "oi": 112500.648,
-    "oi_chg_pct_4h": 0.4079,
-    "oi_up_max_pct": 0.4079,
-    "cvd_btc_4h": 1690.276,
-    "funding_pct": -0.0024,
+    "price": 47383.0,
+    "price_chg_pct_4h": -0.5353,
+    "oi": 112238.155,
+    "oi_chg_pct_4h": -0.8379,
+    "oi_up_max_pct": 0.0261,
+    "cvd_btc_4h": 334.576,
+    "funding_pct": -0.0038,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 76.389,
-    "liq_short_4h": 184.975
+    "liq_long_4h": 26.607,
+    "liq_short_4h": 26.749
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -81,6 +85,10 @@
     {
       "date": "2026-12-06",
       "value": 1
+    },
+    {
+      "date": "2026-12-08",
+      "value": 0
     }
   ],
   "sources": {
@@ -91,8 +99,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-06T18:00:00Z",
-  "signals_scanned": 9,
-  "signals_logged": 3,
-  "backchecked": 5
+  "at": "2026-12-08T00:00:00Z",
+  "signals_scanned": 11,
+  "signals_logged": 4,
+  "backchecked": 3
 }
