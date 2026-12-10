@@ -1,6 +1,6 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-08T22:08:14Z",
+  "generated_at": "2026-12-10T01:10:58Z",
   "ok": true,
   "skew_index": {
     "value": 0,
@@ -8,20 +8,20 @@
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -1.96,
-        "price_chg_pct_4h": 1.09
+        "oi_chg_pct_4h": 0.25,
+        "price_chg_pct_4h": -0.83
       },
       "funding": {
         "score": 0,
-        "funding_pct": -0.0042
+        "funding_pct": -0.0004
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": -1008.0
+        "cvd_btc_4h": 113.0
       }
     },
     "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
-    "prev": 1,
+    "prev": 0,
     "history": [
       {
         "date": "2026-12-02",
@@ -46,22 +46,26 @@
       {
         "date": "2026-12-08",
         "value": 0
+      },
+      {
+        "date": "2026-12-10",
+        "value": 0
       }
     ]
   },
   "signals_now": [],
   "inputs": {
-    "price": 47397.0,
-    "price_chg_pct_4h": 1.0931,
-    "oi": 109292.99,
-    "oi_chg_pct_4h": -1.9643,
-    "oi_up_max_pct": -0.1756,
-    "cvd_btc_4h": -1007.559,
-    "funding_pct": -0.0042,
+    "price": 49707.0,
+    "price_chg_pct_4h": -0.8339,
+    "oi": 111094.401,
+    "oi_chg_pct_4h": 0.2466,
+    "oi_up_max_pct": 0.2466,
+    "cvd_btc_4h": 112.557,
+    "funding_pct": -0.0004,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 14.941,
-    "liq_short_4h": 166.539
+    "liq_long_4h": 54.439,
+    "liq_short_4h": 49.557
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -89,6 +93,10 @@
     {
       "date": "2026-12-08",
       "value": 0
+    },
+    {
+      "date": "2026-12-10",
+      "value": 0
     }
   ],
   "sources": {
@@ -99,8 +107,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-08T22:00:00Z",
+  "at": "2026-12-10T01:00:00Z",
   "signals_scanned": 6,
   "signals_logged": 2,
-  "backchecked": 4
+  "backchecked": 2
 }

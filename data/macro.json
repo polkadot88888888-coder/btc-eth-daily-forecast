@@ -1,40 +1,40 @@
 {
-  "fetched_at_utc": "2026-12-08 22:07:59Z",
-  "fetched_at_unix": 1796767679,
+  "fetched_at_utc": "2026-12-10 01:10:45Z",
+  "fetched_at_unix": 1796865045,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
     "SP500": {
       "name": "S&P 500 (индекс)",
-      "date": "2026-12-07",
-      "value": 7222.54,
-      "pct_change": -1.02
+      "date": "2026-12-08",
+      "value": 7257.08,
+      "pct_change": 0.48
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
-      "date": "2026-12-07",
-      "value": 23826.04,
-      "pct_change": -1.49
+      "date": "2026-12-08",
+      "value": 24026.1,
+      "pct_change": 0.84
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-12-07",
-      "value": 50420.61,
-      "pct_change": -0.67
+      "date": "2026-12-09",
+      "value": 50735.17,
+      "pct_change": -0.01
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "value": 5.01,
       "change_bp": 0.0,
       "pct_change": 0.0
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-12-07",
-      "value": 4.79,
-      "change_bp": 0.0,
-      "pct_change": 0.0
+      "date": "2026-12-08",
+      "value": 4.83,
+      "change_bp": 4.0,
+      "pct_change": 0.84
     },
     "DTWEXBGS": {
       "name": "Индекс доллара (широкий)",
@@ -44,21 +44,21 @@
     },
     "DCOILWTICO": {
       "name": "Нефть WTI, $/барр",
-      "date": "2026-12-01",
-      "value": 86.72,
-      "pct_change": 4.77
+      "date": "2026-12-08",
+      "value": 84.21,
+      "pct_change": 0.75
     },
     "DCOILBRENTEU": {
       "name": "Нефть Brent, $/барр",
-      "date": "2026-12-01",
-      "value": 98.28,
-      "pct_change": -0.86
+      "date": "2026-12-08",
+      "value": 101.36,
+      "pct_change": 6.48
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
-      "date": "2026-12-07",
-      "value": 23.26,
-      "pct_change": 7.34
+      "date": "2026-12-08",
+      "value": 21.83,
+      "pct_change": -6.15
     }
   },
   "errors": {}

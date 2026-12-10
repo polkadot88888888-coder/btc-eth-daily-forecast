@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:08:52Z",
+  "generated_at": "2026-12-10T01:10:54Z",
   "source": "deribit public API",
   "max_days": 40,
   "events_source": "builtin",
@@ -7,67 +7,59 @@
   "note": "Навчальна аналітика, не фінпорада. em = spot × ATM IV × √(dte/365), 1σ.",
   "assets": {
     "BTC": {
-      "spot": 48613.78,
+      "spot": 49771.28,
       "expiries": [
         {
           "code": "10DEC26",
           "expiry_utc": "2026-12-10T08:00:00Z",
           "kind": "daily",
-          "dte": 0.83,
-          "forward": 48600.57,
-          "atm_iv": 86.5,
-          "em_usd": 2001,
-          "em_pct": 4.12,
+          "dte": 0.28,
+          "forward": 49742.26,
+          "atm_iv": 74.4,
+          "em_usd": 1032,
+          "em_pct": 2.07,
           "range_1s": [
-            46613,
-            50615
+            48739,
+            50804
           ],
-          "max_pain": 46500.0,
-          "max_pain_sigma": -1.06,
-          "pc_ratio": 0.99,
-          "call_oi": 984.1,
-          "put_oi": 972.1,
-          "oi_share_pct": 0.4,
-          "oi_usd": 95098276,
+          "max_pain": 48000.0,
+          "max_pain_sigma": -1.72,
+          "pc_ratio": 0.9,
+          "call_oi": 1580.7,
+          "put_oi": 1417.2,
+          "oi_share_pct": 0.6,
+          "oi_usd": 149209320,
           "top_calls": [
             {
               "strike": 51000.0,
-              "oi": 306.5
-            },
-            {
-              "strike": 48000.0,
-              "oi": 128.2
+              "oi": 325.4
             },
             {
               "strike": 50000.0,
-              "oi": 93.7
+              "oi": 139.1
+            },
+            {
+              "strike": 52000.0,
+              "oi": 138.1
             }
           ],
           "top_puts": [
             {
-              "strike": 39000.0,
-              "oi": 105.0
-            },
-            {
-              "strike": 45500.0,
-              "oi": 102.3
+              "strike": 42500.0,
+              "oi": 149.2
             },
             {
               "strike": 40000.0,
-              "oi": 94.9
+              "oi": 110.2
+            },
+            {
+              "strike": 39000.0,
+              "oi": 105.0
             }
           ],
-          "atm_spread_pct": 6.1,
-          "strikes_n": 28,
+          "atm_spread_pct": 12.8,
+          "strikes_n": 29,
           "strikes": [
-            43000,
-            43500,
-            44000,
-            44500,
-            45000,
-            45500,
-            46000,
-            46500,
             47000,
             47500,
             48000,
@@ -77,75 +69,65 @@
             50000,
             50500,
             51000,
-            52000,
-            53000,
-            54000
+            51500,
+            52000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 1.83,
-          "forward": 48600.13,
-          "atm_iv": 84.9,
-          "em_usd": 2920,
-          "em_pct": 6.01,
+          "dte": 1.28,
+          "forward": 49738.46,
+          "atm_iv": 79.1,
+          "em_usd": 2334,
+          "em_pct": 4.69,
           "range_1s": [
-            45693,
-            51534
+            47437,
+            52106
           ],
-          "max_pain": 54000.0,
-          "max_pain_sigma": 1.84,
-          "pc_ratio": 0.8,
-          "call_oi": 19293.7,
-          "put_oi": 15478.5,
-          "oi_share_pct": 7.3,
-          "oi_usd": 1690408081,
+          "max_pain": 55000.0,
+          "max_pain_sigma": 2.24,
+          "pc_ratio": 0.89,
+          "call_oi": 19016.0,
+          "put_oi": 16874.2,
+          "oi_share_pct": 7.4,
+          "oi_usd": 1786301193,
           "top_calls": [
             {
               "strike": 55000.0,
-              "oi": 1934.0
+              "oi": 1833.2
             },
             {
               "strike": 54000.0,
-              "oi": 1621.1
+              "oi": 1620.7
             },
             {
               "strike": 58000.0,
-              "oi": 1476.2
+              "oi": 1427.1
             }
           ],
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 1538.2
+              "oi": 1539.3
             },
             {
               "strike": 40000.0,
-              "oi": 1451.0
+              "oi": 1435.5
             },
             {
               "strike": 58000.0,
               "oi": 1281.3
             }
           ],
-          "atm_spread_pct": 4.2,
+          "atm_spread_pct": 6.6,
           "strikes_n": 43,
           "strikes": [
-            40000,
-            42000,
             43000,
             44000,
             45000,
@@ -164,17 +146,10 @@
             53000,
             54000,
             55000,
-            56000,
-            57000
+            56000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -189,54 +164,53 @@
           "code": "12DEC26",
           "expiry_utc": "2026-12-12T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 48600.67,
-          "atm_iv": 81.0,
-          "em_usd": 3464,
-          "em_pct": 7.12,
+          "dte": 2.28,
+          "forward": 49739.79,
+          "atm_iv": 77.9,
+          "em_usd": 3069,
+          "em_pct": 6.17,
           "range_1s": [
-            45150,
-            52077
+            46703,
+            52840
           ],
-          "max_pain": 47500.0,
-          "max_pain_sigma": -0.32,
-          "pc_ratio": 1.0,
-          "call_oi": 151.0,
-          "put_oi": 150.9,
-          "oi_share_pct": 0.1,
-          "oi_usd": 14676500,
+          "max_pain": 49500.0,
+          "max_pain_sigma": -0.09,
+          "pc_ratio": 1.39,
+          "call_oi": 355.8,
+          "put_oi": 496.3,
+          "oi_share_pct": 0.2,
+          "oi_usd": 42410108,
           "top_calls": [
             {
-              "strike": 48000.0,
-              "oi": 32.1
+              "strike": 55000.0,
+              "oi": 106.2
             },
             {
               "strike": 53000.0,
-              "oi": 24.1
+              "oi": 90.4
             },
             {
-              "strike": 48500.0,
-              "oi": 22.0
+              "strike": 48000.0,
+              "oi": 32.1
             }
           ],
           "top_puts": [
             {
-              "strike": 43000.0,
-              "oi": 41.5
+              "strike": 40000.0,
+              "oi": 108.4
             },
             {
-              "strike": 44000.0,
-              "oi": 17.5
+              "strike": 49500.0,
+              "oi": 100.9
             },
             {
-              "strike": 46500.0,
-              "oi": 16.2
+              "strike": 46000.0,
+              "oi": 57.0
             }
           ],
-          "atm_spread_pct": 3.5,
-          "strikes_n": 22,
+          "atm_spread_pct": 4.1,
+          "strikes_n": 23,
           "strikes": [
-            40000,
             41000,
             42000,
             43000,
@@ -253,6 +227,7 @@
             50000,
             50500,
             51000,
+            51500,
             52000,
             53000,
             54000,
@@ -260,12 +235,6 @@
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -280,52 +249,52 @@
           "code": "13DEC26",
           "expiry_utc": "2026-12-13T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 48600.29,
-          "atm_iv": 73.0,
-          "em_usd": 3634,
-          "em_pct": 7.48,
+          "dte": 3.28,
+          "forward": 49740.14,
+          "atm_iv": 69.1,
+          "em_usd": 3261,
+          "em_pct": 6.55,
           "range_1s": [
-            44980,
-            52248
+            46510,
+            53032
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
+          "max_pain": 50500.0,
+          "max_pain_sigma": 0.22,
+          "pc_ratio": 1.48,
+          "call_oi": 41.9,
+          "put_oi": 61.9,
           "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "oi_usd": 5166259,
           "top_calls": [
             {
-              "strike": 45000.0,
-              "oi": 0
+              "strike": 55000.0,
+              "oi": 17.5
+            },
+            {
+              "strike": 56000.0,
+              "oi": 6.0
             },
             {
               "strike": 52000.0,
-              "oi": 0
-            },
-            {
-              "strike": 53000.0,
-              "oi": 0
+              "oi": 5.0
             }
           ],
           "top_puts": [
             {
-              "strike": 54000.0,
-              "oi": 0
+              "strike": 48500.0,
+              "oi": 13.3
             },
             {
-              "strike": 46500.0,
-              "oi": 0
+              "strike": 45000.0,
+              "oi": 13.1
             },
             {
-              "strike": 49000.0,
-              "oi": 0
+              "strike": 50500.0,
+              "oi": 9.8
             }
           ],
-          "atm_spread_pct": 4.2,
-          "strikes_n": 17,
+          "atm_spread_pct": 4.7,
+          "strikes_n": 21,
           "strikes": [
             43000,
             44000,
@@ -341,18 +310,16 @@
             50000,
             50500,
             51000,
+            51500,
             52000,
+            52500,
             53000,
-            54000
+            54000,
+            55000,
+            56000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -367,54 +334,53 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 8.83,
-          "forward": 48606.0,
-          "atm_iv": 75.0,
-          "em_usd": 5670,
-          "em_pct": 11.66,
+          "dte": 8.28,
+          "forward": 49752.77,
+          "atm_iv": 71.9,
+          "em_usd": 5391,
+          "em_pct": 10.83,
           "range_1s": [
-            42943,
-            54284
+            44381,
+            55162
           ],
-          "max_pain": 54000.0,
-          "max_pain_sigma": 0.95,
-          "pc_ratio": 0.59,
-          "call_oi": 14387.2,
-          "put_oi": 8417.0,
-          "oi_share_pct": 4.8,
-          "oi_usd": 1108598362,
+          "max_pain": 53000.0,
+          "max_pain_sigma": 0.6,
+          "pc_ratio": 0.62,
+          "call_oi": 15197.2,
+          "put_oi": 9476.8,
+          "oi_share_pct": 5.1,
+          "oi_usd": 1228056563,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 2555.9
+              "oi": 2544.2
             },
             {
               "strike": 55000.0,
-              "oi": 1570.1
+              "oi": 1591.4
             },
             {
               "strike": 66000.0,
-              "oi": 1336.7
+              "oi": 1334.6
             }
           ],
           "top_puts": [
             {
+              "strike": 43000.0,
+              "oi": 845.1
+            },
+            {
               "strike": 50000.0,
-              "oi": 804.5
+              "oi": 799.0
             },
             {
               "strike": 58000.0,
               "oi": 764.6
-            },
-            {
-              "strike": 40000.0,
-              "oi": 610.5
             }
           ],
-          "atm_spread_pct": 2.2,
+          "atm_spread_pct": 2.3,
           "strikes_n": 36,
           "strikes": [
-            32000,
             34000,
             36000,
             38000,
@@ -448,12 +414,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
-            {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
               "tier": "high",
@@ -473,51 +433,51 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 15.83,
-          "forward": 48638.11,
-          "atm_iv": 70.9,
-          "em_usd": 7182,
-          "em_pct": 14.77,
+          "dte": 15.28,
+          "forward": 49783.77,
+          "atm_iv": 67.7,
+          "em_usd": 6895,
+          "em_pct": 13.85,
           "range_1s": [
-            41431,
-            55796
+            42877,
+            56666
           ],
           "max_pain": 64000.0,
-          "max_pain_sigma": 2.14,
-          "pc_ratio": 0.76,
-          "call_oi": 115492.4,
-          "put_oi": 87797.5,
-          "oi_share_pct": 42.7,
-          "oi_usd": 9882690475,
+          "max_pain_sigma": 2.06,
+          "pc_ratio": 0.75,
+          "call_oi": 116327.5,
+          "put_oi": 87732.3,
+          "oi_share_pct": 41.9,
+          "oi_usd": 10156317443,
           "top_calls": [
             {
               "strike": 80000.0,
-              "oi": 8250.2
+              "oi": 8250.3
             },
             {
               "strike": 60000.0,
-              "oi": 6554.3
+              "oi": 6595.3
             },
             {
               "strike": 100000.0,
-              "oi": 6344.1
+              "oi": 6343.2
             }
           ],
           "top_puts": [
             {
               "strike": 45000.0,
-              "oi": 7427.6
+              "oi": 7457.2
             },
             {
               "strike": 35000.0,
-              "oi": 6984.9
+              "oi": 6984.4
             },
             {
-              "strike": 40000.0,
-              "oi": 6466.9
+              "strike": 60000.0,
+              "oi": 6419.8
             }
           ],
-          "atm_spread_pct": 1.7,
+          "atm_spread_pct": 2.3,
           "strikes_n": 73,
           "strikes": [
             30000,
@@ -554,12 +514,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
-            {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
               "tier": "high",
@@ -579,54 +533,53 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 50.83,
-          "forward": 48700.03,
-          "atm_iv": 66.8,
-          "em_usd": 12121,
-          "em_pct": 24.93,
+          "dte": 50.28,
+          "forward": 49861.28,
+          "atm_iv": 63.3,
+          "em_usd": 11692,
+          "em_pct": 23.49,
           "range_1s": [
-            36493,
-            60735
+            38079,
+            61463
           ],
           "max_pain": 58000.0,
-          "max_pain_sigma": 0.77,
+          "max_pain_sigma": 0.7,
           "pc_ratio": 0.93,
-          "call_oi": 31834.0,
-          "put_oi": 29756.1,
-          "oi_share_pct": 12.9,
-          "oi_usd": 2994127572,
+          "call_oi": 33139.3,
+          "put_oi": 30718.9,
+          "oi_share_pct": 13.1,
+          "oi_usd": 3178304352,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 2318.2
+              "oi": 2799.5
             },
             {
-              "strike": 55000.0,
-              "oi": 2178.1
+              "strike": 65000.0,
+              "oi": 2324.9
             },
             {
               "strike": 62000.0,
-              "oi": 1884.0
+              "oi": 2215.7
             }
           ],
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 4216.9
-            },
-            {
-              "strike": 35000.0,
-              "oi": 2907.5
+              "oi": 4254.0
             },
             {
               "strike": 40000.0,
-              "oi": 2698.1
+              "oi": 3142.3
+            },
+            {
+              "strike": 35000.0,
+              "oi": 2913.2
             }
           ],
-          "atm_spread_pct": 1.3,
+          "atm_spread_pct": 1.6,
           "strikes_n": 76,
           "strikes": [
-            33000,
             35000,
             36000,
             38000,
@@ -655,16 +608,11 @@
             61000,
             62000,
             63000,
-            64000
+            64000,
+            65000
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -709,54 +657,53 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 78.83,
-          "forward": 48767.07,
-          "atm_iv": 64.4,
-          "em_usd": 14552,
-          "em_pct": 29.93,
+          "dte": 78.28,
+          "forward": 49940.63,
+          "atm_iv": 61.2,
+          "em_usd": 14102,
+          "em_pct": 28.33,
           "range_1s": [
-            34062,
-            63165
+            35670,
+            63873
           ],
           "max_pain": 53000.0,
-          "max_pain_sigma": 0.3,
-          "pc_ratio": 0.91,
-          "call_oi": 7715.1,
-          "put_oi": 6985.0,
-          "oi_share_pct": 3.1,
-          "oi_usd": 714627427,
+          "max_pain_sigma": 0.23,
+          "pc_ratio": 0.93,
+          "call_oi": 8068.2,
+          "put_oi": 7531.5,
+          "oi_share_pct": 3.2,
+          "oi_usd": 776417037,
           "top_calls": [
             {
               "strike": 58000.0,
-              "oi": 983.5
+              "oi": 983.2
             },
             {
               "strike": 60000.0,
-              "oi": 938.6
+              "oi": 943.4
             },
             {
-              "strike": 80000.0,
-              "oi": 607.1
+              "strike": 65000.0,
+              "oi": 696.5
             }
           ],
           "top_puts": [
             {
+              "strike": 40000.0,
+              "oi": 1131.0
+            },
+            {
               "strike": 35000.0,
-              "oi": 949.1
+              "oi": 949.6
             },
             {
               "strike": 30000.0,
-              "oi": 692.4
-            },
-            {
-              "strike": 40000.0,
-              "oi": 650.2
+              "oi": 703.4
             }
           ],
-          "atm_spread_pct": 1.3,
+          "atm_spread_pct": 1.1,
           "strikes_n": 50,
           "strikes": [
-            34000,
             35000,
             36000,
             38000,
@@ -785,16 +732,11 @@
             61000,
             62000,
             63000,
-            64000
+            64000,
+            65000
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -859,69 +801,62 @@
       ]
     },
     "ETH": {
-      "spot": 1441.84,
+      "spot": 1494.92,
       "expiries": [
         {
           "code": "10DEC26",
           "expiry_utc": "2026-12-10T08:00:00Z",
           "kind": "daily",
-          "dte": 0.83,
-          "forward": 1441.1,
-          "atm_iv": 89.3,
-          "em_usd": 61,
-          "em_pct": 4.25,
+          "dte": 0.28,
+          "forward": 1494.29,
+          "atm_iv": 73.7,
+          "em_usd": 31,
+          "em_pct": 2.06,
           "range_1s": [
-            1381,
-            1503
+            1464,
+            1526
           ],
           "max_pain": 1460.0,
-          "max_pain_sigma": 0.3,
-          "pc_ratio": 0.71,
-          "call_oi": 16333.0,
-          "put_oi": 11678.0,
-          "oi_share_pct": 1.5,
-          "oi_usd": 40387380,
+          "max_pain_sigma": -1.14,
+          "pc_ratio": 0.61,
+          "call_oi": 22581.0,
+          "put_oi": 13863.0,
+          "oi_share_pct": 2.0,
+          "oi_usd": 54480864,
           "top_calls": [
             {
               "strike": 1650.0,
-              "oi": 4476.0
+              "oi": 4681.0
             },
             {
               "strike": 1700.0,
-              "oi": 2737.0
+              "oi": 2797.0
             },
             {
-              "strike": 1480.0,
-              "oi": 1834.0
+              "strike": 1500.0,
+              "oi": 2602.0
             }
           ],
           "top_puts": [
             {
               "strike": 1200.0,
-              "oi": 2949.0
+              "oi": 3114.0
             },
             {
               "strike": 1300.0,
-              "oi": 2839.0
+              "oi": 2876.0
             },
             {
               "strike": 1460.0,
-              "oi": 2051.0
+              "oi": 2125.0
             }
           ],
-          "atm_spread_pct": 5.9,
-          "strikes_n": 22,
+          "atm_spread_pct": 15.4,
+          "strikes_n": 23,
           "strikes": [
-            1280,
-            1300,
-            1320,
-            1340,
-            1350,
-            1360,
-            1380,
-            1400,
             1420,
             1440,
+            1450,
             1460,
             1480,
             1500,
@@ -929,41 +864,33 @@
             1540,
             1550,
             1560,
-            1580,
-            1600
+            1580
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 1.83,
-          "forward": 1440.95,
-          "atm_iv": 86.7,
-          "em_usd": 88,
-          "em_pct": 6.13,
+          "dte": 1.28,
+          "forward": 1493.99,
+          "atm_iv": 78.2,
+          "em_usd": 69,
+          "em_pct": 4.64,
           "range_1s": [
-            1353,
-            1530
+            1426,
+            1564
           ],
           "max_pain": 1600.0,
-          "max_pain_sigma": 1.79,
-          "pc_ratio": 0.75,
-          "call_oi": 91190.0,
-          "put_oi": 67980.0,
+          "max_pain_sigma": 1.52,
+          "pc_ratio": 0.73,
+          "call_oi": 94887.0,
+          "put_oi": 69152.0,
           "oi_share_pct": 8.8,
-          "oi_usd": 229497673,
+          "oi_usd": 245225182,
           "top_calls": [
             {
               "strike": 2200.0,
@@ -971,32 +898,30 @@
             },
             {
               "strike": 1700.0,
-              "oi": 10917.0
+              "oi": 10873.0
             },
             {
               "strike": 1800.0,
-              "oi": 10025.0
+              "oi": 10179.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 10033.0
+              "oi": 10038.0
             },
             {
               "strike": 1600.0,
-              "oi": 8381.0
+              "oi": 8378.0
             },
             {
               "strike": 1700.0,
               "oi": 8244.0
             }
           ],
-          "atm_spread_pct": 5.1,
-          "strikes_n": 27,
+          "atm_spread_pct": 6.7,
+          "strikes_n": 30,
           "strikes": [
-            1200,
-            1250,
             1300,
             1350,
             1380,
@@ -1008,19 +933,16 @@
             1480,
             1500,
             1520,
+            1540,
             1550,
+            1570,
             1600,
+            1640,
             1650,
             1700
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -1035,22 +957,22 @@
           "code": "12DEC26",
           "expiry_utc": "2026-12-12T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 1440.91,
-          "atm_iv": 83.9,
-          "em_usd": 107,
-          "em_pct": 7.39,
+          "dte": 2.28,
+          "forward": 1494.01,
+          "atm_iv": 78.2,
+          "em_usd": 93,
+          "em_pct": 6.19,
           "range_1s": [
-            1335,
-            1548
+            1402,
+            1587
           ],
           "max_pain": 1420.0,
-          "max_pain_sigma": -0.21,
-          "pc_ratio": 0.27,
-          "call_oi": 5515.0,
-          "put_oi": 1468.0,
-          "oi_share_pct": 0.4,
-          "oi_usd": 10068369,
+          "max_pain_sigma": -0.81,
+          "pc_ratio": 0.69,
+          "call_oi": 7024.0,
+          "put_oi": 4821.0,
+          "oi_share_pct": 0.6,
+          "oi_usd": 17707327,
           "top_calls": [
             {
               "strike": 1600.0,
@@ -1058,31 +980,30 @@
             },
             {
               "strike": 1560.0,
-              "oi": 754.0
+              "oi": 766.0
             },
             {
-              "strike": 1540.0,
-              "oi": 500.0
+              "strike": 1550.0,
+              "oi": 651.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1200.0,
-              "oi": 543.0
+              "strike": 1340.0,
+              "oi": 1495.0
             },
             {
               "strike": 1320.0,
-              "oi": 515.0
+              "oi": 617.0
             },
             {
-              "strike": 1300.0,
-              "oi": 322.0
+              "strike": 1400.0,
+              "oi": 577.0
             }
           ],
-          "atm_spread_pct": 4.2,
-          "strikes_n": 17,
+          "atm_spread_pct": 6.1,
+          "strikes_n": 21,
           "strikes": [
-            1200,
             1300,
             1320,
             1340,
@@ -1098,16 +1019,14 @@
             1540,
             1550,
             1560,
-            1600
+            1580,
+            1600,
+            1620,
+            1650,
+            1700
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -1122,52 +1041,52 @@
           "code": "13DEC26",
           "expiry_utc": "2026-12-13T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 1440.9,
-          "atm_iv": 75.8,
-          "em_usd": 112,
-          "em_pct": 7.76,
+          "dte": 3.28,
+          "forward": 1494.03,
+          "atm_iv": 70.6,
+          "em_usd": 100,
+          "em_pct": 6.7,
           "range_1s": [
-            1330,
-            1554
+            1395,
+            1595
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 1480.0,
+          "max_pain_sigma": -0.15,
+          "pc_ratio": 0.57,
+          "call_oi": 2478.0,
+          "put_oi": 1415.0,
+          "oi_share_pct": 0.2,
+          "oi_usd": 5819724,
           "top_calls": [
             {
               "strike": 1500.0,
-              "oi": 0
-            },
-            {
-              "strike": 1480.0,
-              "oi": 0
+              "oi": 494.0
             },
             {
               "strike": 1540.0,
-              "oi": 0
+              "oi": 480.0
+            },
+            {
+              "strike": 1550.0,
+              "oi": 473.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1540.0,
-              "oi": 0
-            },
-            {
-              "strike": 1340.0,
-              "oi": 0
+              "strike": 1420.0,
+              "oi": 443.0
             },
             {
               "strike": 1300.0,
-              "oi": 0
+              "oi": 271.0
+            },
+            {
+              "strike": 1340.0,
+              "oi": 250.0
             }
           ],
-          "atm_spread_pct": 4.0,
-          "strikes_n": 17,
+          "atm_spread_pct": 5.7,
+          "strikes_n": 22,
           "strikes": [
             1200,
             1300,
@@ -1185,16 +1104,15 @@
             1540,
             1550,
             1560,
-            1600
+            1580,
+            1600,
+            1620,
+            1640,
+            1650,
+            1700
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -1209,22 +1127,22 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 8.83,
-          "forward": 1441.07,
-          "atm_iv": 79.4,
-          "em_usd": 178,
-          "em_pct": 12.35,
+          "dte": 8.28,
+          "forward": 1494.29,
+          "atm_iv": 75.6,
+          "em_usd": 170,
+          "em_pct": 11.39,
           "range_1s": [
-            1264,
-            1620
+            1325,
+            1665
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.61,
-          "pc_ratio": 0.81,
-          "call_oi": 43871.0,
-          "put_oi": 35436.0,
-          "oi_share_pct": 4.4,
-          "oi_usd": 114348005,
+          "max_pain_sigma": 0.32,
+          "pc_ratio": 1.0,
+          "call_oi": 44494.0,
+          "put_oi": 44335.0,
+          "oi_share_pct": 4.8,
+          "oi_usd": 132792249,
           "top_calls": [
             {
               "strike": 2200.0,
@@ -1232,11 +1150,11 @@
             },
             {
               "strike": 2000.0,
-              "oi": 8295.0
+              "oi": 6552.0
             },
             {
               "strike": 1700.0,
-              "oi": 4222.0
+              "oi": 4921.0
             }
           ],
           "top_puts": [
@@ -1245,18 +1163,17 @@
               "oi": 7263.0
             },
             {
-              "strike": 1400.0,
-              "oi": 4988.0
+              "strike": 1200.0,
+              "oi": 5214.0
             },
             {
-              "strike": 950.0,
-              "oi": 3389.0
+              "strike": 1400.0,
+              "oi": 5003.0
             }
           ],
-          "atm_spread_pct": 2.0,
-          "strikes_n": 21,
+          "atm_spread_pct": 2.7,
+          "strikes_n": 24,
           "strikes": [
-            950,
             1050,
             1150,
             1200,
@@ -1265,24 +1182,22 @@
             1350,
             1400,
             1450,
+            1470,
             1500,
+            1520,
             1550,
+            1570,
             1600,
             1650,
             1700,
             1750,
             1800,
             1850,
-            1900
+            1900,
+            2000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -1303,22 +1218,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 15.83,
-          "forward": 1442.05,
-          "atm_iv": 75.9,
-          "em_usd": 228,
-          "em_pct": 15.82,
+          "dte": 15.28,
+          "forward": 1495.32,
+          "atm_iv": 73.0,
+          "em_usd": 223,
+          "em_pct": 14.95,
           "range_1s": [
-            1214,
-            1670
+            1271,
+            1718
           ],
           "max_pain": 1900.0,
-          "max_pain_sigma": 2.01,
-          "pc_ratio": 0.43,
-          "call_oi": 545662.0,
-          "put_oi": 234953.0,
-          "oi_share_pct": 43.1,
-          "oi_usd": 1125521932,
+          "max_pain_sigma": 1.81,
+          "pc_ratio": 0.44,
+          "call_oi": 545736.0,
+          "put_oi": 240080.0,
+          "oi_share_pct": 42.3,
+          "oi_usd": 1174732055,
           "top_calls": [
             {
               "strike": 3200.0,
@@ -1326,7 +1241,7 @@
             },
             {
               "strike": 2200.0,
-              "oi": 59128.0
+              "oi": 59052.0
             },
             {
               "strike": 2300.0,
@@ -1336,21 +1251,20 @@
           "top_puts": [
             {
               "strike": 1000.0,
-              "oi": 27197.0
+              "oi": 27832.0
             },
             {
               "strike": 1500.0,
-              "oi": 23030.0
+              "oi": 23551.0
             },
             {
               "strike": 1400.0,
-              "oi": 18158.0
+              "oi": 17940.0
             }
           ],
-          "atm_spread_pct": 2.4,
+          "atm_spread_pct": 2.1,
           "strikes_n": 57,
           "strikes": [
-            800,
             1000,
             1100,
             1200,
@@ -1377,12 +1291,6 @@
           "far": false,
           "events_inside": [
             {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
-            {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
               "tier": "high",
@@ -1402,54 +1310,53 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 50.83,
-          "forward": 1444.07,
-          "atm_iv": 71.4,
-          "em_usd": 384,
-          "em_pct": 26.66,
+          "dte": 50.28,
+          "forward": 1497.57,
+          "atm_iv": 68.9,
+          "em_usd": 382,
+          "em_pct": 25.58,
           "range_1s": [
-            1057,
-            1826
+            1113,
+            1877
           ],
           "max_pain": 1750.0,
-          "max_pain_sigma": 0.8,
-          "pc_ratio": 1.3,
-          "call_oi": 98987.0,
-          "put_oi": 128722.0,
-          "oi_share_pct": 12.6,
-          "oi_usd": 328319945,
+          "max_pain_sigma": 0.67,
+          "pc_ratio": 1.32,
+          "call_oi": 100326.0,
+          "put_oi": 132474.0,
+          "oi_share_pct": 12.5,
+          "oi_usd": 348017376,
           "top_calls": [
             {
               "strike": 1700.0,
               "oi": 8800.0
             },
             {
-              "strike": 1650.0,
-              "oi": 5511.0
+              "strike": 1900.0,
+              "oi": 5805.0
             },
             {
-              "strike": 1750.0,
-              "oi": 4700.0
+              "strike": 1650.0,
+              "oi": 5511.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 26424.0
+              "oi": 26426.0
             },
             {
               "strike": 1000.0,
-              "oi": 9920.0
+              "oi": 10751.0
             },
             {
               "strike": 1200.0,
-              "oi": 8766.0
+              "oi": 8698.0
             }
           ],
-          "atm_spread_pct": 1.2,
+          "atm_spread_pct": 1.5,
           "strikes_n": 49,
           "strikes": [
-            500,
             700,
             850,
             950,
@@ -1478,16 +1385,11 @@
             2200,
             2250,
             2300,
-            2350
+            2350,
+            2400
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
@@ -1532,22 +1434,22 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 78.83,
-          "forward": 1446.92,
-          "atm_iv": 70.3,
-          "em_usd": 471,
-          "em_pct": 32.67,
+          "dte": 78.28,
+          "forward": 1500.45,
+          "atm_iv": 67.9,
+          "em_usd": 470,
+          "em_pct": 31.45,
           "range_1s": [
-            971,
-            1913
+            1025,
+            1965
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.23,
+          "max_pain_sigma": 0.12,
           "pc_ratio": 0.55,
-          "call_oi": 21559.0,
-          "put_oi": 11886.0,
+          "call_oi": 21798.0,
+          "put_oi": 12030.0,
           "oi_share_pct": 1.8,
-          "oi_usd": 48222339,
+          "oi_usd": 50570154,
           "top_calls": [
             {
               "strike": 1750.0,
@@ -1555,7 +1457,7 @@
             },
             {
               "strike": 2200.0,
-              "oi": 2134.0
+              "oi": 2091.0
             },
             {
               "strike": 2000.0,
@@ -1565,18 +1467,18 @@
           "top_puts": [
             {
               "strike": 1200.0,
-              "oi": 1678.0
+              "oi": 1738.0
             },
             {
               "strike": 600.0,
-              "oi": 1322.0
+              "oi": 1323.0
             },
             {
               "strike": 1000.0,
               "oi": 1296.0
             }
           ],
-          "atm_spread_pct": 1.3,
+          "atm_spread_pct": 1.2,
           "strikes_n": 29,
           "strikes": [
             600,
@@ -1609,12 +1511,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-09T19:00:00Z",
-              "name": "ФРС: рішення по ставці + прогнози (SEP)",
-              "tier": "high",
-              "source": "builtin: federalreserve.gov FOMC calendar (перевірено 2026-12-01)"
-            },
             {
               "utc": "2026-12-10T13:30:00Z",
               "name": "CPI (інфляція, листопад)",
