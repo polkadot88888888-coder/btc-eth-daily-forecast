@@ -1,127 +1,129 @@
 {
- "fetched_at_utc": "2026-12-10T01:10:51Z",
+ "fetched_at_utc": "2026-12-10T12:08:57Z",
  "method": "оценка: OKX (рост OI) + Hyperliquid (объём, откалиброван на его OI) → позиции по плечам 10/25/50/100x (на HL до его максимума) → уровни ликвидации, пройденные ценой убраны",
  "data": {
   "BTC": {
    "coin": "BTC",
-   "price": 49748.2,
-   "source": "okx+hyperliquid",
-   "units": "BTC",
+   "price": 48182.0,
+   "source": "deribit",
+   "units": "relative",
    "long_below": [
     {
      "price": 46000,
-     "amount": 628.8,
-     "cum": 2517.1,
-     "share_pct": 4.6,
-     "dist_pct": -7.5
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.7,
+     "dist_pct": -4.5
     },
     {
      "price": 45750,
-     "amount": 499.3,
-     "cum": 3016.3,
-     "share_pct": 3.6,
-     "dist_pct": -8.0
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.8,
+     "dist_pct": -5.0
     },
     {
      "price": 43000,
-     "amount": 595.2,
-     "cum": 6211.7,
-     "share_pct": 4.3,
-     "dist_pct": -13.6
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.6,
+     "dist_pct": -10.8
     }
    ],
    "short_above": [
     {
-     "price": 51250,
-     "amount": 615.6,
-     "cum": 857.7,
-     "share_pct": 4.5,
-     "dist_pct": 3.0
-    },
-    {
      "price": 51750,
-     "amount": 513.2,
-     "cum": 1593.5,
-     "share_pct": 3.7,
-     "dist_pct": 4.0
+     "amount": null,
+     "cum": null,
+     "share_pct": 4.0,
+     "dist_pct": 7.4
     },
     {
-     "price": 52000,
-     "amount": 523.5,
-     "cum": 2116.9,
-     "share_pct": 3.8,
-     "dist_pct": 4.5
+     "price": 52250,
+     "amount": null,
+     "cum": null,
+     "share_pct": 4.2,
+     "dist_pct": 8.4
+    },
+    {
+     "price": 53000,
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.9,
+     "dist_pct": 10.0
     }
    ],
-   "long_total": 7083.0,
-   "short_total": 6666.4,
+   "long_total": null,
+   "short_total": null,
    "bias": "примерно поровну",
-   "okx_oi": 32429.6,
-   "hl_oi": 44040.8,
    "exchanges": [
-    "okx",
-    "hyperliquid"
+    "deribit"
+   ],
+   "errors": [
+    "okx: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+    "hyperliquid: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
    ]
   },
   "ETH": {
    "coin": "ETH",
-   "price": 1494.39,
-   "source": "okx+hyperliquid",
-   "units": "ETH",
+   "price": 1470.75,
+   "source": "deribit",
+   "units": "relative",
    "long_below": [
     {
-     "price": 1390,
-     "amount": 11842.2,
-     "cum": 33564.4,
-     "share_pct": 4.7,
-     "dist_pct": -7.0
-    },
-    {
      "price": 1380,
-     "amount": 13886.8,
-     "cum": 47451.2,
-     "share_pct": 5.5,
-     "dist_pct": -7.7
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.4,
+     "dist_pct": -6.2
     },
     {
-     "price": 1370,
-     "amount": 11554.2,
-     "cum": 59005.4,
-     "share_pct": 4.6,
-     "dist_pct": -8.3
+     "price": 1310,
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.4,
+     "dist_pct": -10.9
+    },
+    {
+     "price": 1290,
+     "amount": null,
+     "cum": null,
+     "share_pct": 3.6,
+     "dist_pct": -12.3
     }
    ],
    "short_above": [
     {
-     "price": 1550,
-     "amount": 11438.5,
-     "cum": 22125.1,
-     "share_pct": 4.5,
-     "dist_pct": 3.7
-    },
-    {
-     "price": 1570,
-     "amount": 11540.1,
-     "cum": 43286.7,
-     "share_pct": 4.6,
-     "dist_pct": 5.1
-    },
-    {
      "price": 1580,
-     "amount": 11566.9,
-     "cum": 54853.6,
-     "share_pct": 4.6,
-     "dist_pct": 5.7
+     "amount": null,
+     "cum": null,
+     "share_pct": 5.8,
+     "dist_pct": 7.4
+    },
+    {
+     "price": 1600,
+     "amount": null,
+     "cum": null,
+     "share_pct": 7.1,
+     "dist_pct": 8.8
+    },
+    {
+     "price": 1610,
+     "amount": null,
+     "cum": null,
+     "share_pct": 4.7,
+     "dist_pct": 9.5
     }
    ],
-   "long_total": 123997.6,
-   "short_total": 128067.0,
-   "bias": "примерно поровну",
-   "okx_oi": 660061.5,
-   "hl_oi": 751508.8,
+   "long_total": null,
+   "short_total": null,
+   "bias": "выше больше (шорты)",
    "exchanges": [
-    "okx",
-    "hyperliquid"
+    "deribit"
+   ],
+   "errors": [
+    "okx: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+    "hyperliquid: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
    ]
   }
  }
