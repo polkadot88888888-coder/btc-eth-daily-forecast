@@ -1,34 +1,34 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-10T12:12:23Z",
+ "updated": "2026-12-11T12:12:42Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 164,
-  "brier": 0.2063,
-  "brier_30d": 0.195,
+  "n": 169,
+  "brier": 0.2065,
+  "brier_30d": 0.2002,
   "coin": 0.25,
-  "skill_pct": 17.5,
+  "skill_pct": 17.4,
   "by_type": [
    {
+    "type": "other",
+    "n": 20,
+    "brier": 0.1478
+   },
+   {
     "type": "touch",
-    "n": 117,
-    "brier": 0.2134
+    "n": 120,
+    "brier": 0.2152
+   },
+   {
+    "type": "range",
+    "n": 2,
+    "brier": 0.225
    },
    {
     "type": "close",
     "n": 27,
     "brier": 0.2099
-   },
-   {
-    "type": "range",
-    "n": 1,
-    "brier": 0.36
-   },
-   {
-    "type": "other",
-    "n": 19,
-    "brier": 0.1491
    }
   ],
   "calibration": [
@@ -53,8 +53,8 @@
    {
     "bin": "0.4-0.5",
     "p_mean": 0.417,
-    "hit_rate": 0.412,
-    "n": 34
+    "hit_rate": 0.432,
+    "n": 37
    },
    {
     "bin": "0.5-0.6",
@@ -65,14 +65,14 @@
    {
     "bin": "0.6-0.7",
     "p_mean": 0.647,
-    "hit_rate": 0.692,
-    "n": 13
+    "hit_rate": 0.714,
+    "n": 14
    },
    {
     "bin": "0.7-0.8",
-    "p_mean": 0.731,
-    "hit_rate": 0.615,
-    "n": 13
+    "p_mean": 0.729,
+    "hit_rate": 0.643,
+    "n": 14
    },
    {
     "bin": "0.8-0.9",
@@ -226,7 +226,11 @@
    },
    {
     "date": "2026-12-10",
-    "brier_roll30": 0.195
+    "brier_roll30": 0.1962
+   },
+   {
+    "date": "2026-12-11",
+    "brier_roll30": 0.2002
    }
   ]
  },
@@ -283,8 +287,8 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 1,
-   "triggered": 1,
+   "published": 2,
+   "triggered": 2,
    "closed": 1,
    "wins": 1,
    "losses": 0,
@@ -385,11 +389,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 7,
-    "no": 25,
+    "wait": 9,
+    "no": 31,
     "no_data": 0
    },
-   "evaluated_days": 4
+   "evaluated_days": 5
   },
   "claude": {
    "published": 1,
@@ -459,7 +463,7 @@
    "n": 1,
    "win_rate": null,
    "avg_r": 1.37,
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-11",
    "type": "options"
   }
  ],
