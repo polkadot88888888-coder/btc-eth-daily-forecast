@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:08:55Z",
+  "generated_at": "2026-12-11T03:58:25Z",
   "source": "deribit public API",
   "max_days": 40,
   "events_source": "builtin",
@@ -7,36 +7,36 @@
   "note": "Навчальна аналітика, не фінпорада. em = spot × ATM IV × √(dte/365), 1σ.",
   "assets": {
     "BTC": {
-      "spot": 48199.07,
+      "spot": 46609.48,
       "expiries": [
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 0.83,
-          "forward": 48180.17,
-          "atm_iv": 87.1,
-          "em_usd": 1998,
-          "em_pct": 4.15,
+          "dte": 0.17,
+          "forward": 46607.8,
+          "atm_iv": 75.4,
+          "em_usd": 753,
+          "em_pct": 1.62,
           "range_1s": [
-            46201,
-            50198
+            45856,
+            47363
           ],
           "max_pain": 54000.0,
-          "max_pain_sigma": 2.9,
-          "pc_ratio": 0.89,
-          "call_oi": 19134.0,
-          "put_oi": 16986.9,
+          "max_pain_sigma": 9.81,
+          "pc_ratio": 0.83,
+          "call_oi": 19949.9,
+          "put_oi": 16463.5,
           "oi_share_pct": 7.4,
-          "oi_usd": 1740993788,
+          "oi_usd": 1697209639,
           "top_calls": [
             {
               "strike": 55000.0,
-              "oi": 1905.1
+              "oi": 1875.5
             },
             {
               "strike": 54000.0,
-              "oi": 1636.8
+              "oi": 1638.9
             },
             {
               "strike": 58000.0,
@@ -46,107 +46,90 @@
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 1492.2
+              "oi": 1466.5
             },
             {
               "strike": 40000.0,
-              "oi": 1439.6
+              "oi": 1428.2
             },
             {
-              "strike": 58000.0,
-              "oi": 1281.3
+              "strike": 52000.0,
+              "oi": 1199.5
             }
           ],
-          "atm_spread_pct": 6.1,
+          "atm_spread_pct": 18.6,
           "strikes_n": 43,
           "strikes": [
-            43000,
-            44000,
             45000,
             46000,
             46500,
             47000,
             47500,
             48000,
-            48500,
-            49000,
-            49500,
-            50000,
-            50500,
-            51000,
-            52000,
-            53000,
-            54000
+            48500
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "12DEC26",
           "expiry_utc": "2026-12-12T08:00:00Z",
           "kind": "daily",
-          "dte": 1.83,
-          "forward": 48167.93,
-          "atm_iv": 82.9,
-          "em_usd": 2828,
-          "em_pct": 5.87,
+          "dte": 1.17,
+          "forward": 46595.67,
+          "atm_iv": 81.3,
+          "em_usd": 2143,
+          "em_pct": 4.6,
           "range_1s": [
-            45371,
-            51027
+            44467,
+            48752
           ],
           "max_pain": 49500.0,
-          "max_pain_sigma": 0.46,
-          "pc_ratio": 1.5,
-          "call_oi": 406.3,
-          "put_oi": 607.9,
-          "oi_share_pct": 0.2,
-          "oi_usd": 48883497,
+          "max_pain_sigma": 1.35,
+          "pc_ratio": 3.16,
+          "call_oi": 494.6,
+          "put_oi": 1563.9,
+          "oi_share_pct": 0.4,
+          "oi_usd": 95945615,
           "top_calls": [
             {
               "strike": 55000.0,
-              "oi": 117.0
+              "oi": 118.2
             },
             {
               "strike": 53000.0,
-              "oi": 59.4
+              "oi": 64.5
             },
             {
               "strike": 51000.0,
-              "oi": 39.2
+              "oi": 43.1
             }
           ],
           "top_puts": [
             {
+              "strike": 46500.0,
+              "oi": 421.1
+            },
+            {
+              "strike": 43000.0,
+              "oi": 395.2
+            },
+            {
               "strike": 40000.0,
-              "oi": 114.4
-            },
-            {
-              "strike": 49500.0,
-              "oi": 107.3
-            },
-            {
-              "strike": 46000.0,
-              "oi": 57.3
+              "oi": 115.3
             }
           ],
-          "atm_spread_pct": 4.3,
-          "strikes_n": 23,
+          "atm_spread_pct": 5.4,
+          "strikes_n": 24,
           "strikes": [
-            40000,
             41000,
             42000,
             43000,
             44000,
             45000,
+            45500,
             46000,
             46500,
             47000,
@@ -160,76 +143,69 @@
             51000,
             51500,
             52000,
-            53000,
-            54000,
-            55000
+            53000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "13DEC26",
           "expiry_utc": "2026-12-13T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 48164.89,
-          "atm_iv": 72.7,
-          "em_usd": 3083,
-          "em_pct": 6.4,
+          "dte": 2.17,
+          "forward": 46590.91,
+          "atm_iv": 70.0,
+          "em_usd": 2516,
+          "em_pct": 5.4,
           "range_1s": [
-            45116,
-            51282
+            44094,
+            49125
           ],
           "max_pain": 49500.0,
-          "max_pain_sigma": 0.42,
-          "pc_ratio": 2.02,
-          "call_oi": 111.8,
-          "put_oi": 225.6,
-          "oi_share_pct": 0.1,
-          "oi_usd": 16262366,
+          "max_pain_sigma": 1.15,
+          "pc_ratio": 1.53,
+          "call_oi": 375.1,
+          "put_oi": 575.5,
+          "oi_share_pct": 0.2,
+          "oi_usd": 44306972,
           "top_calls": [
             {
               "strike": 56000.0,
-              "oi": 37.0
+              "oi": 104.9
+            },
+            {
+              "strike": 49500.0,
+              "oi": 49.1
             },
             {
               "strike": 55000.0,
-              "oi": 17.5
-            },
-            {
-              "strike": 49000.0,
-              "oi": 13.0
+              "oi": 48.7
             }
           ],
           "top_puts": [
             {
-              "strike": 49500.0,
-              "oi": 50.0
+              "strike": 43000.0,
+              "oi": 190.0
             },
             {
-              "strike": 45000.0,
-              "oi": 31.1
+              "strike": 47500.0,
+              "oi": 65.9
             },
             {
-              "strike": 47000.0,
-              "oi": 27.9
+              "strike": 46500.0,
+              "oi": 58.3
             }
           ],
-          "atm_spread_pct": 3.9,
-          "strikes_n": 21,
+          "atm_spread_pct": 5.8,
+          "strikes_n": 23,
           "strikes": [
+            41000,
             43000,
             44000,
             45000,
+            45500,
             46000,
             46500,
             47000,
@@ -245,73 +221,65 @@
             52000,
             52500,
             53000,
-            54000,
-            55000,
-            56000
+            54000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "14DEC26",
           "expiry_utc": "2026-12-14T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 48164.3,
-          "atm_iv": 71.1,
-          "em_usd": 3507,
-          "em_pct": 7.28,
+          "dte": 3.17,
+          "forward": 46586.5,
+          "atm_iv": 70.2,
+          "em_usd": 3048,
+          "em_pct": 6.54,
           "range_1s": [
-            44692,
-            51706
+            43561,
+            49657
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 48000.0,
+          "max_pain_sigma": 0.46,
+          "pc_ratio": 0.88,
+          "call_oi": 450.0,
+          "put_oi": 394.9,
+          "oi_share_pct": 0.2,
+          "oi_usd": 39380350,
           "top_calls": [
             {
-              "strike": 45000.0,
-              "oi": 0
+              "strike": 52000.0,
+              "oi": 220.7
             },
             {
-              "strike": 48000.0,
-              "oi": 0
+              "strike": 54000.0,
+              "oi": 69.6
             },
             {
-              "strike": 47500.0,
-              "oi": 0
+              "strike": 53000.0,
+              "oi": 46.3
             }
           ],
           "top_puts": [
             {
-              "strike": 44000.0,
-              "oi": 0
+              "strike": 42000.0,
+              "oi": 158.4
             },
             {
-              "strike": 51000.0,
-              "oi": 0
+              "strike": 46000.0,
+              "oi": 93.9
             },
             {
-              "strike": 52000.0,
-              "oi": 0
+              "strike": 47000.0,
+              "oi": 47.2
             }
           ],
-          "atm_spread_pct": 3.4,
-          "strikes_n": 17,
+          "atm_spread_pct": 3.8,
+          "strikes_n": 18,
           "strikes": [
+            40000,
             42000,
             43000,
             44000,
@@ -331,68 +299,62 @@
             54000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 7.83,
-          "forward": 48163.85,
-          "atm_iv": 74.8,
-          "em_usd": 5281,
-          "em_pct": 10.96,
+          "dte": 7.17,
+          "forward": 46584.94,
+          "atm_iv": 75.9,
+          "em_usd": 4958,
+          "em_pct": 10.64,
           "range_1s": [
-            42918,
-            53480
+            41652,
+            51567
           ],
-          "max_pain": 53000.0,
-          "max_pain_sigma": 0.91,
-          "pc_ratio": 0.63,
-          "call_oi": 15362.2,
-          "put_oi": 9623.7,
-          "oi_share_pct": 5.1,
-          "oi_usd": 1204297143,
+          "max_pain": 52000.0,
+          "max_pain_sigma": 1.09,
+          "pc_ratio": 0.68,
+          "call_oi": 16395.6,
+          "put_oi": 11109.9,
+          "oi_share_pct": 5.6,
+          "oi_usd": 1282017052,
           "top_calls": [
             {
               "strike": 60000.0,
               "oi": 2642.5
             },
             {
-              "strike": 55000.0,
-              "oi": 1592.4
+              "strike": 52000.0,
+              "oi": 1748.8
             },
             {
               "strike": 66000.0,
-              "oi": 1334.6
+              "oi": 1327.6
             }
           ],
           "top_puts": [
             {
+              "strike": 45000.0,
+              "oi": 1124.5
+            },
+            {
               "strike": 43000.0,
-              "oi": 878.3
+              "oi": 894.2
             },
             {
-              "strike": 50000.0,
-              "oi": 798.7
-            },
-            {
-              "strike": 58000.0,
-              "oi": 760.2
+              "strike": 40000.0,
+              "oi": 856.2
             }
           ],
           "atm_spread_pct": 2.3,
           "strikes_n": 36,
           "strikes": [
+            32000,
             34000,
             36000,
             38000,
@@ -417,19 +379,10 @@
             58000,
             59000,
             60000,
-            61000,
-            62000,
-            63000,
-            64000
+            61000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -437,29 +390,29 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 14.83,
-          "forward": 48178.27,
-          "atm_iv": 71.7,
-          "em_usd": 6963,
-          "em_pct": 14.45,
+          "dte": 14.17,
+          "forward": 46604.08,
+          "atm_iv": 72.3,
+          "em_usd": 6643,
+          "em_pct": 14.25,
           "range_1s": [
-            41236,
-            55162
+            39966,
+            53253
           ],
           "max_pain": 64000.0,
-          "max_pain_sigma": 2.27,
-          "pc_ratio": 0.76,
-          "call_oi": 116021.4,
-          "put_oi": 88153.1,
-          "oi_share_pct": 42.0,
-          "oi_usd": 9841021018,
+          "max_pain_sigma": 2.62,
+          "pc_ratio": 0.77,
+          "call_oi": 115658.1,
+          "put_oi": 88704.9,
+          "oi_share_pct": 41.4,
+          "oi_usd": 9525253161,
           "top_calls": [
             {
               "strike": 80000.0,
@@ -471,24 +424,24 @@
             },
             {
               "strike": 100000.0,
-              "oi": 6343.2
+              "oi": 6345.2
             }
           ],
           "top_puts": [
             {
               "strike": 45000.0,
-              "oi": 7424.3
+              "oi": 7391.1
             },
             {
               "strike": 35000.0,
-              "oi": 7387.9
+              "oi": 7336.5
             },
             {
               "strike": 60000.0,
-              "oi": 6417.8
+              "oi": 6417.5
             }
           ],
-          "atm_spread_pct": 1.7,
+          "atm_spread_pct": 0.9,
           "strikes_n": 73,
           "strikes": [
             30000,
@@ -517,18 +470,10 @@
             62000,
             64000,
             65000,
-            66000,
-            67000,
-            68000
+            66000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -536,61 +481,64 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 21.83,
-          "forward": 48184.03,
-          "atm_iv": 68.5,
-          "em_usd": 8079,
-          "em_pct": 16.76,
+          "dte": 21.17,
+          "forward": 46615.28,
+          "atm_iv": 69.1,
+          "em_usd": 7753,
+          "em_pct": 16.63,
           "range_1s": [
-            40120,
-            56278
+            38857,
+            54362
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
+          "max_pain": 49000.0,
+          "max_pain_sigma": 0.31,
+          "pc_ratio": 2.27,
+          "call_oi": 70.2,
+          "put_oi": 159.4,
           "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "oi_usd": 10701537,
           "top_calls": [
             {
-              "strike": 49000.0,
-              "oi": 0
+              "strike": 55000.0,
+              "oi": 39.0
             },
             {
-              "strike": 40000.0,
-              "oi": 0
+              "strike": 48000.0,
+              "oi": 11.7
             },
             {
-              "strike": 46000.0,
-              "oi": 0
+              "strike": 52000.0,
+              "oi": 7.9
             }
           ],
           "top_puts": [
             {
-              "strike": 50000.0,
-              "oi": 0
+              "strike": 44000.0,
+              "oi": 46.2
             },
             {
               "strike": 40000.0,
-              "oi": 0
+              "oi": 45.5
             },
             {
-              "strike": 47000.0,
-              "oi": 0
+              "strike": 42000.0,
+              "oi": 30.0
             }
           ],
           "atm_spread_pct": 1.5,
-          "strikes_n": 11,
+          "strikes_n": 16,
           "strikes": [
+            35000,
+            37000,
             40000,
+            42000,
             44000,
             45000,
             46000,
@@ -600,16 +548,12 @@
             50000,
             51000,
             52000,
-            55000
+            53000,
+            55000,
+            60000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -617,60 +561,61 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 49.83,
-          "forward": 48219.32,
-          "atm_iv": 66.5,
-          "em_usd": 11842,
-          "em_pct": 24.57,
+          "dte": 49.17,
+          "forward": 46675.28,
+          "atm_iv": 67.1,
+          "em_usd": 11485,
+          "em_pct": 24.64,
           "range_1s": [
-            36357,
-            60041
+            35124,
+            58095
           ],
           "max_pain": 58000.0,
-          "max_pain_sigma": 0.83,
-          "pc_ratio": 0.9,
-          "call_oi": 33917.9,
-          "put_oi": 30474.6,
-          "oi_share_pct": 13.2,
-          "oi_usd": 3103658615,
+          "max_pain_sigma": 0.99,
+          "pc_ratio": 0.91,
+          "call_oi": 33917.7,
+          "put_oi": 30849.3,
+          "oi_share_pct": 13.1,
+          "oi_usd": 3018756191,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 3005.4
-            },
-            {
-              "strike": 62000.0,
-              "oi": 2416.7
+              "oi": 2892.0
             },
             {
               "strike": 65000.0,
-              "oi": 2325.2
+              "oi": 2427.8
+            },
+            {
+              "strike": 62000.0,
+              "oi": 2402.1
             }
           ],
           "top_puts": [
             {
               "strike": 50000.0,
-              "oi": 4251.9
+              "oi": 4096.3
             },
             {
               "strike": 40000.0,
-              "oi": 3143.3
+              "oi": 3343.5
             },
             {
               "strike": 35000.0,
-              "oi": 2479.6
+              "oi": 2352.6
             }
           ],
-          "atm_spread_pct": 1.5,
+          "atm_spread_pct": 0.8,
           "strikes_n": 76,
           "strikes": [
+            30000,
             33000,
             35000,
             36000,
@@ -699,17 +644,10 @@
             60000,
             61000,
             62000,
-            63000,
-            64000
+            63000
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -748,53 +686,54 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 77.83,
-          "forward": 48295.34,
-          "atm_iv": 63.4,
-          "em_usd": 14102,
-          "em_pct": 29.26,
+          "dte": 77.17,
+          "forward": 46765.57,
+          "atm_iv": 64.0,
+          "em_usd": 13706,
+          "em_pct": 29.41,
           "range_1s": [
-            34097,
-            62301
+            32904,
+            60315
           ],
           "max_pain": 53000.0,
-          "max_pain_sigma": 0.34,
+          "max_pain_sigma": 0.47,
           "pc_ratio": 0.97,
-          "call_oi": 8123.0,
-          "put_oi": 7901.7,
+          "call_oi": 8274.4,
+          "put_oi": 8057.6,
           "oi_share_pct": 3.3,
-          "oi_usd": 772375637,
+          "oi_usd": 761226027,
           "top_calls": [
             {
               "strike": 58000.0,
-              "oi": 993.0
+              "oi": 1038.4
             },
             {
               "strike": 60000.0,
-              "oi": 945.7
+              "oi": 989.7
             },
             {
               "strike": 65000.0,
-              "oi": 703.2
+              "oi": 703.0
             }
           ],
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 1191.0
+              "oi": 1191.2
             },
             {
               "strike": 35000.0,
-              "oi": 951.4
+              "oi": 971.8
             },
             {
               "strike": 30000.0,
-              "oi": 793.5
+              "oi": 793.2
             }
           ],
-          "atm_spread_pct": 1.1,
+          "atm_spread_pct": 0.8,
           "strikes_n": 50,
           "strikes": [
+            30000,
             34000,
             35000,
             36000,
@@ -823,17 +762,10 @@
             60000,
             61000,
             62000,
-            63000,
-            64000
+            63000
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -892,28 +824,28 @@
       ]
     },
     "ETH": {
-      "spot": 1471.22,
+      "spot": 1448.6,
       "expiries": [
         {
           "code": "11DEC26",
           "expiry_utc": "2026-12-11T08:00:00Z",
           "kind": "weekly",
-          "dte": 0.83,
-          "forward": 1470.18,
-          "atm_iv": 83.6,
-          "em_usd": 59,
-          "em_pct": 3.98,
+          "dte": 0.17,
+          "forward": 1448.13,
+          "atm_iv": 63.6,
+          "em_usd": 20,
+          "em_pct": 1.36,
           "range_1s": [
-            1413,
-            1530
+            1429,
+            1468
           ],
           "max_pain": 1600.0,
-          "max_pain_sigma": 2.2,
-          "pc_ratio": 0.75,
-          "call_oi": 95921.0,
-          "put_oi": 71765.0,
+          "max_pain_sigma": 7.66,
+          "pc_ratio": 0.77,
+          "call_oi": 96310.0,
+          "put_oi": 74608.0,
           "oi_share_pct": 9.2,
-          "oi_usd": 246702997,
+          "oi_usd": 247591815,
           "top_calls": [
             {
               "strike": 2200.0,
@@ -921,7 +853,7 @@
             },
             {
               "strike": 1700.0,
-              "oi": 10778.0
+              "oi": 10808.0
             },
             {
               "strike": 1800.0,
@@ -931,81 +863,65 @@
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 10728.0
+              "oi": 11579.0
             },
             {
               "strike": 1600.0,
-              "oi": 8380.0
+              "oi": 8355.0
             },
             {
               "strike": 1700.0,
               "oi": 8242.0
             }
           ],
-          "atm_spread_pct": 6.6,
+          "atm_spread_pct": 20.8,
           "strikes_n": 30,
           "strikes": [
-            1300,
-            1350,
-            1380,
             1400,
             1420,
             1440,
             1450,
             1460,
             1480,
-            1500,
-            1520,
-            1540,
-            1550,
-            1570,
-            1600,
-            1640
+            1500
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "12DEC26",
           "expiry_utc": "2026-12-12T08:00:00Z",
           "kind": "daily",
-          "dte": 1.83,
-          "forward": 1470.18,
-          "atm_iv": 80.9,
-          "em_usd": 84,
-          "em_pct": 5.73,
+          "dte": 1.17,
+          "forward": 1447.85,
+          "atm_iv": 70.7,
+          "em_usd": 58,
+          "em_pct": 4.0,
           "range_1s": [
-            1387,
-            1555
+            1391,
+            1507
           ],
           "max_pain": 1480.0,
-          "max_pain_sigma": 0.1,
-          "pc_ratio": 0.77,
-          "call_oi": 8291.0,
-          "put_oi": 6424.0,
-          "oi_share_pct": 0.8,
-          "oi_usd": 21649002,
+          "max_pain_sigma": 0.54,
+          "pc_ratio": 0.54,
+          "call_oi": 12160.0,
+          "put_oi": 6590.0,
+          "oi_share_pct": 1.0,
+          "oi_usd": 27161250,
           "top_calls": [
             {
               "strike": 1600.0,
-              "oi": 3833.0
+              "oi": 3921.0
             },
             {
               "strike": 1700.0,
-              "oi": 1008.0
+              "oi": 3777.0
             },
             {
               "strike": 1560.0,
-              "oi": 768.0
+              "oi": 846.0
             }
           ],
           "top_puts": [
@@ -1015,14 +931,14 @@
             },
             {
               "strike": 1200.0,
-              "oi": 802.0
+              "oi": 827.0
             },
             {
               "strike": 1500.0,
               "oi": 676.0
             }
           ],
-          "atm_spread_pct": 5.5,
+          "atm_spread_pct": 5.7,
           "strikes_n": 21,
           "strikes": [
             1300,
@@ -1042,74 +958,64 @@
             1560,
             1580,
             1600,
-            1620,
-            1650,
-            1700
+            1620
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "13DEC26",
           "expiry_utc": "2026-12-13T08:00:00Z",
           "kind": "daily",
-          "dte": 2.83,
-          "forward": 1470.04,
-          "atm_iv": 72.8,
-          "em_usd": 94,
-          "em_pct": 6.41,
+          "dte": 2.17,
+          "forward": 1447.76,
+          "atm_iv": 64.6,
+          "em_usd": 72,
+          "em_pct": 4.98,
           "range_1s": [
-            1377,
-            1566
+            1376,
+            1521
           ],
-          "max_pain": 1500.0,
-          "max_pain_sigma": 0.31,
-          "pc_ratio": 0.51,
-          "call_oi": 4170.0,
-          "put_oi": 2123.0,
-          "oi_share_pct": 0.3,
-          "oi_usd": 9258387,
+          "max_pain": 1460.0,
+          "max_pain_sigma": 0.16,
+          "pc_ratio": 1.04,
+          "call_oi": 7272.0,
+          "put_oi": 7597.0,
+          "oi_share_pct": 0.8,
+          "oi_usd": 21539233,
           "top_calls": [
             {
+              "strike": 1520.0,
+              "oi": 2410.0
+            },
+            {
               "strike": 1700.0,
-              "oi": 1001.0
+              "oi": 1007.0
             },
             {
-              "strike": 1620.0,
-              "oi": 601.0
-            },
-            {
-              "strike": 1500.0,
-              "oi": 554.0
+              "strike": 1540.0,
+              "oi": 782.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1420.0,
-              "oi": 504.0
-            },
-            {
-              "strike": 1300.0,
-              "oi": 274.0
-            },
-            {
               "strike": 1340.0,
-              "oi": 265.0
+              "oi": 2265.0
+            },
+            {
+              "strike": 1460.0,
+              "oi": 2228.0
+            },
+            {
+              "strike": 1200.0,
+              "oi": 1020.0
             }
           ],
-          "atm_spread_pct": 4.9,
+          "atm_spread_pct": 6.1,
           "strikes_n": 23,
           "strikes": [
-            1200,
             1300,
             1320,
             1340,
@@ -1130,72 +1036,65 @@
             1600,
             1620,
             1640,
-            1650,
-            1700
+            1650
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "14DEC26",
           "expiry_utc": "2026-12-14T08:00:00Z",
           "kind": "daily",
-          "dte": 3.83,
-          "forward": 1470.14,
-          "atm_iv": 72.1,
-          "em_usd": 109,
-          "em_pct": 7.38,
+          "dte": 3.17,
+          "forward": 1447.63,
+          "atm_iv": 64.9,
+          "em_usd": 88,
+          "em_pct": 6.05,
           "range_1s": [
-            1363,
-            1580
+            1361,
+            1536
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 1460.0,
+          "max_pain_sigma": 0.13,
+          "pc_ratio": 0.4,
+          "call_oi": 5425.0,
+          "put_oi": 2170.0,
+          "oi_share_pct": 0.4,
+          "oi_usd": 11002117,
           "top_calls": [
             {
-              "strike": 1460.0,
-              "oi": 0
-            },
-            {
-              "strike": 1480.0,
-              "oi": 0
+              "strike": 1700.0,
+              "oi": 2252.0
             },
             {
               "strike": 1600.0,
-              "oi": 0
+              "oi": 1440.0
+            },
+            {
+              "strike": 1580.0,
+              "oi": 979.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1460.0,
-              "oi": 0
+              "strike": 1300.0,
+              "oi": 1004.0
             },
             {
-              "strike": 1380.0,
-              "oi": 0
+              "strike": 1350.0,
+              "oi": 600.0
             },
             {
-              "strike": 1500.0,
-              "oi": 0
+              "strike": 1400.0,
+              "oi": 202.0
             }
           ],
-          "atm_spread_pct": 3.5,
-          "strikes_n": 17,
+          "atm_spread_pct": 3.9,
+          "strikes_n": 19,
           "strikes": [
+            1250,
             1300,
             1340,
             1350,
@@ -1209,43 +1108,37 @@
             1500,
             1520,
             1540,
+            1550,
             1560,
             1580,
             1600,
             1700
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": true,
+          "events_inside": [],
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 7.83,
-          "forward": 1470.18,
-          "atm_iv": 78.7,
-          "em_usd": 170,
-          "em_pct": 11.52,
+          "dte": 7.17,
+          "forward": 1447.89,
+          "atm_iv": 74.1,
+          "em_usd": 150,
+          "em_pct": 10.38,
           "range_1s": [
-            1302,
-            1641
+            1298,
+            1599
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.46,
-          "pc_ratio": 1.0,
-          "call_oi": 44221.0,
-          "put_oi": 44319.0,
-          "oi_share_pct": 4.8,
-          "oi_usd": 130261819,
+          "max_pain_sigma": 0.67,
+          "pc_ratio": 0.96,
+          "call_oi": 46974.0,
+          "put_oi": 45066.0,
+          "oi_share_pct": 4.9,
+          "oi_usd": 133329144,
           "top_calls": [
             {
               "strike": 2200.0,
@@ -1253,17 +1146,17 @@
             },
             {
               "strike": 2000.0,
-              "oi": 6542.0
+              "oi": 6793.0
             },
             {
-              "strike": 1700.0,
-              "oi": 4569.0
+              "strike": 1550.0,
+              "oi": 5418.0
             }
           ],
           "top_puts": [
             {
               "strike": 800.0,
-              "oi": 7265.0
+              "oi": 7347.0
             },
             {
               "strike": 1200.0,
@@ -1271,11 +1164,11 @@
             },
             {
               "strike": 1400.0,
-              "oi": 5003.0
+              "oi": 4828.0
             }
           ],
-          "atm_spread_pct": 2.2,
-          "strikes_n": 24,
+          "atm_spread_pct": 3.0,
+          "strikes_n": 25,
           "strikes": [
             1050,
             1150,
@@ -1284,6 +1177,7 @@
             1300,
             1350,
             1400,
+            1420,
             1450,
             1470,
             1500,
@@ -1295,17 +1189,10 @@
             1700,
             1750,
             1800,
-            1850,
-            1900
+            1850
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -1313,29 +1200,29 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 14.83,
-          "forward": 1470.76,
-          "atm_iv": 76.6,
-          "em_usd": 227,
-          "em_pct": 15.44,
+          "dte": 14.17,
+          "forward": 1448.61,
+          "atm_iv": 73.9,
+          "em_usd": 211,
+          "em_pct": 14.56,
           "range_1s": [
-            1244,
-            1698
+            1238,
+            1660
           ],
           "max_pain": 1900.0,
-          "max_pain_sigma": 1.89,
-          "pc_ratio": 0.43,
-          "call_oi": 546029.0,
-          "put_oi": 237286.0,
-          "oi_share_pct": 42.9,
-          "oi_usd": 1152428694,
+          "max_pain_sigma": 2.14,
+          "pc_ratio": 0.44,
+          "call_oi": 545522.0,
+          "put_oi": 240437.0,
+          "oi_share_pct": 42.3,
+          "oi_usd": 1138540207,
           "top_calls": [
             {
               "strike": 3200.0,
@@ -1343,11 +1230,11 @@
             },
             {
               "strike": 2200.0,
-              "oi": 59053.0
+              "oi": 59054.0
             },
             {
               "strike": 2300.0,
-              "oi": 38037.0
+              "oi": 38538.0
             }
           ],
           "top_puts": [
@@ -1357,17 +1244,16 @@
             },
             {
               "strike": 1500.0,
-              "oi": 23482.0
+              "oi": 23481.0
             },
             {
               "strike": 1400.0,
-              "oi": 16445.0
+              "oi": 16626.0
             }
           ],
-          "atm_spread_pct": 2.0,
+          "atm_spread_pct": 1.7,
           "strikes_n": 57,
           "strikes": [
-            800,
             1000,
             1100,
             1200,
@@ -1388,17 +1274,10 @@
             1800,
             1870,
             1900,
-            2000,
-            2100
+            2000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -1406,60 +1285,61 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 21.83,
-          "forward": 1470.99,
-          "atm_iv": 72.7,
-          "em_usd": 261,
-          "em_pct": 17.77,
+          "dte": 21.17,
+          "forward": 1448.83,
+          "atm_iv": 71.1,
+          "em_usd": 248,
+          "em_pct": 17.12,
           "range_1s": [
-            1210,
-            1733
+            1201,
+            1697
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 1500.0,
+          "max_pain_sigma": 0.21,
+          "pc_ratio": 2.75,
+          "call_oi": 705.0,
+          "put_oi": 1940.0,
+          "oi_share_pct": 0.1,
+          "oi_usd": 3831547,
           "top_calls": [
             {
-              "strike": 1300.0,
-              "oi": 0
+              "strike": 1600.0,
+              "oi": 665.0
+            },
+            {
+              "strike": 1500.0,
+              "oi": 24.0
             },
             {
               "strike": 1800.0,
-              "oi": 0
-            },
-            {
-              "strike": 1450.0,
-              "oi": 0
+              "oi": 16.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1500.0,
-              "oi": 0
-            },
-            {
-              "strike": 1600.0,
-              "oi": 0
-            },
-            {
               "strike": 1200.0,
-              "oi": 0
+              "oi": 939.0
+            },
+            {
+              "strike": 1300.0,
+              "oi": 526.0
+            },
+            {
+              "strike": 1350.0,
+              "oi": 268.0
             }
           ],
-          "atm_spread_pct": 1.4,
-          "strikes_n": 9,
+          "atm_spread_pct": 2.2,
+          "strikes_n": 12,
           "strikes": [
+            1050,
             1200,
             1300,
             1350,
@@ -1468,16 +1348,12 @@
             1500,
             1550,
             1600,
-            1800
+            1700,
+            1800,
+            2000
           ],
           "far": false,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -1485,33 +1361,33 @@
               "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
             }
           ],
-          "has_high_event": true,
+          "has_high_event": false,
           "events_complete": true
         },
         {
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 49.83,
-          "forward": 1472.76,
-          "atm_iv": 70.8,
-          "em_usd": 385,
-          "em_pct": 26.16,
+          "dte": 49.17,
+          "forward": 1450.78,
+          "atm_iv": 69.8,
+          "em_usd": 371,
+          "em_pct": 25.63,
           "range_1s": [
-            1086,
-            1856
+            1077,
+            1820
           ],
           "max_pain": 1750.0,
-          "max_pain_sigma": 0.72,
-          "pc_ratio": 1.31,
-          "call_oi": 100244.0,
-          "put_oi": 131002.0,
-          "oi_share_pct": 12.7,
-          "oi_usd": 340213740,
+          "max_pain_sigma": 0.81,
+          "pc_ratio": 1.29,
+          "call_oi": 100268.0,
+          "put_oi": 129699.0,
+          "oi_share_pct": 12.4,
+          "oi_usd": 333130196,
           "top_calls": [
             {
               "strike": 1700.0,
-              "oi": 9471.0
+              "oi": 8648.0
             },
             {
               "strike": 1900.0,
@@ -1519,26 +1395,27 @@
             },
             {
               "strike": 1650.0,
-              "oi": 5511.0
+              "oi": 5536.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 26385.0
+              "oi": 22885.0
             },
             {
               "strike": 1000.0,
-              "oi": 10211.0
+              "oi": 10731.0
             },
             {
-              "strike": 1200.0,
-              "oi": 8700.0
+              "strike": 1100.0,
+              "oi": 9068.0
             }
           ],
-          "atm_spread_pct": 1.2,
+          "atm_spread_pct": 1.5,
           "strikes_n": 49,
           "strikes": [
+            500,
             700,
             850,
             950,
@@ -1567,17 +1444,10 @@
             2200,
             2250,
             2300,
-            2350,
-            2400
+            2350
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
@@ -1616,30 +1486,30 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 77.83,
-          "forward": 1475.7,
-          "atm_iv": 69.2,
-          "em_usd": 470,
-          "em_pct": 31.94,
+          "dte": 77.17,
+          "forward": 1453.71,
+          "atm_iv": 68.5,
+          "em_usd": 456,
+          "em_pct": 31.48,
           "range_1s": [
-            1001,
-            1941
+            993,
+            1905
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.17,
-          "pc_ratio": 0.57,
-          "call_oi": 22076.0,
-          "put_oi": 12488.0,
+          "max_pain_sigma": 0.22,
+          "pc_ratio": 0.58,
+          "call_oi": 21920.0,
+          "put_oi": 12728.0,
           "oi_share_pct": 1.9,
-          "oi_usd": 50851248,
+          "oi_usd": 50191093,
           "top_calls": [
             {
               "strike": 1750.0,
-              "oi": 3497.0
+              "oi": 3498.0
             },
             {
               "strike": 2200.0,
-              "oi": 2093.0
+              "oi": 2106.0
             },
             {
               "strike": 2000.0,
@@ -1649,7 +1519,7 @@
           "top_puts": [
             {
               "strike": 1200.0,
-              "oi": 1744.0
+              "oi": 1668.0
             },
             {
               "strike": 600.0,
@@ -1660,7 +1530,7 @@
               "oi": 1484.0
             }
           ],
-          "atm_spread_pct": 1.0,
+          "atm_spread_pct": 1.2,
           "strikes_n": 29,
           "strikes": [
             600,
@@ -1693,12 +1563,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-10T13:30:00Z",
-              "name": "CPI (інфляція, листопад)",
-              "tier": "high",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2026-12-15T13:30:00Z",
               "name": "PPI (листопад)",
