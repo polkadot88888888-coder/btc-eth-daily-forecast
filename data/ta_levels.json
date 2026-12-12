@@ -1,57 +1,57 @@
 {
-  "generated_at": "2026-12-11T12:08:41Z",
+  "generated_at": "2026-12-12T03:50:25Z",
   "source": "deribit public API (*-PERPETUAL)",
   "note": "Навчальна аналітика, не фінпорада. Рівні рахує скрипт; рутина лише обирає і пояснює. Volume Profile — з годинних свічок (наближення), premium > 55% діапазону 72 год, discount < 45%.",
   "assets": {
     "BTC": {
-      "spot": 46856.0,
+      "spot": 47432.5,
       "ema": {
-        "ema20_1d": 53341.2,
-        "ema50_1d": 62178.5,
-        "ema200_1d": 69405.8,
-        "ema20_4h": 47575.4,
-        "ema50_4h": 49191.0,
-        "ema200_4h": 59679.1
+        "ema20_1d": 53396.1,
+        "ema50_1d": 62201.1,
+        "ema200_1d": 69411.6,
+        "ema20_4h": 47414.0,
+        "ema50_4h": 48935.2,
+        "ema200_4h": 59392.2
       },
       "vwap": {
         "day": {
-          "vwap": 46695.7,
-          "up1": 46928.5,
-          "dn1": 46462.9,
-          "from": "2026-12-11T00:00:00Z"
+          "vwap": 47317.3,
+          "up1": 47456.9,
+          "dn1": 47177.8,
+          "from": "2026-12-12T00:00:00Z"
         },
         "week": {
-          "vwap": 47938.5,
-          "up1": 49164.4,
-          "dn1": 46712.6,
+          "vwap": 47722.5,
+          "up1": 48944.5,
+          "dn1": 46500.6,
           "from": "2026-12-07T00:00:00Z"
         }
       },
       "vp": {
         "h72": {
-          "poc": 47489.6,
-          "vah": 48869.6,
-          "val": 46233.1
+          "poc": 46714.1,
+          "vah": 48781.3,
+          "val": 46282.5
         },
         "d7": {
-          "poc": 47448.5,
-          "vah": 51150.9,
-          "val": 45166.1
+          "poc": 46787.8,
+          "vah": 49733.9,
+          "val": 45600.6
         }
       },
       "range72": {
         "high": 51053.0,
-        "low": 46109.5,
-        "mid": 48581.2,
-        "pos_pct": 15.1,
+        "low": 45601.0,
+        "mid": 48327.0,
+        "pos_pct": 33.6,
         "zone": "discount"
       },
       "opens": {
-        "open_do": 46876.0,
+        "open_do": 46913.5,
         "open_wo": 46369.5,
         "open_mo": 60643.0,
-        "pdh": 50422.0,
-        "pdl": 46633.0,
+        "pdh": 47419.0,
+        "pdl": 45601.0,
         "pwh": 61459.5,
         "pwl": 40500.0
       },
@@ -103,8 +103,8 @@
           ],
           "swing_lo": [
             {
-              "price": 46109.5,
-              "t": "2026-12-11T04:00:00Z"
+              "price": 45601.0,
+              "t": "2026-12-11T12:00:00Z"
             },
             {
               "price": 46150.5,
@@ -120,12 +120,28 @@
       "suggest": {
         "support": [
           {
-            "price": 46664.0,
+            "price": 47368.0,
             "src": [
-              "pdl",
-              "vwap"
+              "vwap",
+              "pdh"
             ],
             "strength": 2,
+            "note": null
+          },
+          {
+            "price": 46914.0,
+            "src": [
+              "open_do"
+            ],
+            "strength": 1,
+            "note": null
+          },
+          {
+            "price": 46751.0,
+            "src": [
+              "poc"
+            ],
+            "strength": 1,
             "note": null
           },
           {
@@ -135,44 +151,11 @@
             ],
             "strength": 1,
             "note": null
-          },
-          {
-            "price": 46164.0,
-            "src": [
-              "swing",
-              "val"
-            ],
-            "strength": 2,
-            "note": null
-          },
-          {
-            "price": 45166.0,
-            "src": [
-              "val"
-            ],
-            "strength": 1,
-            "note": null
           }
         ],
         "resistance": [
           {
-            "price": 46876.0,
-            "src": [
-              "open_do"
-            ],
-            "strength": 1,
-            "note": null
-          },
-          {
-            "price": 47469.0,
-            "src": [
-              "poc"
-            ],
-            "strength": 1,
-            "note": null
-          },
-          {
-            "price": 47938.0,
+            "price": 47723.0,
             "src": [
               "vwap"
             ],
@@ -186,59 +169,76 @@
             ],
             "strength": 1,
             "note": null
+          },
+          {
+            "price": 48858.0,
+            "src": [
+              "vah",
+              "ema_zone"
+            ],
+            "strength": 2,
+            "note": null
+          },
+          {
+            "price": 49734.0,
+            "src": [
+              "vah"
+            ],
+            "strength": 1,
+            "note": null
           }
         ]
       }
     },
     "ETH": {
-      "spot": 1456.2,
+      "spot": 1455.8,
       "ema": {
         "ema20_1d": 1576.4,
-        "ema50_1d": 1823.8,
+        "ema50_1d": 1823.7,
         "ema200_1d": 2038.1,
-        "ema20_4h": 1458.5,
-        "ema50_4h": 1485.3,
-        "ema200_4h": 1735.3
+        "ema20_4h": 1454.7,
+        "ema50_4h": 1480.5,
+        "ema200_4h": 1727.5
       },
       "vwap": {
         "day": {
-          "vwap": 1445.4,
-          "up1": 1453.4,
-          "dn1": 1437.4,
-          "from": "2026-12-11T00:00:00Z"
+          "vwap": 1454.5,
+          "up1": 1455.9,
+          "dn1": 1453.1,
+          "from": "2026-12-12T00:00:00Z"
         },
         "week": {
-          "vwap": 1465.3,
-          "up1": 1492.3,
-          "dn1": 1438.3,
+          "vwap": 1463.3,
+          "up1": 1490.4,
+          "dn1": 1436.2,
           "from": "2026-12-07T00:00:00Z"
         }
       },
       "vp": {
         "h72": {
-          "poc": 1475.2,
-          "vah": 1497.9,
-          "val": 1427.9
+          "poc": 1473.0,
+          "vah": 1495.4,
+          "val": 1434.4
         },
         "d7": {
-          "poc": 1451.7,
-          "vah": 1512.1,
-          "val": 1361.8
+          "poc": 1447.3,
+          "vah": 1498.6,
+          "val": 1383.5
         }
       },
       "range72": {
         "high": 1541.1,
-        "low": 1401.0,
-        "mid": 1471.1,
-        "pos_pct": 39.4,
+        "low": 1410.4,
+        "mid": 1475.8,
+        "pos_pct": 34.8,
         "zone": "discount"
       },
       "opens": {
-        "open_do": 1448.2,
+        "open_do": 1448.6,
         "open_wo": 1430.3,
         "open_mo": 1702.6,
-        "pdh": 1509.9,
-        "pdl": 1435.6,
+        "pdh": 1466.2,
+        "pdl": 1410.4,
         "pwh": 1724.7,
         "pwl": 1241.0
       },
@@ -276,22 +276,22 @@
         "4h": {
           "swing_hi": [
             {
+              "price": 1466.2,
+              "t": "2026-12-11T08:00:00Z"
+            },
+            {
               "price": 1494.05,
               "t": "2026-12-10T12:00:00Z"
             },
             {
               "price": 1541.1,
               "t": "2026-12-09T12:00:00Z"
-            },
-            {
-              "price": 1466.35,
-              "t": "2026-12-08T08:00:00Z"
             }
           ],
           "swing_lo": [
             {
-              "price": 1427.35,
-              "t": "2026-12-11T04:00:00Z"
+              "price": 1410.4,
+              "t": "2026-12-11T12:00:00Z"
             },
             {
               "price": 1401.05,
@@ -307,44 +307,7 @@
       "suggest": {
         "support": [
           {
-            "price": 1452.0,
-            "src": [
-              "poc"
-            ],
-            "strength": 1,
-            "note": null
-          },
-          {
-            "price": 1447.0,
-            "src": [
-              "vwap",
-              "open_do"
-            ],
-            "strength": 2,
-            "note": null
-          },
-          {
-            "price": 1436.0,
-            "src": [
-              "pdl"
-            ],
-            "strength": 1,
-            "note": null
-          },
-          {
-            "price": 1429.0,
-            "src": [
-              "swing",
-              "val",
-              "open_wo"
-            ],
-            "strength": 3,
-            "note": null
-          }
-        ],
-        "resistance": [
-          {
-            "price": 1465.0,
+            "price": 1454.0,
             "src": [
               "vwap"
             ],
@@ -352,7 +315,46 @@
             "note": null
           },
           {
-            "price": 1475.0,
+            "price": 1448.0,
+            "src": [
+              "poc",
+              "open_do"
+            ],
+            "strength": 2,
+            "note": null
+          },
+          {
+            "price": 1432.0,
+            "src": [
+              "open_wo",
+              "val"
+            ],
+            "strength": 2,
+            "note": null
+          },
+          {
+            "price": 1410.0,
+            "src": [
+              "pdl",
+              "swing"
+            ],
+            "strength": 2,
+            "note": null
+          }
+        ],
+        "resistance": [
+          {
+            "price": 1465.0,
+            "src": [
+              "vwap",
+              "pdh",
+              "swing"
+            ],
+            "strength": 3,
+            "note": null
+          },
+          {
+            "price": 1473.0,
             "src": [
               "poc"
             ],
@@ -360,7 +362,7 @@
             "note": null
           },
           {
-            "price": 1485.0,
+            "price": 1480.0,
             "src": [
               "ema_zone"
             ],
