@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-12T12:12:47Z",
+ "updated": "2026-12-13T12:13:24Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 173,
+  "n": 178,
   "brier": 0.2047,
-  "brier_30d": 0.1976,
+  "brier_30d": 0.1991,
   "coin": 0.25,
   "skill_pct": 18.1,
   "by_type": [
    {
     "type": "touch",
-    "n": 123,
-    "brier": 0.2131
+    "n": 127,
+    "brier": 0.2136
    },
    {
     "type": "close",
-    "n": 28,
-    "brier": 0.2068
+    "n": 29,
+    "brier": 0.2039
    },
    {
     "type": "other",
@@ -46,15 +46,15 @@
    },
    {
     "bin": "0.3-0.4",
-    "p_mean": 0.341,
-    "hit_rate": 0.386,
-    "n": 44
+    "p_mean": 0.342,
+    "hit_rate": 0.383,
+    "n": 47
    },
    {
     "bin": "0.4-0.5",
     "p_mean": 0.417,
-    "hit_rate": 0.432,
-    "n": 37
+    "hit_rate": 0.421,
+    "n": 38
    },
    {
     "bin": "0.5-0.6",
@@ -65,8 +65,8 @@
    {
     "bin": "0.6-0.7",
     "p_mean": 0.647,
-    "hit_rate": 0.733,
-    "n": 15
+    "hit_rate": 0.75,
+    "n": 16
    },
    {
     "bin": "0.7-0.8",
@@ -231,6 +231,10 @@
    {
     "date": "2026-12-11",
     "brier_roll30": 0.1976
+   },
+   {
+    "date": "2026-12-12",
+    "brier_roll30": 0.1991
    }
   ]
  },
@@ -287,7 +291,7 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 2,
+   "published": 3,
    "triggered": 2,
    "closed": 1,
    "wins": 1,
@@ -389,11 +393,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 11,
-    "no": 37,
+    "wait": 12,
+    "no": 44,
     "no_data": 0
    },
-   "evaluated_days": 6
+   "evaluated_days": 7
   },
   "claude": {
    "published": 1,
@@ -463,7 +467,7 @@
    "n": 1,
    "win_rate": null,
    "avg_r": 1.37,
-   "last_seen": "2026-12-11",
+   "last_seen": "2026-12-13",
    "type": "options"
   }
  ],
@@ -509,7 +513,7 @@
   "doubletop": 1.0,
   "s13": 1.0,
   "claude": 1.0,
-  "updated": "2026-12-02",
+  "updated": "2026-12-13",
   "rule": "вага = clamp(1 + очікування R за 60 днів, 0.5, 1.5); лише в неділю і при ≥20 закритих за 60 днів"
  },
  "lessons": []
