@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-13T12:13:24Z",
+ "updated": "2026-12-14T12:12:59Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -80,7 +80,7 @@
   }
  ],
  "pace": {
-  "days_elapsed": 11,
+  "days_elapsed": 12,
   "actual_daily_pct": 0.0,
   "required": [
    {
@@ -290,6 +290,59 @@
     ],
     "valid_until": "2026-12-13T12:00:00Z"
    }
+  },
+  {
+   "id": "PT-2026-12-14-1",
+   "opened": "2026-12-14",
+   "method": "doubletop",
+   "setup_id": "dt-o2-btc",
+   "pick_rank": null,
+   "asset": "BTC",
+   "side": "short",
+   "status": "infeasible",
+   "fill": {
+    "price": 47349.82,
+    "at": "2026-12-14T12:12:53Z"
+   },
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": 2.81,
+   "note": "модельна доріжка: поза picks",
+   "instrument": "option_spread",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "targets": [],
+    "risk_pct": 0.25,
+    "risk_usd": 164.11,
+    "size_usd": null,
+    "qty": 0.1,
+    "leverage": null,
+    "legs": [
+     {
+      "side": "buy",
+      "type": "put",
+      "strike": 47000,
+      "expiry": "1JAN27",
+      "qty": 0.1,
+      "price_usd": 2688.39,
+      "iv": 60.95,
+      "delta": -0.4912
+     },
+     {
+      "side": "sell",
+      "type": "put",
+      "strike": 42000,
+      "expiry": "1JAN27",
+      "qty": 0.1,
+      "price_usd": 1075.36,
+      "iv": 72.84,
+      "delta": -0.2293
+     }
+    ],
+    "valid_until": "2026-12-16T19:00:00Z"
+   }
   }
  ],
  "equity_curve": [
@@ -350,6 +403,11 @@
   },
   {
    "date": "2026-12-13",
+   "equity": 500.0,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-14",
    "equity": 500.0,
    "drawdown_pct": 0.0
   }

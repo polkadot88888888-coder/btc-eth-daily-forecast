@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-13T12:13:24Z",
+ "updated": "2026-12-14T12:12:59Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 178,
-  "brier": 0.2047,
-  "brier_30d": 0.1991,
+  "n": 184,
+  "brier": 0.2023,
+  "brier_30d": 0.198,
   "coin": 0.25,
-  "skill_pct": 18.1,
+  "skill_pct": 19.1,
   "by_type": [
    {
     "type": "touch",
-    "n": 127,
-    "brier": 0.2136
+    "n": 132,
+    "brier": 0.2111
    },
    {
     "type": "close",
-    "n": 29,
-    "brier": 0.2039
+    "n": 30,
+    "brier": 0.1984
    },
    {
     "type": "other",
@@ -40,27 +40,27 @@
    },
    {
     "bin": "0.2-0.3",
-    "p_mean": 0.249,
-    "hit_rate": 0.216,
-    "n": 37
+    "p_mean": 0.25,
+    "hit_rate": 0.211,
+    "n": 38
    },
    {
     "bin": "0.3-0.4",
     "p_mean": 0.342,
-    "hit_rate": 0.383,
-    "n": 47
+    "hit_rate": 0.367,
+    "n": 49
    },
    {
     "bin": "0.4-0.5",
     "p_mean": 0.417,
-    "hit_rate": 0.421,
-    "n": 38
+    "hit_rate": 0.41,
+    "n": 39
    },
    {
     "bin": "0.5-0.6",
-    "p_mean": 0.525,
-    "hit_rate": 0.0,
-    "n": 4
+    "p_mean": 0.52,
+    "hit_rate": 0.2,
+    "n": 5
    },
    {
     "bin": "0.6-0.7",
@@ -76,9 +76,9 @@
    },
    {
     "bin": "0.8-0.9",
-    "p_mean": 0.828,
-    "hit_rate": 0.833,
-    "n": 6
+    "p_mean": 0.824,
+    "hit_rate": 0.857,
+    "n": 7
    },
    {
     "bin": "0.9-1.0",
@@ -235,6 +235,14 @@
    {
     "date": "2026-12-12",
     "brier_roll30": 0.1991
+   },
+   {
+    "date": "2026-12-13",
+    "brier_roll30": 0.1959
+   },
+   {
+    "date": "2026-12-14",
+    "brier_roll30": 0.198
    }
   ]
  },
@@ -291,8 +299,8 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 3,
-   "triggered": 2,
+   "published": 4,
+   "triggered": 3,
    "closed": 1,
    "wins": 1,
    "losses": 0,
@@ -393,11 +401,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 12,
-    "no": 44,
+    "wait": 13,
+    "no": 51,
     "no_data": 0
    },
-   "evaluated_days": 7
+   "evaluated_days": 8
   },
   "claude": {
    "published": 1,
@@ -467,7 +475,7 @@
    "n": 1,
    "win_rate": null,
    "avg_r": 1.37,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "type": "options"
   }
  ],
