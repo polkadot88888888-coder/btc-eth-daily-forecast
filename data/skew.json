@@ -1,26 +1,26 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-14T02:14:55Z",
+  "generated_at": "2026-12-15T08:06:17Z",
   "ok": true,
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": -1,
+    "label": "шорти трохи переповнені",
     "components": {
       "oi": {
-        "score": 0,
-        "oi_chg_pct_4h": 0.29,
-        "price_chg_pct_4h": -1.56
+        "score": -1,
+        "oi_chg_pct_4h": 3.78,
+        "price_chg_pct_4h": -2.39
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0003
+        "funding_pct": 0.0034
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": -1005.0
+        "cvd_btc_4h": -1246.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
       {
@@ -66,22 +66,35 @@
       {
         "date": "2026-12-14",
         "value": 0
+      },
+      {
+        "date": "2026-12-15",
+        "value": -1
       }
     ]
   },
-  "signals_now": [],
+  "signals_now": [
+    {
+      "code": "9b",
+      "at": "2026-12-15T08:00:00Z",
+      "fuel": "short_squeeze",
+      "text": "Ціна й CVD униз, OI +3.8%: шорти набирають, є паливо для сквізу вгору.",
+      "check_due": "2026-12-16T08:00:00Z",
+      "result": null
+    }
+  ],
   "inputs": {
-    "price": 47121.0,
-    "price_chg_pct_4h": -1.5636,
-    "oi": 104271.382,
-    "oi_chg_pct_4h": 0.2865,
-    "oi_up_max_pct": 0.4223,
-    "cvd_btc_4h": -1005.342,
-    "funding_pct": 0.0003,
-    "at_24h_low": true,
+    "price": 44054.5,
+    "price_chg_pct_4h": -2.3907,
+    "oi": 113148.596,
+    "oi_chg_pct_4h": 3.7816,
+    "oi_up_max_pct": 3.7816,
+    "cvd_btc_4h": -1246.245,
+    "funding_pct": 0.0034,
+    "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 60.52,
-    "liq_short_4h": 20.255
+    "liq_long_4h": 491.403,
+    "liq_short_4h": 60.832
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -129,6 +142,10 @@
     {
       "date": "2026-12-14",
       "value": 0
+    },
+    {
+      "date": "2026-12-15",
+      "value": -1
     }
   ],
   "sources": {
@@ -139,8 +156,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-14T02:00:00Z",
-  "signals_scanned": 0,
-  "signals_logged": 0,
+  "at": "2026-12-15T08:00:00Z",
+  "signals_scanned": 10,
+  "signals_logged": 3,
   "backchecked": 0
 }
