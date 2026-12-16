@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-15T12:13:21Z",
+ "updated": "2026-12-16T12:14:14Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 191,
-  "brier": 0.2044,
-  "brier_30d": 0.203,
+  "n": 195,
+  "brier": 0.2057,
+  "brier_30d": 0.2118,
   "coin": 0.25,
-  "skill_pct": 18.2,
+  "skill_pct": 17.7,
   "by_type": [
    {
-    "type": "close",
-    "n": 32,
-    "brier": 0.2063
+    "type": "touch",
+    "n": 140,
+    "brier": 0.2107
    },
    {
-    "type": "touch",
-    "n": 137,
-    "brier": 0.212
+    "type": "close",
+    "n": 33,
+    "brier": 0.2185
    },
    {
     "type": "other",
@@ -41,20 +41,20 @@
    {
     "bin": "0.2-0.3",
     "p_mean": 0.25,
-    "hit_rate": 0.211,
-    "n": 38
+    "hit_rate": 0.205,
+    "n": 39
    },
    {
     "bin": "0.3-0.4",
     "p_mean": 0.34,
-    "hit_rate": 0.353,
-    "n": 51
+    "hit_rate": 0.346,
+    "n": 52
    },
    {
     "bin": "0.4-0.5",
     "p_mean": 0.418,
-    "hit_rate": 0.452,
-    "n": 42
+    "hit_rate": 0.465,
+    "n": 43
    },
    {
     "bin": "0.5-0.6",
@@ -70,9 +70,9 @@
    },
    {
     "bin": "0.7-0.8",
-    "p_mean": 0.732,
-    "hit_rate": 0.6,
-    "n": 15
+    "p_mean": 0.735,
+    "hit_rate": 0.562,
+    "n": 16
    },
    {
     "bin": "0.8-0.9",
@@ -246,7 +246,11 @@
    },
    {
     "date": "2026-12-15",
-    "brier_roll30": 0.203
+    "brier_roll30": 0.2046
+   },
+   {
+    "date": "2026-12-16",
+    "brier_roll30": 0.2118
    }
   ]
  },
@@ -405,11 +409,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 14,
-    "no": 58,
+    "wait": 15,
+    "no": 65,
     "no_data": 0
    },
-   "evaluated_days": 9
+   "evaluated_days": 10
   },
   "claude": {
    "published": 1,
@@ -499,10 +503,13 @@
   "by_code": [
    {
     "code": "9b",
-    "n": 9,
+    "n": 10,
     "confirmed": 7,
-    "rate": null,
-    "ci": null
+    "rate": 0.7,
+    "ci": [
+     0.397,
+     0.892
+    ]
    },
    {
     "code": "9d",
