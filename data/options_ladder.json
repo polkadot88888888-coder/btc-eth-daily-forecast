@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:06:13Z",
+  "generated_at": "2026-12-16T04:53:21Z",
   "source": "deribit public API",
   "max_days": 40,
   "events_source": "builtin",
@@ -7,58 +7,121 @@
   "note": "Навчальна аналітика, не фінпорада. em = spot × ATM IV × √(dte/365), 1σ.",
   "assets": {
     "BTC": {
-      "spot": 44108.82,
+      "spot": 44894.3,
       "expiries": [
         {
           "code": "16DEC26",
           "expiry_utc": "2026-12-16T08:00:00Z",
           "kind": "daily",
-          "dte": 1.0,
-          "forward": 44061.36,
-          "atm_iv": 91.0,
-          "em_usd": 2096,
-          "em_pct": 4.75,
+          "dte": 0.13,
+          "forward": 44874.26,
+          "atm_iv": 62.2,
+          "em_usd": 526,
+          "em_pct": 1.17,
           "range_1s": [
-            42013,
-            46205
+            44368,
+            45420
           ],
-          "max_pain": 47000.0,
-          "max_pain_sigma": 1.38,
-          "pc_ratio": 2.1,
-          "call_oi": 608.9,
-          "put_oi": 1278.5,
-          "oi_share_pct": 0.4,
-          "oi_usd": 83250987,
+          "max_pain": 46000.0,
+          "max_pain_sigma": 2.1,
+          "pc_ratio": 1.26,
+          "call_oi": 1781.9,
+          "put_oi": 2240.8,
+          "oi_share_pct": 0.8,
+          "oi_usd": 180596301,
           "top_calls": [
             {
-              "strike": 53000.0,
-              "oi": 87.1
+              "strike": 47000.0,
+              "oi": 456.2
             },
             {
-              "strike": 48500.0,
-              "oi": 79.2
+              "strike": 46500.0,
+              "oi": 180.4
             },
             {
               "strike": 47500.0,
-              "oi": 76.4
+              "oi": 142.7
             }
           ],
           "top_puts": [
             {
-              "strike": 45000.0,
-              "oi": 353.6
+              "strike": 43000.0,
+              "oi": 416.4
             },
             {
-              "strike": 44000.0,
-              "oi": 323.5
+              "strike": 45000.0,
+              "oi": 355.0
             },
             {
               "strike": 42000.0,
-              "oi": 246.9
+              "oi": 326.5
             }
           ],
-          "atm_spread_pct": 5.1,
+          "atm_spread_pct": 20.3,
           "strikes_n": 22,
+          "strikes": [
+            43500,
+            44000,
+            44500,
+            45000,
+            45500,
+            46000
+          ],
+          "far": false,
+          "events_inside": [],
+          "has_high_event": false,
+          "events_complete": true
+        },
+        {
+          "code": "17DEC26",
+          "expiry_utc": "2026-12-17T08:00:00Z",
+          "kind": "daily",
+          "dte": 1.13,
+          "forward": 44872.66,
+          "atm_iv": 72.8,
+          "em_usd": 1818,
+          "em_pct": 4.05,
+          "range_1s": [
+            43076,
+            46712
+          ],
+          "max_pain": 46000.0,
+          "max_pain_sigma": 0.61,
+          "pc_ratio": 0.88,
+          "call_oi": 1087.2,
+          "put_oi": 955.9,
+          "oi_share_pct": 0.4,
+          "oi_usd": 91723544,
+          "top_calls": [
+            {
+              "strike": 48000.0,
+              "oi": 210.5
+            },
+            {
+              "strike": 52000.0,
+              "oi": 170.3
+            },
+            {
+              "strike": 50000.0,
+              "oi": 94.2
+            }
+          ],
+          "top_puts": [
+            {
+              "strike": 42000.0,
+              "oi": 267.8
+            },
+            {
+              "strike": 42500.0,
+              "oi": 204.2
+            },
+            {
+              "strike": 43000.0,
+              "oi": 83.1
+            }
+          ],
+          "atm_spread_pct": 4.6,
+          "strikes_n": 25,
           "strikes": [
             40000,
             41000,
@@ -81,101 +144,7 @@
             50000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
-          "has_high_event": false,
-          "events_complete": true
-        },
-        {
-          "code": "17DEC26",
-          "expiry_utc": "2026-12-17T08:00:00Z",
-          "kind": "daily",
-          "dte": 2.0,
-          "forward": 44053.18,
-          "atm_iv": 90.5,
-          "em_usd": 2952,
-          "em_pct": 6.69,
-          "range_1s": [
-            41157,
-            47060
-          ],
-          "max_pain": 47000.0,
-          "max_pain_sigma": 0.98,
-          "pc_ratio": 1.0,
-          "call_oi": 515.8,
-          "put_oi": 514.1,
-          "oi_share_pct": 0.2,
-          "oi_usd": 45427674,
-          "top_calls": [
-            {
-              "strike": 52000.0,
-              "oi": 170.3
-            },
-            {
-              "strike": 54000.0,
-              "oi": 77.9
-            },
-            {
-              "strike": 53000.0,
-              "oi": 76.2
-            }
-          ],
-          "top_puts": [
-            {
-              "strike": 42000.0,
-              "oi": 267.0
-            },
-            {
-              "strike": 43000.0,
-              "oi": 76.8
-            },
-            {
-              "strike": 46000.0,
-              "oi": 53.0
-            }
-          ],
-          "atm_spread_pct": 3.7,
-          "strikes_n": 25,
-          "strikes": [
-            38000,
-            40000,
-            41000,
-            42000,
-            42500,
-            43000,
-            43500,
-            44000,
-            44500,
-            45000,
-            45500,
-            46000,
-            46500,
-            47000,
-            47500,
-            48000,
-            48500,
-            49000,
-            49500,
-            50000,
-            50500,
-            51000,
-            52000
-          ],
-          "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -183,22 +152,22 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 3.0,
-          "forward": 44052.61,
-          "atm_iv": 89.1,
-          "em_usd": 3560,
-          "em_pct": 8.07,
+          "dte": 2.13,
+          "forward": 44873.89,
+          "atm_iv": 73.5,
+          "em_usd": 2521,
+          "em_pct": 5.61,
           "range_1s": [
-            40549,
-            47669
+            42374,
+            47415
           ],
           "max_pain": 51000.0,
-          "max_pain_sigma": 1.94,
-          "pc_ratio": 0.75,
-          "call_oi": 18250.5,
-          "put_oi": 13719.9,
+          "max_pain_sigma": 2.42,
+          "pc_ratio": 0.71,
+          "call_oi": 19160.0,
+          "put_oi": 13589.5,
           "oi_share_pct": 6.7,
-          "oi_usd": 1410176619,
+          "oi_usd": 1470265878,
           "top_calls": [
             {
               "strike": 60000.0,
@@ -206,7 +175,7 @@
             },
             {
               "strike": 52000.0,
-              "oi": 1973.8
+              "oi": 1897.6
             },
             {
               "strike": 66000.0,
@@ -215,23 +184,21 @@
           ],
           "top_puts": [
             {
-              "strike": 40000.0,
-              "oi": 1408.5
+              "strike": 45000.0,
+              "oi": 1325.5
             },
             {
               "strike": 43000.0,
-              "oi": 1377.6
+              "oi": 1046.6
             },
             {
-              "strike": 45000.0,
-              "oi": 1175.4
+              "strike": 40000.0,
+              "oi": 961.0
             }
           ],
-          "atm_spread_pct": 3.1,
+          "atm_spread_pct": 3.5,
           "strikes_n": 40,
           "strikes": [
-            34000,
-            36000,
             38000,
             40000,
             41000,
@@ -249,19 +216,10 @@
             49000,
             50000,
             51000,
-            52000,
-            53000,
-            54000
+            52000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -269,52 +227,52 @@
           "code": "19DEC26",
           "expiry_utc": "2026-12-19T08:00:00Z",
           "kind": "daily",
-          "dte": 4.0,
-          "forward": 44063.07,
-          "atm_iv": 81.5,
-          "em_usd": 3760,
-          "em_pct": 8.53,
+          "dte": 3.13,
+          "forward": 44873.15,
+          "atm_iv": 72.1,
+          "em_usd": 2996,
+          "em_pct": 6.67,
           "range_1s": [
-            40348,
-            47869
+            41898,
+            47891
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 45500.0,
+          "max_pain_sigma": 0.2,
+          "pc_ratio": 0.6,
+          "call_oi": 406.1,
+          "put_oi": 243.1,
+          "oi_share_pct": 0.1,
+          "oi_usd": 29145380,
           "top_calls": [
             {
-              "strike": 40000.0,
-              "oi": 0
+              "strike": 48000.0,
+              "oi": 96.2
             },
             {
-              "strike": 42000.0,
-              "oi": 0
+              "strike": 46500.0,
+              "oi": 72.3
             },
             {
-              "strike": 43500.0,
-              "oi": 0
+              "strike": 51000.0,
+              "oi": 63.1
             }
           ],
           "top_puts": [
             {
-              "strike": 42000.0,
-              "oi": 0
+              "strike": 45500.0,
+              "oi": 62.8
+            },
+            {
+              "strike": 43000.0,
+              "oi": 25.7
             },
             {
               "strike": 44000.0,
-              "oi": 0
-            },
-            {
-              "strike": 47000.0,
-              "oi": 0
+              "oi": 22.4
             }
           ],
-          "atm_spread_pct": 6.6,
-          "strikes_n": 15,
+          "atm_spread_pct": 2.8,
+          "strikes_n": 19,
           "strikes": [
             39000,
             40000,
@@ -328,19 +286,16 @@
             45000,
             45500,
             46000,
+            46500,
             47000,
+            47500,
             48000,
-            49000
+            49000,
+            50000,
+            51000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -348,22 +303,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 10.0,
-          "forward": 44044.7,
-          "atm_iv": 77.2,
-          "em_usd": 5634,
-          "em_pct": 12.77,
+          "dte": 9.13,
+          "forward": 44872.37,
+          "atm_iv": 69.4,
+          "em_usd": 4924,
+          "em_pct": 10.97,
           "range_1s": [
-            38474,
-            49743
+            39970,
+            49818
           ],
           "max_pain": 62000.0,
-          "max_pain_sigma": 3.18,
-          "pc_ratio": 0.79,
-          "call_oi": 117754.2,
-          "put_oi": 93198.6,
-          "oi_share_pct": 44.1,
-          "oi_usd": 9304879084,
+          "max_pain_sigma": 3.47,
+          "pc_ratio": 0.78,
+          "call_oi": 118069.5,
+          "put_oi": 91825.2,
+          "oi_share_pct": 42.9,
+          "oi_usd": 9423075630,
           "top_calls": [
             {
               "strike": 80000.0,
@@ -371,7 +326,7 @@
             },
             {
               "strike": 60000.0,
-              "oi": 6583.5
+              "oi": 6583.7
             },
             {
               "strike": 100000.0,
@@ -381,21 +336,20 @@
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 9732.3
+              "oi": 9224.8
             },
             {
               "strike": 35000.0,
-              "oi": 7448.9
+              "oi": 7368.5
             },
             {
               "strike": 45000.0,
-              "oi": 6990.6
+              "oi": 6607.5
             }
           ],
-          "atm_spread_pct": 2.0,
+          "atm_spread_pct": 2.9,
           "strikes_n": 73,
           "strikes": [
-            30000,
             35000,
             38000,
             40000,
@@ -415,19 +369,10 @@
             55000,
             56000,
             58000,
-            59000,
-            60000,
-            61000
+            59000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -435,51 +380,51 @@
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 17.0,
-          "forward": 44042.51,
-          "atm_iv": 72.8,
-          "em_usd": 6930,
-          "em_pct": 15.71,
+          "dte": 16.13,
+          "forward": 44859.69,
+          "atm_iv": 67.9,
+          "em_usd": 6410,
+          "em_pct": 14.28,
           "range_1s": [
-            37179,
-            51039
+            38485,
+            51304
           ],
-          "max_pain": 48000.0,
-          "max_pain_sigma": 0.56,
-          "pc_ratio": 3.62,
-          "call_oi": 536.8,
-          "put_oi": 1940.7,
-          "oi_share_pct": 0.5,
-          "oi_usd": 109279602,
+          "max_pain": 47000.0,
+          "max_pain_sigma": 0.33,
+          "pc_ratio": 3.69,
+          "call_oi": 672.4,
+          "put_oi": 2481.3,
+          "oi_share_pct": 0.6,
+          "oi_usd": 141583154,
           "top_calls": [
             {
+              "strike": 51000.0,
+              "oi": 156.3
+            },
+            {
               "strike": 52000.0,
-              "oi": 169.2
+              "oi": 128.3
             },
             {
               "strike": 53000.0,
-              "oi": 97.8
-            },
-            {
-              "strike": 55000.0,
-              "oi": 62.7
+              "oi": 99.2
             }
           ],
           "top_puts": [
             {
               "strike": 44000.0,
-              "oi": 749.4
+              "oi": 676.9
             },
             {
               "strike": 40000.0,
-              "oi": 314.8
+              "oi": 400.3
             },
             {
-              "strike": 37000.0,
-              "oi": 283.5
+              "strike": 46000.0,
+              "oi": 309.8
             }
           ],
-          "atm_spread_pct": 1.2,
+          "atm_spread_pct": 2.2,
           "strikes_n": 19,
           "strikes": [
             30000,
@@ -503,14 +448,7 @@
             60000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -518,51 +456,51 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 45.0,
-          "forward": 44049.78,
-          "atm_iv": 70.0,
-          "em_usd": 10835,
-          "em_pct": 24.57,
+          "dte": 44.13,
+          "forward": 44860.78,
+          "atm_iv": 67.4,
+          "em_usd": 10515,
+          "em_pct": 23.42,
           "range_1s": [
-            33273,
-            54944
+            34379,
+            55409
           ],
           "max_pain": 57000.0,
-          "max_pain_sigma": 1.19,
+          "max_pain_sigma": 1.15,
           "pc_ratio": 0.94,
-          "call_oi": 35141.8,
-          "put_oi": 33146.0,
+          "call_oi": 35928.2,
+          "put_oi": 33880.4,
           "oi_share_pct": 14.3,
-          "oi_usd": 3012094278,
+          "oi_usd": 3134008231,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 2618.7
+              "oi": 2895.1
             },
             {
               "strike": 62000.0,
-              "oi": 2481.9
+              "oi": 2496.2
             },
             {
               "strike": 65000.0,
-              "oi": 2437.0
+              "oi": 2436.4
             }
           ],
           "top_puts": [
             {
               "strike": 42000.0,
-              "oi": 4043.2
+              "oi": 4058.7
             },
             {
               "strike": 40000.0,
-              "oi": 3436.1
+              "oi": 3451.2
             },
             {
               "strike": 50000.0,
-              "oi": 3378.0
+              "oi": 3376.3
             }
           ],
-          "atm_spread_pct": 1.5,
+          "atm_spread_pct": 1.1,
           "strikes_n": 76,
           "strikes": [
             30000,
@@ -599,12 +537,6 @@
           "far": true,
           "events_inside": [
             {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
-            {
               "utc": "2027-01-08T13:30:00Z",
               "name": "NFP (зайнятість, грудень)",
               "tier": "high",
@@ -636,51 +568,51 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 73.0,
-          "forward": 44103.19,
-          "atm_iv": 68.0,
-          "em_usd": 13415,
-          "em_pct": 30.41,
+          "dte": 72.13,
+          "forward": 44915.7,
+          "atm_iv": 65.8,
+          "em_usd": 13123,
+          "em_pct": 29.23,
           "range_1s": [
-            30694,
-            57524
+            31772,
+            58017
           ],
           "max_pain": 52000.0,
-          "max_pain_sigma": 0.59,
-          "pc_ratio": 1.13,
-          "call_oi": 9059.1,
-          "put_oi": 10236.4,
-          "oi_share_pct": 4.0,
-          "oi_usd": 851101736,
+          "max_pain_sigma": 0.54,
+          "pc_ratio": 1.24,
+          "call_oi": 9491.0,
+          "put_oi": 11767.6,
+          "oi_share_pct": 4.3,
+          "oi_usd": 954389966,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 1140.0
+              "oi": 1135.7
             },
             {
               "strike": 58000.0,
-              "oi": 985.9
+              "oi": 995.8
             },
             {
               "strike": 65000.0,
-              "oi": 662.6
+              "oi": 662.7
             }
           ],
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 1533.1
-            },
-            {
-              "strike": 35000.0,
-              "oi": 1113.9
+              "oi": 1835.3
             },
             {
               "strike": 30000.0,
-              "oi": 854.5
+              "oi": 1256.8
+            },
+            {
+              "strike": 35000.0,
+              "oi": 1191.9
             }
           ],
-          "atm_spread_pct": 1.0,
+          "atm_spread_pct": 1.3,
           "strikes_n": 50,
           "strikes": [
             30000,
@@ -716,12 +648,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2027-01-08T13:30:00Z",
               "name": "NFP (зайнятість, грудень)",
@@ -774,86 +700,66 @@
       ]
     },
     "ETH": {
-      "spot": 1363.64,
+      "spot": 1404.7,
       "expiries": [
         {
           "code": "16DEC26",
           "expiry_utc": "2026-12-16T08:00:00Z",
           "kind": "daily",
-          "dte": 1.0,
-          "forward": 1362.86,
-          "atm_iv": 83.2,
-          "em_usd": 59,
-          "em_pct": 4.34,
+          "dte": 0.13,
+          "forward": 1404.59,
+          "atm_iv": 54.3,
+          "em_usd": 14,
+          "em_pct": 1.02,
           "range_1s": [
-            1304,
-            1423
+            1390,
+            1419
           ],
-          "max_pain": 1440.0,
-          "max_pain_sigma": 1.29,
-          "pc_ratio": 0.68,
-          "call_oi": 5947.0,
-          "put_oi": 4015.0,
-          "oi_share_pct": 0.6,
-          "oi_usd": 13584582,
+          "max_pain": 1400.0,
+          "max_pain_sigma": -0.33,
+          "pc_ratio": 0.6,
+          "call_oi": 14755.0,
+          "put_oi": 8865.0,
+          "oi_share_pct": 1.3,
+          "oi_usd": 33179014,
           "top_calls": [
             {
+              "strike": 1420.0,
+              "oi": 3672.0
+            },
+            {
+              "strike": 1440.0,
+              "oi": 1766.0
+            },
+            {
               "strike": 1500.0,
-              "oi": 1447.0
-            },
-            {
-              "strike": 1480.0,
-              "oi": 1176.0
-            },
-            {
-              "strike": 1700.0,
-              "oi": 1010.0
+              "oi": 1545.0
             }
           ],
           "top_puts": [
             {
+              "strike": 1280.0,
+              "oi": 1303.0
+            },
+            {
               "strike": 1380.0,
-              "oi": 644.0
+              "oi": 1186.0
             },
             {
-              "strike": 1460.0,
-              "oi": 610.0
-            },
-            {
-              "strike": 1300.0,
-              "oi": 559.0
+              "strike": 1400.0,
+              "oi": 1073.0
             }
           ],
-          "atm_spread_pct": 7.1,
+          "atm_spread_pct": 23.2,
           "strikes_n": 21,
           "strikes": [
-            1250,
-            1280,
-            1300,
-            1320,
-            1340,
-            1350,
-            1360,
             1380,
             1400,
             1420,
-            1440,
-            1450,
-            1460,
-            1480,
-            1500,
-            1520,
-            1540
+            1440
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -861,55 +767,53 @@
           "code": "17DEC26",
           "expiry_utc": "2026-12-17T08:00:00Z",
           "kind": "daily",
-          "dte": 2.0,
-          "forward": 1362.6,
-          "atm_iv": 83.0,
-          "em_usd": 84,
-          "em_pct": 6.14,
+          "dte": 1.13,
+          "forward": 1404.59,
+          "atm_iv": 64.9,
+          "em_usd": 51,
+          "em_pct": 3.61,
           "range_1s": [
-            1280,
-            1447
+            1354,
+            1455
           ],
-          "max_pain": 1480.0,
-          "max_pain_sigma": 1.39,
-          "pc_ratio": 0.93,
-          "call_oi": 2070.0,
-          "put_oi": 1919.0,
-          "oi_share_pct": 0.2,
-          "oi_usd": 5439560,
+          "max_pain": 1380.0,
+          "max_pain_sigma": -0.49,
+          "pc_ratio": 0.59,
+          "call_oi": 5610.0,
+          "put_oi": 3289.0,
+          "oi_share_pct": 0.5,
+          "oi_usd": 12500425,
           "top_calls": [
+            {
+              "strike": 1600.0,
+              "oi": 1113.0
+            },
             {
               "strike": 1520.0,
               "oi": 728.0
             },
             {
-              "strike": 1560.0,
-              "oi": 390.0
-            },
-            {
-              "strike": 1500.0,
-              "oi": 371.0
+              "strike": 1580.0,
+              "oi": 510.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1350.0,
-              "oi": 447.0
+              "strike": 1360.0,
+              "oi": 648.0
             },
             {
-              "strike": 1360.0,
-              "oi": 325.0
+              "strike": 1350.0,
+              "oi": 575.0
             },
             {
               "strike": 1380.0,
-              "oi": 263.0
+              "oi": 421.0
             }
           ],
-          "atm_spread_pct": 4.1,
+          "atm_spread_pct": 8.5,
           "strikes_n": 22,
           "strikes": [
-            1200,
-            1250,
             1280,
             1300,
             1320,
@@ -925,20 +829,10 @@
             1500,
             1520,
             1540,
-            1550,
-            1560,
-            1580,
-            1600
+            1550
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -946,22 +840,22 @@
           "code": "18DEC26",
           "expiry_utc": "2026-12-18T08:00:00Z",
           "kind": "weekly",
-          "dte": 3.0,
-          "forward": 1362.45,
-          "atm_iv": 81.0,
-          "em_usd": 100,
-          "em_pct": 7.34,
+          "dte": 2.13,
+          "forward": 1404.36,
+          "atm_iv": 67.0,
+          "em_usd": 72,
+          "em_pct": 5.12,
           "range_1s": [
-            1264,
-            1464
+            1333,
+            1477
           ],
-          "max_pain": 1500.0,
-          "max_pain_sigma": 1.36,
-          "pc_ratio": 0.76,
-          "call_oi": 67310.0,
-          "put_oi": 51053.0,
-          "oi_share_pct": 6.7,
-          "oi_usd": 161404521,
+          "max_pain": 1460.0,
+          "max_pain_sigma": 0.77,
+          "pc_ratio": 0.74,
+          "call_oi": 73735.0,
+          "put_oi": 54737.0,
+          "oi_share_pct": 7.0,
+          "oi_usd": 180464618,
           "top_calls": [
             {
               "strike": 1550.0,
@@ -979,21 +873,20 @@
           "top_puts": [
             {
               "strike": 800.0,
-              "oi": 7674.0
+              "oi": 7711.0
             },
             {
               "strike": 1200.0,
-              "oi": 5277.0
+              "oi": 5971.0
             },
             {
               "strike": 1400.0,
-              "oi": 4637.0
+              "oi": 4647.0
             }
           ],
-          "atm_spread_pct": 4.2,
+          "atm_spread_pct": 4.9,
           "strikes_n": 35,
           "strikes": [
-            1150,
             1200,
             1250,
             1280,
@@ -1016,18 +909,10 @@
             1520,
             1550,
             1570,
-            1600,
-            1650
+            1600
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -1035,52 +920,52 @@
           "code": "19DEC26",
           "expiry_utc": "2026-12-19T08:00:00Z",
           "kind": "daily",
-          "dte": 4.0,
-          "forward": 1363.1,
-          "atm_iv": 76.6,
-          "em_usd": 109,
-          "em_pct": 8.01,
+          "dte": 3.13,
+          "forward": 1404.22,
+          "atm_iv": 66.3,
+          "em_usd": 86,
+          "em_pct": 6.14,
           "range_1s": [
-            1254,
-            1473
+            1319,
+            1491
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
-          "put_oi": 0,
-          "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "max_pain": 1420.0,
+          "max_pain_sigma": 0.18,
+          "pc_ratio": 0.41,
+          "call_oi": 6168.0,
+          "put_oi": 2556.0,
+          "oi_share_pct": 0.5,
+          "oi_usd": 12254603,
           "top_calls": [
             {
-              "strike": 1460.0,
-              "oi": 0
+              "strike": 1500.0,
+              "oi": 2133.0
             },
             {
-              "strike": 1300.0,
-              "oi": 0
+              "strike": 1600.0,
+              "oi": 1750.0
             },
             {
-              "strike": 1400.0,
-              "oi": 0
+              "strike": 1480.0,
+              "oi": 975.0
             }
           ],
           "top_puts": [
             {
               "strike": 1250.0,
-              "oi": 0
+              "oi": 1468.0
             },
             {
-              "strike": 1360.0,
-              "oi": 0
+              "strike": 1420.0,
+              "oi": 255.0
             },
             {
-              "strike": 1400.0,
-              "oi": 0
+              "strike": 1260.0,
+              "oi": 227.0
             }
           ],
-          "atm_spread_pct": 35.9,
-          "strikes_n": 14,
+          "atm_spread_pct": 5.0,
+          "strikes_n": 18,
           "strikes": [
             1200,
             1250,
@@ -1095,17 +980,14 @@
             1420,
             1440,
             1460,
-            1500
+            1480,
+            1500,
+            1520,
+            1550,
+            1600
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -1113,22 +995,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 10.0,
-          "forward": 1362.65,
-          "atm_iv": 75.2,
-          "em_usd": 170,
-          "em_pct": 12.44,
+          "dte": 9.13,
+          "forward": 1404.25,
+          "atm_iv": 67.1,
+          "em_usd": 149,
+          "em_pct": 10.62,
           "range_1s": [
-            1194,
-            1533
+            1256,
+            1554
           ],
-          "max_pain": 1900.0,
-          "max_pain_sigma": 3.16,
-          "pc_ratio": 0.45,
-          "call_oi": 565015.0,
-          "put_oi": 252530.0,
-          "oi_share_pct": 46.0,
-          "oi_usd": 1114837064,
+          "max_pain": 1870.0,
+          "max_pain_sigma": 3.12,
+          "pc_ratio": 0.44,
+          "call_oi": 566893.0,
+          "put_oi": 247617.0,
+          "oi_share_pct": 44.5,
+          "oi_usd": 1144142197,
           "top_calls": [
             {
               "strike": 3200.0,
@@ -1145,19 +1027,19 @@
           ],
           "top_puts": [
             {
-              "strike": 1000.0,
-              "oi": 25453.0
-            },
-            {
               "strike": 1500.0,
-              "oi": 22222.0
+              "oi": 22172.0
             },
             {
-              "strike": 1200.0,
-              "oi": 18227.0
+              "strike": 1000.0,
+              "oi": 20443.0
+            },
+            {
+              "strike": 1400.0,
+              "oi": 17430.0
             }
           ],
-          "atm_spread_pct": 2.5,
+          "atm_spread_pct": 2.4,
           "strikes_n": 60,
           "strikes": [
             1000,
@@ -1180,18 +1062,10 @@
             1700,
             1750,
             1770,
-            1800,
-            1870
+            1800
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -1199,51 +1073,51 @@
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 17.0,
-          "forward": 1362.48,
-          "atm_iv": 73.1,
-          "em_usd": 215,
-          "em_pct": 15.78,
+          "dte": 16.13,
+          "forward": 1404.23,
+          "atm_iv": 67.4,
+          "em_usd": 199,
+          "em_pct": 14.17,
           "range_1s": [
-            1149,
-            1579
+            1206,
+            1604
           ],
           "max_pain": 1400.0,
-          "max_pain_sigma": 0.17,
-          "pc_ratio": 0.59,
-          "call_oi": 7271.0,
-          "put_oi": 4295.0,
-          "oi_share_pct": 0.7,
-          "oi_usd": 15771860,
+          "max_pain_sigma": -0.02,
+          "pc_ratio": 0.77,
+          "call_oi": 8841.0,
+          "put_oi": 6820.0,
+          "oi_share_pct": 0.9,
+          "oi_usd": 21999007,
           "top_calls": [
             {
               "strike": 1600.0,
-              "oi": 2329.0
+              "oi": 2459.0
             },
             {
               "strike": 1700.0,
-              "oi": 1583.0
+              "oi": 1588.0
             },
             {
               "strike": 2000.0,
-              "oi": 985.0
+              "oi": 1562.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1200.0,
-              "oi": 1464.0
+              "strike": 1350.0,
+              "oi": 1539.0
             },
             {
-              "strike": 1400.0,
-              "oi": 978.0
+              "strike": 1200.0,
+              "oi": 1467.0
             },
             {
               "strike": 1300.0,
-              "oi": 910.0
+              "oi": 1077.0
             }
           ],
-          "atm_spread_pct": 2.4,
+          "atm_spread_pct": 2.2,
           "strikes_n": 14,
           "strikes": [
             1050,
@@ -1262,14 +1136,7 @@
             2000
           ],
           "far": false,
-          "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            }
-          ],
+          "events_inside": [],
           "has_high_event": false,
           "events_complete": true
         },
@@ -1277,51 +1144,51 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 45.0,
-          "forward": 1363.6,
-          "atm_iv": 72.6,
-          "em_usd": 347,
-          "em_pct": 25.48,
+          "dte": 44.13,
+          "forward": 1405.03,
+          "atm_iv": 69.2,
+          "em_usd": 338,
+          "em_pct": 24.06,
           "range_1s": [
-            1016,
-            1711
+            1067,
+            1743
           ],
           "max_pain": 1700.0,
-          "max_pain_sigma": 0.97,
-          "pc_ratio": 1.19,
-          "call_oi": 116092.0,
-          "put_oi": 138351.0,
-          "oi_share_pct": 14.3,
-          "oi_usd": 346968653,
+          "max_pain_sigma": 0.87,
+          "pc_ratio": 1.21,
+          "call_oi": 119691.0,
+          "put_oi": 144749.0,
+          "oi_share_pct": 14.4,
+          "oi_usd": 371458868,
           "top_calls": [
             {
               "strike": 1700.0,
-              "oi": 8681.0
+              "oi": 8737.0
+            },
+            {
+              "strike": 1500.0,
+              "oi": 6374.0
             },
             {
               "strike": 1650.0,
-              "oi": 6233.0
-            },
-            {
-              "strike": 2600.0,
-              "oi": 5986.0
+              "oi": 6057.0
             }
           ],
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 21606.0
-            },
-            {
-              "strike": 1450.0,
-              "oi": 13190.0
+              "oi": 22107.0
             },
             {
               "strike": 1000.0,
-              "oi": 12338.0
+              "oi": 11677.0
+            },
+            {
+              "strike": 1100.0,
+              "oi": 10491.0
             }
           ],
-          "atm_spread_pct": 1.5,
+          "atm_spread_pct": 1.3,
           "strikes_n": 49,
           "strikes": [
             500,
@@ -1358,12 +1225,6 @@
           "far": true,
           "events_inside": [
             {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
-            {
               "utc": "2027-01-08T13:30:00Z",
               "name": "NFP (зайнятість, грудень)",
               "tier": "high",
@@ -1395,40 +1256,40 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 73.0,
-          "forward": 1366.21,
-          "atm_iv": 71.1,
-          "em_usd": 434,
-          "em_pct": 31.8,
+          "dte": 72.13,
+          "forward": 1407.48,
+          "atm_iv": 69.2,
+          "em_usd": 432,
+          "em_pct": 30.75,
           "range_1s": [
-            930,
-            1797
+            973,
+            1837
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.43,
-          "pc_ratio": 0.66,
-          "call_oi": 22982.0,
-          "put_oi": 15260.0,
-          "oi_share_pct": 2.2,
-          "oi_usd": 52148321,
+          "max_pain_sigma": 0.34,
+          "pc_ratio": 0.69,
+          "call_oi": 22872.0,
+          "put_oi": 15688.0,
+          "oi_share_pct": 2.1,
+          "oi_usd": 54165232,
           "top_calls": [
             {
               "strike": 1750.0,
-              "oi": 3458.0
-            },
-            {
-              "strike": 2200.0,
-              "oi": 2108.0
+              "oi": 3522.0
             },
             {
               "strike": 2000.0,
               "oi": 2016.0
+            },
+            {
+              "strike": 1800.0,
+              "oi": 1651.0
             }
           ],
           "top_puts": [
             {
               "strike": 600.0,
-              "oi": 1962.0
+              "oi": 1963.0
             },
             {
               "strike": 1000.0,
@@ -1436,7 +1297,7 @@
             },
             {
               "strike": 1200.0,
-              "oi": 1719.0
+              "oi": 1747.0
             }
           ],
           "atm_spread_pct": 1.2,
@@ -1471,12 +1332,6 @@
           ],
           "far": true,
           "events_inside": [
-            {
-              "utc": "2026-12-15T13:30:00Z",
-              "name": "PPI (листопад)",
-              "tier": "medium",
-              "source": "builtin: bls.gov/schedule (перевірено 2026-12-02)"
-            },
             {
               "utc": "2027-01-08T13:30:00Z",
               "name": "NFP (зайнятість, грудень)",
