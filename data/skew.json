@@ -1,32 +1,28 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-17T16:59:23Z",
+  "generated_at": "2026-12-18T16:31:28Z",
   "ok": true,
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": 1,
+    "label": "лонги трохи переповнені",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -0.47,
-        "price_chg_pct_4h": -0.48
+        "oi_chg_pct_4h": 0.69,
+        "price_chg_pct_4h": 1.9
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.007
+        "funding_pct": -0.0015
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": 780.0
+        "score": 1,
+        "cvd_btc_4h": 4285.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
-    "prev": 1,
+    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
+    "prev": 0,
     "history": [
-      {
-        "date": "2026-12-02",
-        "value": 0
-      },
       {
         "date": "2026-12-03",
         "value": -2
@@ -78,30 +74,39 @@
       {
         "date": "2026-12-17",
         "value": 0
+      },
+      {
+        "date": "2026-12-18",
+        "value": 1
       }
     ]
   },
-  "signals_now": [],
+  "signals_now": [
+    {
+      "code": "9a",
+      "at": "2026-12-18T16:00:00Z",
+      "fuel": "none",
+      "text": "CVD перпа за 4 год +4 285 BTC: дуже сильні ринкові купівлі.",
+      "check_due": "2026-12-19T16:00:00Z",
+      "result": null
+    }
+  ],
   "inputs": {
-    "price": 45490.0,
-    "price_chg_pct_4h": -0.4824,
-    "oi": 114333.253,
-    "oi_chg_pct_4h": -0.4657,
-    "oi_up_max_pct": -0.3798,
-    "cvd_btc_4h": 780.472,
-    "funding_pct": 0.007,
+    "price": 45324.0,
+    "price_chg_pct_4h": 1.9021,
+    "oi": 115365.001,
+    "oi_chg_pct_4h": 0.6946,
+    "oi_up_max_pct": 0.6946,
+    "cvd_btc_4h": 4284.69,
+    "funding_pct": -0.0015,
     "at_24h_low": false,
-    "at_24h_high": true,
-    "liq_long_4h": 112.317,
-    "liq_short_4h": 228.549
+    "at_24h_high": false,
+    "liq_long_4h": 121.957,
+    "liq_short_4h": 320.321
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
   "history": [
-    {
-      "date": "2026-12-02",
-      "value": 0
-    },
     {
       "date": "2026-12-03",
       "value": -2
@@ -153,6 +158,10 @@
     {
       "date": "2026-12-17",
       "value": 0
+    },
+    {
+      "date": "2026-12-18",
+      "value": 1
     }
   ],
   "sources": {
@@ -163,8 +172,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-17T16:00:00Z",
-  "signals_scanned": 0,
-  "signals_logged": 0,
-  "backchecked": 2
+  "at": "2026-12-18T16:00:00Z",
+  "signals_scanned": 3,
+  "signals_logged": 3,
+  "backchecked": 3
 }
