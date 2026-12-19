@@ -1,29 +1,29 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-18T12:13:08Z",
+ "updated": "2026-12-19T12:15:28Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 212,
-  "brier": 0.2035,
-  "brier_30d": 0.2134,
+  "n": 218,
+  "brier": 0.2053,
+  "brier_30d": 0.2199,
   "coin": 0.25,
-  "skill_pct": 18.6,
+  "skill_pct": 17.9,
   "by_type": [
+   {
+    "type": "touch",
+    "n": 153,
+    "brier": 0.2187
+   },
+   {
+    "type": "close",
+    "n": 36,
+    "brier": 0.2076
+   },
    {
     "type": "other",
     "n": 27,
     "brier": 0.1251
-   },
-   {
-    "type": "close",
-    "n": 35,
-    "brier": 0.2117
-   },
-   {
-    "type": "touch",
-    "n": 148,
-    "brier": 0.2156
    },
    {
     "type": "range",
@@ -47,20 +47,20 @@
    {
     "bin": "0.3-0.4",
     "p_mean": 0.34,
-    "hit_rate": 0.358,
-    "n": 53
+    "hit_rate": 0.37,
+    "n": 54
    },
    {
     "bin": "0.4-0.5",
     "p_mean": 0.418,
-    "hit_rate": 0.49,
-    "n": 49
+    "hit_rate": 0.5,
+    "n": 52
    },
    {
     "bin": "0.5-0.6",
-    "p_mean": 0.517,
-    "hit_rate": 0.333,
-    "n": 6
+    "p_mean": 0.514,
+    "hit_rate": 0.429,
+    "n": 7
    },
    {
     "bin": "0.6-0.7",
@@ -70,9 +70,9 @@
    },
    {
     "bin": "0.7-0.8",
-    "p_mean": 0.737,
-    "hit_rate": 0.696,
-    "n": 23
+    "p_mean": 0.738,
+    "hit_rate": 0.708,
+    "n": 24
    },
    {
     "bin": "0.8-0.9",
@@ -258,7 +258,11 @@
    },
    {
     "date": "2026-12-18",
-    "brier_roll30": 0.2134
+    "brier_roll30": 0.2131
+   },
+   {
+    "date": "2026-12-19",
+    "brier_roll30": 0.2199
    }
   ]
  },
@@ -315,7 +319,7 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 4,
+   "published": 5,
    "triggered": 3,
    "closed": 1,
    "wins": 1,
@@ -417,11 +421,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 17,
-    "no": 79,
+    "wait": 18,
+    "no": 86,
     "no_data": 0
    },
-   "evaluated_days": 12
+   "evaluated_days": 13
   },
   "claude": {
    "published": 2,
@@ -487,6 +491,15 @@
   },
   {
    "method": "doubletop",
+   "id": "dt-07",
+   "n": 0,
+   "win_rate": null,
+   "avg_r": null,
+   "last_seen": "2026-12-19",
+   "type": "options"
+  },
+  {
+   "method": "doubletop",
    "id": "dt-08",
    "n": 1,
    "win_rate": null,
@@ -521,8 +534,8 @@
    },
    {
     "code": "9d",
-    "n": 2,
-    "confirmed": 2,
+    "n": 4,
+    "confirmed": 4,
     "rate": null,
     "ci": null
    }

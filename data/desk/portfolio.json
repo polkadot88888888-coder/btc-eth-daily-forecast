@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-18T12:13:08Z",
+ "updated": "2026-12-19T12:15:28Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -80,7 +80,7 @@
   }
  ],
  "pace": {
-  "days_elapsed": 16,
+  "days_elapsed": 17,
   "actual_daily_pct": 0.0,
   "required": [
    {
@@ -481,6 +481,11 @@
   },
   {
    "date": "2026-12-18",
+   "equity": 500.0,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-19",
    "equity": 500.0,
    "drawdown_pct": 0.0
   }
