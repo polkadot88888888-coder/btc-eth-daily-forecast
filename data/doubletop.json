@@ -1,0 +1,80 @@
+{
+ "updated_utc": "2026-12-20T04:20:00Z",
+ "source": "DoubleTop → Coinalyze (Binance .A, Bybit .6, OKX .3)",
+ "units": "OI и ликвидации — в монетах (BTC/ETH), не в $; funding — % за 8 ч; long_short — доля аккаунтов",
+ "window_oi_ls": "последние 24 ч, часовые свечи",
+ "window_liq": "с 00:00 UTC сегодняшнего дня (неполные сутки)",
+ "coins": {
+  "BTC": {
+   "oi_coins": {
+    "binance": 112979.6,
+    "bybit": 65559.3,
+    "okx": 31660.5
+   },
+   "oi_total_coins": 210199.4,
+   "oi_chg_24h_pct": -1.47,
+   "funding_8h_pct": {
+    "binance": 0.01,
+    "bybit": 0.01,
+    "okx": 0.00617
+   },
+   "funding_avg_8h_pct": 0.0087,
+   "long_short": {
+    "binance": {
+     "ratio": 1.9257,
+     "long_pct": 65.82,
+     "ratio_24h_ago": 2.1837
+    },
+    "bybit": {
+     "ratio": 2.0441,
+     "long_pct": 67.15,
+     "ratio_24h_ago": 2.3887
+    }
+   },
+   "liq_coins": {
+    "long": 154.0,
+    "short": 5.58
+   },
+   "liq_side": "лонги"
+  },
+  "ETH": {
+   "oi_coins": {
+    "binance": 2903985.1,
+    "bybit": 841022.8,
+    "okx": 718428.5
+   },
+   "oi_total_coins": 4463436.5,
+   "oi_chg_24h_pct": -0.16,
+   "funding_8h_pct": {
+    "binance": 0.01,
+    "bybit": 0.00323,
+    "okx": 0.00337
+   },
+   "funding_avg_8h_pct": 0.0055,
+   "long_short": {
+    "binance": {
+     "ratio": 1.1839,
+     "long_pct": 54.21,
+     "ratio_24h_ago": 1.2758
+    },
+    "bybit": {
+     "ratio": 2.4686,
+     "long_pct": 71.17,
+     "ratio_24h_ago": 2.6377
+    }
+   },
+   "liq_coins": {
+    "long": 1583.6,
+    "short": 277.55
+   },
+   "liq_side": "лонги"
+  }
+ },
+ "us_stocks_fear_greed": {
+  "score": 40.4,
+  "rating": "fear",
+  "prev_close": 32.0,
+  "as_of": "2026-12-18",
+  "note": "это индекс акций США (CNN), не крипто"
+ }
+}
