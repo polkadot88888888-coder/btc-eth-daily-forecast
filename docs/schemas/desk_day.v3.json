@@ -1488,6 +1488,29 @@
       "perp",
       "spot"
      ]
+    },
+    "trigger_4h": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "close",
+      "level"
+     ],
+     "properties": {
+      "close": {
+       "enum": [
+        "above",
+        "below"
+       ]
+      },
+      "level": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     }
     }
    }
   },
@@ -3035,6 +3058,29 @@
       },
       "valid_until": {
        "$ref": "#/$defs/ts"
+      },
+      "trigger_4h": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "close",
+        "level"
+       ],
+       "properties": {
+        "close": {
+         "enum": [
+          "above",
+          "below"
+         ]
+        },
+        "level": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
       }
      }
     },

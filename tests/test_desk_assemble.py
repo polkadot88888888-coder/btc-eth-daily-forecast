@@ -165,6 +165,30 @@ class PlanRerun(unittest.TestCase):
         self.assertEqual(len(ids(p2)), len(set(ids(p2))))
 
 
+class SimTrigger4H(unittest.TestCase):
+    """20.12.2026: вхід лише після закриття 4H за рівнем; стоп до тригера — скасування."""
+    H = 4 * 3600 * 1000
+    plan = {"entry": {"lo": 100, "hi": 101}, "stop": 98, "targets": [104, 106],
+            "trigger_4h": {"close": "above", "level": 102}}
+
+    def run_sim(self, cs):
+        return da.sim_linear(self.plan, "long", cs, 100 * self.H, lambda f: f + 100 * self.H, 0.05, 0.02)
+
+    def test_touch_before_trigger_does_not_fill(self):
+        cs = [(0, 101, 101.5, 100.2, 101.2), (self.H, 101.2, 101.4, 100.5, 101)]   # 4H закрилась 101.2 < 102
+        self.assertEqual(self.run_sim(cs), {"state": "planned", "armed": False})
+
+    def test_fill_after_4h_close_above(self):
+        cs = [(0, 101, 102.6, 100.9, 102.5), (self.H, 102.5, 102.6, 100.8, 101), (self.H + M, 101, 101.1, 100.6, 100.9)]
+        r = self.run_sim(cs)
+        self.assertEqual(r["state"], "open")
+
+    def test_stop_before_trigger_cancels(self):
+        cs = [(0, 101, 101.2, 97.5, 99)]
+        r = self.run_sim(cs)
+        self.assertEqual((r["state"], r.get("why")), ("cancelled", "invalidated"))
+
+
 class PlanRules20Dec(unittest.TestCase):
     """20.12.2026: клас C іде в рахунок (0.25%), лінійний watch — лімітна заявка, опціони лотом 0.01 BTC."""
 
@@ -174,7 +198,8 @@ class PlanRules20Dec(unittest.TestCase):
         d = {"date": "2026-12-19", "generated_at": "2026-12-19T12:00:00Z", "spot": {"btc": spot},
              "setups": [{"id": "dt-t1-btc", "method": "doubletop", "type": "linear", "grade": "C", "status": "watch",
                          "asset": "BTC", "side": "long", "entry": {"lo": spot * 0.97, "hi": spot * 0.975},
-                         "stop": spot * 0.955, "tp": [spot, spot * 1.02], "score": 4}],
+                         "stop": spot * 0.955, "tp": [spot, spot * 1.02], "score": 4,
+                         "trigger_4h": {"close": "above", "level": spot * 0.98}}],
              "picks": [{"rank": 1, "setup_id": "dt-t1-btc", "pick_score": 30}]}
         now = datetime(2026, 12, 19, 13, tzinfo=timezone.utc)
         old = da.DESK
@@ -187,6 +212,7 @@ class PlanRules20Dec(unittest.TestCase):
         self.assertEqual(len(new), 1)
         self.assertEqual(new[0]["status"], "planned")
         self.assertAlmostEqual(new[0]["plan"]["risk_usd"], 1.25)
+        self.assertEqual(new[0]["plan"]["trigger_4h"]["close"], "above")
         self.assertEqual(p["rules"]["max_trades_per_day"], 3)
         self.assertEqual(da.ACCOUNT_MIN_LOT["BTC"], 0.01)
 

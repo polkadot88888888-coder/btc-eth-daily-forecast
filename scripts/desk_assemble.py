@@ -961,6 +961,10 @@ def sim_linear(plan, side, cs, valid_ms, exit_deadline, fee_pct, slip_pct, parti
     dr = 1 if side == "long" else -1
     fill = fill_t = None
     stop, k, left, realized, fees, deadline = stop0, 0, 1.0, 0.0, 0.0, None
+    # тригер «закриття 4H вище/нижче рівня» (20.12.2026): до нього входу немає; стоп до тригера = скасування
+    trig = plan.get("trigger_4h") if isinstance(plan.get("trigger_4h"), dict) else None
+    armed, bucket, last_c = trig is None, None, None
+    H4 = 4 * 3600 * 1000
 
     def done(px, t, reason):
         nonlocal realized, fees
@@ -973,6 +977,18 @@ def sim_linear(plan, side, cs, valid_ms, exit_deadline, fee_pct, slip_pct, parti
         if fill is None:
             if t > valid_ms:
                 return {"state": "expired"}
+            if not armed:
+                b = t // H4
+                if bucket is not None and b != bucket and isnum(last_c):     # попередня 4H-свічка закрилась
+                    lvl = trig.get("level")
+                    if isnum(lvl) and ((trig.get("close") == "above" and last_c > lvl)
+                                       or (trig.get("close") == "below" and last_c < lvl)):
+                        armed = True
+                bucket, last_c = b, c
+                if not armed:
+                    if (dr > 0 and l <= stop0) or (dr < 0 and h >= stop0):
+                        return {"state": "cancelled", "at": t, "why": "invalidated"}
+                    continue
             if not (l <= hi and h >= lo):
                 continue
             if (dr > 0 and o <= stop0) or (dr < 0 and o >= stop0):
@@ -997,7 +1013,7 @@ def sim_linear(plan, side, cs, valid_ms, exit_deadline, fee_pct, slip_pct, parti
         if deadline and t + 300000 >= deadline:
             return done(c, t + 300000, "time")
     if fill is None:
-        return {"state": "planned"}
+        return {"state": "planned", "armed": armed}
     return {"state": "open", "fill": fill, "fill_t": fill_t}
 
 
@@ -1033,9 +1049,10 @@ def update_linear(t, now, rules):
             t["note"] = MODEL_NOTE_CANCELLED
         else:
             t["status"] = "cancelled"
-        return "свічка входу відкрилась за стопом"
+        return ("ціна дійшла до стопа раніше, ніж закрилась 4H-свічка-тригер" if res.get("why") == "invalidated"
+                else "свічка входу відкрилась за стопом")
     if res["state"] == "planned":
-        return "чекає входу"
+        return "чекає входу" if res.get("armed", True) else "чекає закриття 4H за рівнем"
     t["fill"] = {"price": round(res["fill"], 2), "at": ms_iso(res["fill_t"])}
     if res["state"] == "open":
         if not model:
@@ -1365,6 +1382,10 @@ def run_plan(date, now, d):
             t["plan"] = {"entry": {"lo": e["lo"], "hi": e["hi"]}, "stop": s["stop"], "targets": (s.get("tp") or [])[:3],
                          "risk_pct": round(risk_pct, 3), "risk_usd": round(risk_usd, 2), "size_usd": round(qty * m, 2),
                          "qty": round(qty, 6), "leverage": round(lev, 2), "legs": [], "valid_until": valid}
+            tr = s.get("trigger_4h")
+            if s.get("status") == "watch" and isinstance(tr, dict) and tr.get("close") in ("above", "below") \
+                    and isnum(tr.get("level")):
+                t["plan"]["trigger_4h"] = {"close": tr["close"], "level": tr["level"]}
         else:
             if not (isnum(s.get("max_loss")) and isnum(s.get("contracts"))):
                 continue

@@ -1,0 +1,50 @@
+name: intraday-check
+
+# Перевірка паперового рахунку табло кожні 4 години після закриття 4H-свічки (без Claude, без лімітів).
+# Скрипт desk_assemble.py --paper бере 5-хв свічки Deribit і для кожної угоди в рахунку:
+#  - лімітна заявка «на варті»: вхід, якщо ціна торкнулась зони; якщо в сетапі є trigger_4h —
+#    лише після закриття 4H-свічки за рівнем; стоп до тригера = скасування;
+#  - відкрита угода: стоп, TP1 (75% + беззбиток), TP2/TP3, вихід за часом.
+# Правила ризику ті самі, що в portfolio.json. Учбова симуляція: реальних угод немає.
+# 12:00 UTC пропущено: о 12:08 працює щоденна рутина, вона сама робить --paper.
+
+on:
+  schedule:
+    - cron: '7 0,4,8,16,20 * * *'   # через 7 хв після закриття 4H-свічки (UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-portfolio
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Paper account check + push (лише portfolio.json)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D=$(TZ=America/Vancouver date +%F)
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/desk_assemble.py --date "$D" --paper
+            # лише час «updated» змінився — не комітимо (інакше 5 порожніх комітів і деплоїв на добу)
+            if git show HEAD:data/desk/portfolio.json | python3 -c "import json,sys;a=json.load(sys.stdin);b=json.load(open('data/desk/portfolio.json'));[x.pop('updated',None) for x in (a,b)];sys.exit(0 if a==b else 1)"; then
+              echo "змін немає"; git checkout -- data/desk/portfolio.json; exit 0
+            fi
+            git add data/desk/portfolio.json
+            git commit -q -m "Рахунок: перевірка $(date -u +%H:%M) UTC"
+            git push origin HEAD:main && exit 0
+            sleep 20   # хтось запушив раніше — беремо свіжий main і рахуємо ще раз
+          done
+          echo "::warning::не вдалося запушити — наступна перевірка через 4 год"

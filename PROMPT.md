@@ -438,6 +438,9 @@ max pain драбини, `cme_gap`, кластерів `data/liqmap.json`. Рі�
   `asset`, `status` (`active` — умова входу вже виконана; `watch` — чекаємо тригер), `grade` (A/B/C; S13 — `null`),
   `score` (0–10), `why`, `trigger`, `invalidation`, `valid_until`, `risk_pct`.
 - **Лінійний** (`type: "linear"`; Savage і DOUBLETOP): `side`, `entry {lo, hi}`, `stop`, `tp` (1–3 ціни). `rr` порахує скрипт.
+  Якщо тригер сетапу «на варті» — закриття 4H-свічки за рівнем, допиши `trigger_4h: {"close": "above|below", "level": 0}`
+  (рівень — та сама ціна, що в `trigger`). Тоді рахунок не входить до закриття 4H за рівнем, а дійшла ціна до стопа раніше — сетап
+  скасовано. Перевірку кожні 4 год робить GitHub Actions `intraday-check` (без Claude). Без `trigger_4h` — звичайна лімітна заявка в зоні.
 - **Опціонний** (`type: "options"`; DOUBLETOP, S13, Claude): `view` (`bull|bear|neutral|long_vol|short_vol|hedge`),
   `structure` (`bull_call_spread`, `bear_put_spread`, `bull_put_spread`, `bear_call_spread`, `iron_condor`, `iron_fly`,
   `long_call`, `long_put`, `long_straddle`, `long_strangle`, `call_calendar`, `put_calendar`, `call_diagonal`,

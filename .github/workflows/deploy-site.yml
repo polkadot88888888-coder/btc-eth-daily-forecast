@@ -9,7 +9,7 @@ on:
     branches: [main]
   # пуш від GITHUB_TOKEN (macro-snapshot) не запускає push-тригер — тому окремо слухаємо його завершення
   workflow_run:
-    workflows: [macro-snapshot]
+    workflows: [macro-snapshot, intraday-check]
     types: [completed]
     branches: [main]
   workflow_dispatch: {}
