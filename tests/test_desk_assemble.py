@@ -120,7 +120,7 @@ class PriceAndPicks(unittest.TestCase):
         self.assertNotIn("dt-o9-btc", [s["id"] for s in d["setups"]])
         self.assertNotIn("dt-o9-btc", d["methodologies"]["doubletop"]["setup_ids"])
 
-    def test_picks_sorted_and_only_ab(self):
+    def test_picks_sorted_and_only_abc(self):
         da.price_all(self.d, self.now, sample=True)
         da.score_picks(self.d, {m: 1.0 for m in da.METHODS}, self.now)
         by_id = {s["id"]: s for s in self.d["setups"]}
@@ -129,7 +129,7 @@ class PriceAndPicks(unittest.TestCase):
         for p in self.d["picks"]:
             s = by_id[p["setup_id"]]
             self.assertIn(s["status"], ("active", "watch"))
-            self.assertTrue(s["method"] == "s13" or s["grade"] in ("A", "B"))
+            self.assertTrue(s["method"] == "s13" or s["grade"] in ("A", "B", "C"))  # C з 20.12.2026
 
     def test_linear_rr_recomputed(self):
         s = {"type": "linear", "side": "long", "entry": {"lo": 100, "hi": 102}, "stop": 99, "tp": [105]}
@@ -163,6 +163,32 @@ class PlanRerun(unittest.TestCase):
         self.assertTrue(any(t.get("instrument") != "perp" for t in p1["open"]), "немає відкритої опціонної угоди")
         self.assertEqual(ids(p1), ids(p2))
         self.assertEqual(len(ids(p2)), len(set(ids(p2))))
+
+
+class PlanRules20Dec(unittest.TestCase):
+    """20.12.2026: клас C іде в рахунок (0.25%), лінійний watch — лімітна заявка, опціони лотом 0.01 BTC."""
+
+    def test_c_watch_linear_goes_to_account_as_limit(self):
+        import tempfile
+        spot = 47000.0
+        d = {"date": "2026-12-19", "generated_at": "2026-12-19T12:00:00Z", "spot": {"btc": spot},
+             "setups": [{"id": "dt-t1-btc", "method": "doubletop", "type": "linear", "grade": "C", "status": "watch",
+                         "asset": "BTC", "side": "long", "entry": {"lo": spot * 0.97, "hi": spot * 0.975},
+                         "stop": spot * 0.955, "tp": [spot, spot * 1.02], "score": 4}],
+             "picks": [{"rank": 1, "setup_id": "dt-t1-btc", "pick_score": 30}]}
+        now = datetime(2026, 12, 19, 13, tzinfo=timezone.utc)
+        old = da.DESK
+        with tempfile.TemporaryDirectory() as tmp:
+            da.DESK = tmp
+            try:
+                p, _, new = da.run_plan(d["date"], now, d)
+            finally:
+                da.DESK = old
+        self.assertEqual(len(new), 1)
+        self.assertEqual(new[0]["status"], "planned")
+        self.assertAlmostEqual(new[0]["plan"]["risk_usd"], 1.25)
+        self.assertEqual(p["rules"]["max_trades_per_day"], 3)
+        self.assertEqual(da.ACCOUNT_MIN_LOT["BTC"], 0.01)
 
 
 class Journal(unittest.TestCase):

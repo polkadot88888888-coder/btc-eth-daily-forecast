@@ -9,16 +9,18 @@
  "rules": {
   "risk_per_trade_pct": {
    "A": 1.0,
-   "B": 0.5
+   "B": 0.5,
+   "C": 0.25
   },
   "risk_per_trade_max_pct": 2.0,
   "daily_loss_stop_pct": 3.0,
   "max_open_risk_pct": 3.0,
   "max_leverage": 5,
-  "max_trades_per_day": 2,
+  "max_trades_per_day": 3,
   "allowed_grades": [
    "A",
-   "B"
+   "B",
+   "C"
   ],
   "instruments": [
    "perp",
@@ -45,9 +47,21 @@
   "pause_rule": {
    "drawdown_pct": 20,
    "days": 7
-  }
+  },
+  "option_risk_per_trade_pct": {
+   "A": 1.5,
+   "B": 1.0,
+   "C": 0.5
+  },
+  "watch_linear_as_limit": true
  },
- "rules_changes": [],
+ "rules_changes": [
+  {
+   "date": "2026-12-20",
+   "change": "Клас C у рахунку з ризиком 0.25%; опціони A 1.5% / B 1% / C 0.5% лотом 0.01 BTC або 0.1 ETH; до 3 угод на день; лінійний сетап «на варті» — лімітна заявка в зоні. Денний стоп, відкритий ризик 3%, плече 5x — без змін.",
+   "why": "За 17 днів жодна з 5 угод не пройшла в рахунок: 4 мали клас C, 1 була завелика. Живі трейдери торгують частіше; захисні ліміти не послаблено."
+  }
+ ],
  "equity": {
   "now": 500.0,
   "peak": 500.0,

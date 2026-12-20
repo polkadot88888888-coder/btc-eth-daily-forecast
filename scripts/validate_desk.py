@@ -566,8 +566,9 @@ def semantic_errors_v3(d, portfolio=None, live=False):
     try:
         day = datetime.strptime(d.get("date", ""), "%Y-%m-%d")
         late_dec = day.month == 12 and 15 <= day.day <= 31
+        weekend = day.weekday() >= 5
     except ValueError:
-        late_dec = False
+        late_dec = weekend = False
     dt_ref = {x.get("id"): x for x in (_ref_json("doubletop_options.json").get("strategies") or []) if isinstance(x, dict)}
     cl_ref = {x.get("id"): x for x in (_ref_json("claude_playbook.json").get("structures") or []) if isinstance(x, dict)}
     for i, s in enumerate(setups):
@@ -632,6 +633,8 @@ def semantic_errors_v3(d, portfolio=None, live=False):
                 errs.append(f"{p}: продаж премії в ETH — не вище B (v3 п.7)")
             if late_dec and worse_than(g, "B"):
                 errs.append(f"{p}: з 15.12 по 31.12 — не вище B (v3 п.7)")
+            if weekend and worse_than(g, "B"):
+                errs.append(f"{p}: вихідні (сб/нд UTC) — не вище B (claude.md §3) (v3 п.7)")
     # сьогоднішній сетап (active/watch) не може вже мати закритої угоди з тим самим id і датою відкриття
     if isinstance(portfolio, dict) and d.get("date"):
         for t in (portfolio.get("ledger") or []) + (portfolio.get("open") or []):
@@ -689,8 +692,8 @@ def semantic_errors_v3(d, portfolio=None, live=False):
             errs.append(f"{p}: у picks лише active/watch (v3 п.2)")
         if s.get("method") == "s13":
             pass
-        elif s.get("grade") not in ("A", "B"):
-            errs.append(f"{p}: у picks лише оцінки A/B (v3 п.2)")
+        elif s.get("grade") not in ("A", "B", "C"):
+            errs.append(f"{p}: у picks лише оцінки A/B/C (v3 п.2, з 20.12.2026 C допускається з ризиком 0.25%)")
         if s.get("pick_score") != pk.get("pick_score"):
             errs.append(f"{p}: pick_score ≠ setups[{pk.get('setup_id')}].pick_score (v3 п.2)")
     if len({x.get("setup_id") for x in picks}) != len(picks):

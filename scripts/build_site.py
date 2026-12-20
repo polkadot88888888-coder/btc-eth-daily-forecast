@@ -372,9 +372,9 @@ METHODS_DEFAULT = {
 }
 
 DEFAULT_RULES = {
-    "risk_per_trade_pct": {"A": 1.0, "B": 0.5}, "risk_per_trade_max_pct": 2.0,
+    "risk_per_trade_pct": {"A": 1.0, "B": 0.5, "C": 0.25}, "risk_per_trade_max_pct": 2.0,
     "daily_loss_stop_pct": 3.0, "max_open_risk_pct": 3.0, "max_leverage": 5,
-    "max_trades_per_day": 2, "allowed_grades": ["A", "B"],
+    "max_trades_per_day": 3, "allowed_grades": ["A", "B", "C"],
     "instruments": ["perp", "option_long", "option_spread"], "naked_short_options": False,
     "partials": [{"at": "tp1", "close_pct": 75}], "breakeven": "після TP1 або +1R, що раніше",
     "fees": {"perp_taker_pct": 0.05, "option_pct_of_underlying": 0.03, "option_cap_pct_of_premium": 12.5},
@@ -3986,11 +3986,15 @@ def req_pace():
 
 def rules_html(r):
     rp = r.get("risk_per_trade_pct") or {}
+    orp = r.get("option_risk_per_trade_pct") or {}
     fees = r.get("fees") or {}
     parts = r.get("partials") or []
     pr = r.get("pause_rule") or {}
     items = [
-        f'Ризик на угоду: A {trim(rp.get("A", 0), 2)}%, B {trim(rp.get("B", 0), 2)}%, максимум {trim(r.get("risk_per_trade_max_pct", 0), 2)}%.',
+        f'Ризик на угоду: A {trim(rp.get("A", 0), 2)}%, B {trim(rp.get("B", 0), 2)}%'
+        + (f', C {trim(rp.get("C"), 2)}%' if rp.get("C") else "")
+        + (f'; опціони A {trim(orp.get("A", 0), 2)}%, B {trim(orp.get("B", 0), 2)}%, C {trim(orp.get("C", 0), 2)}%' if orp else "")
+        + f'; максимум {trim(r.get("risk_per_trade_max_pct", 0), 2)}%.',
         f'Денний стоп: −{trim(r.get("daily_loss_stop_pct", 0), 2)}% капіталу → нових угод до наступного дня немає.',
         f'Сумарний відкритий ризик ≤ {trim(r.get("max_open_risk_pct", 0), 2)}%; плече ≤ {fnum(r.get("max_leverage"))}x, ліквідація далі за стоп.',
         f'Лише сетапи дня з оцінкою якості {" або ".join(str(x) for x in lst(r.get("allowed_grades")) if isinstance(x, str)) or "—"} (це не літера сетапу в плейбуку); щонайбільше {fnum(r.get("max_trades_per_day"))} угоди на день.',
@@ -4189,7 +4193,7 @@ def render_paper(C):
             + "</div>")
     rules = g(pf, "rules") or DEFAULT_RULES
     chg = [x for x in lst(g(pf, "rules_changes")) if isinstance(x, dict)]
-    cht = ("".join(f'<div class="cap">{dm(x.get("date"))}: {md_inline(x.get("text") or x.get("reason") or "")}</div>' for x in chg) if chg else "")
+    cht = ("".join(f'<div class="cap">{dm(x.get("date"))}: {md_inline(x.get("change") or x.get("text") or x.get("reason") or "")}</div>' for x in chg) if chg else "")
     halts = [x for x in lst(g(pf, "halts")) if isinstance(x, dict)]
     hl = ("".join(f'<div class="cap">⏸ пауза {dm(x.get("from"))}–{dm(x.get("to"))}: {md_inline(x.get("reason", ""))}</div>' for x in halts) if halts else "")
     ledger = ledger_html(g(pf, "ledger"), C) if pf else '<div class="empty">Угод поки немає.</div>'
@@ -4201,17 +4205,21 @@ def render_paper(C):
     r_lo, r_hi = (min(rp.values()), max(rp.values())) if isinstance(rp, dict) and rp else (0.5, 1.0)
     r_max = g(pf, "rules", "risk_per_trade_max_pct") or 2
     cap_r = eq_ * r_max / 100
-    ml = sorted(x["max_loss"] for x in opt_day if isnum(x.get("max_loss")))
+    # рахунок бере опціони лотом 0.01 BTC / 0.1 ETH: ризик лоту = max_loss × лот / contracts
+    lot = {"BTC": 0.01, "ETH": 0.1}
+    lot_loss = {id(x): x["max_loss"] * lot.get(x.get("asset"), x["contracts"]) / x["contracts"] for x in opt_day
+                if isnum(x.get("max_loss")) and isnum(x.get("contracts")) and x["contracts"] > 0}
+    ml = sorted(lot_loss.values())
     opt_rng = (f'{usd(ml[0])}–{usd(ml[-1])}' if len(ml) > 1 else usd(ml[0])) if ml else "$50–170"
     rule = (f'ризик на угоду {trim(r_lo, 1)}–{trim(r_hi, 1)}% ({usd(eq_ * r_lo / 100, 2)}–{usd(eq_ * r_hi / 100, 2)}), '
             f'максимум {trim(r_max, 1)}% ({usd(cap_r, 2)})')
     note = ('<div class="paper-note">Паперовий рахунок: навчальна симуляція на історичних свічках. '
-            f'Реальних угод і грошей немає. Правило: {rule}. Мінімальний опціонний контракт сьогодні ризикує {opt_rng}, '
-            'тому опціони (зокрема всі BTC-опціони) у капітал $500 не проходять і рахуються лише в R у '
+            f'Реальних угод і грошей немає. Правило: {rule}. Опціони рахунок бере лотом 0.01 BTC / 0.1 ETH; такий лот '
+            f'сьогоднішніх структур ризикує {opt_rng}. Що не влазить у ліміт, рахується лише в R у '
             '<a class="lnk" href="#m-compare">модельній доріжці методів</a>.</div>')
     if opt_day:
-        n_bad = sum(1 for x in opt_day if isnum(x.get("max_loss")) and x["max_loss"] > cap_r)
-        head += (f'<div class="cap optrow">Опціонних сетапів сьогодні {len(opt_day)}; ризик мінімального контракту більший '
+        n_bad = sum(1 for v in lot_loss.values() if v > cap_r)
+        head += (f'<div class="cap optrow">Опціонних сетапів сьогодні {len(opt_day)}; ризик найменшого лоту більший '
                  f'за максимум {trim(r_max, 1)}% у {n_bad} — вони в модельній доріжці. Їх результат — у '
                  '<a class="lnk" href="#m-compare">порівнянні методів</a>.</div>')
     if C.get("portfolio_invalid"):

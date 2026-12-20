@@ -223,6 +223,30 @@
        "minimum": 0
       }
      }
+    },
+    "option_risk_per_trade_pct": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "A": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      },
+      "B": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      },
+      "C": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 2
+      }
+     }
+    },
+    "watch_linear_as_limit": {
+     "type": "boolean"
     }
    }
   },

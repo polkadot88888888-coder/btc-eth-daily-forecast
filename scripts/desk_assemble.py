@@ -66,6 +66,9 @@ MAX_AGE_H = 20
 METHODS = ("savage", "doubletop", "s13", "claude")
 PREFIX = {"savage": "sav", "doubletop": "dt", "s13": "s13", "claude": "cl"}
 MIN_CONTRACT = {"BTC": 0.1, "ETH": 1.0}
+# Паперовий рахунок $500 рахує опціони найменшим лотом OKX/Bybit (0.01 BTC, 0.1 ETH); ціни лишаються Deribit.
+# Лот Deribit (0.1 BTC) дає збиток $50–200 на одну структуру — у рахунок $500 вона не влазить ніколи (20.12.2026).
+ACCOUNT_MIN_LOT = {"BTC": 0.01, "ETH": 0.1}
 GRADE_ORDER = {"A": 0, "B": 1, "C": 2, None: 3}
 LADDER_ROWS = 10
 EVENTS_PER_ROW = 8   # desk_day.v3.json: ladder_row.events_inside maxItems
@@ -878,7 +881,7 @@ def score_picks(d, weights, now):
     elig = [s for s in setups if s.get("status") in ("active", "watch") and isnum(s.get("pick_score"))
             and not poor_credit(s)
             and ((s.get("method") == "s13" and s13_fit(d, s.get("id")) == "ok")
-                 or (s.get("method") != "s13" and s.get("grade") in ("A", "B")))]
+                 or (s.get("method") != "s13" and s.get("grade") in ("A", "B", "C")))]
     elig.sort(key=lambda s: (-s["pick_score"], GRADE_ORDER.get(s.get("grade"), 3), s.get("type") != "linear"))
     old = {p.get("setup_id"): p.get("why_top") for p in d.get("picks") or [] if isinstance(p, dict)}
     why = d.pop("_why_top", None) or {}
@@ -894,8 +897,10 @@ def stats_weights():
 
 # ─────────────────────────────────────────────────────────────── паперовий рахунок
 def fresh_rules():
-    return {"risk_per_trade_pct": {"A": 1.0, "B": 0.5}, "risk_per_trade_max_pct": 2.0, "daily_loss_stop_pct": 3.0,
-            "max_open_risk_pct": 3.0, "max_leverage": 5, "max_trades_per_day": 2, "allowed_grades": ["A", "B"],
+    return {"risk_per_trade_pct": {"A": 1.0, "B": 0.5, "C": 0.25},
+            "option_risk_per_trade_pct": {"A": 1.5, "B": 1.0, "C": 0.5}, "risk_per_trade_max_pct": 2.0,
+            "daily_loss_stop_pct": 3.0, "max_open_risk_pct": 3.0, "max_leverage": 5, "max_trades_per_day": 3,
+            "allowed_grades": ["A", "B", "C"], "watch_linear_as_limit": True,
             "instruments": ["perp", "option_long", "option_spread", "option_multi"], "naked_short_options": False,
             "partials": [{"at": "tp1", "close_pct": 75}], "breakeven": "після TP1 стоп переходить у вхід + комісії",
             "fees": {"perp_taker_pct": 0.05, "option_pct_of_underlying": 0.03, "option_cap_pct_of_premium": 12.5},
@@ -1184,8 +1189,8 @@ def recompute(p, date, now):
 
 def realism(rs, eq, start, target, per_year, risk, date):
     n = len(rs)
-    note = ("Опціонні сетапи майже завжди завеликі для рахунку $500: мінімальний контракт Deribit (0.1 BTC, 1 ETH) "
-            "дає ризик понад 2%. Їх результат іде в модельну доріжку методу в R.")
+    note = ("Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред "
+            "і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R.")
     if n < 30 or not per_year:
         return {"verdict": "unrealistic",
                 "text": (f"×{target / start:,.0f} — це {math.log2(target / start):.1f} подвоєння. Закритих угод "
@@ -1306,7 +1311,10 @@ def run_plan(date, now, d):
         [s for s in d.get("setups") or [] if s.get("id") not in pick_rank]
     new, n = [], 0
     for s in order:
-        if s.get("status") != "active":
+        # watch-лінійний сетап іде в рахунок як лімітна заявка: входить, лише якщо ціна торкнеться зони до valid_until
+        watch_lim = (s.get("status") == "watch" and s.get("type") == "linear" and rules.get("watch_linear_as_limit")
+                     and isinstance(s.get("entry"), dict) and isnum(s.get("stop")))
+        if s.get("status") != "active" and not watch_lim:
             continue
         if s.get("id") in kept:
             s["paper_id"] = kept[s["id"]]["id"]
@@ -1318,9 +1326,9 @@ def run_plan(date, now, d):
         if n > 99:
             break
         grade = s.get("grade") if s.get("grade") in ("A", "B", "C") else "B"
-        risk_pct = min((rules["risk_per_trade_pct"] or {}).get(grade, 0.5) or 0.5, rules["risk_per_trade_max_pct"])
-        if grade == "C":
-            risk_pct = (rules["risk_per_trade_pct"] or {}).get("C") or 0.25
+        table = rules.get("option_risk_per_trade_pct") if s.get("type") != "linear" else None
+        table = table or rules["risk_per_trade_pct"] or {}
+        risk_pct = min(table.get(grade) or {"A": 1.0, "B": 0.5, "C": 0.25}[grade], rules["risk_per_trade_max_pct"])
         risk_usd = eq * risk_pct / 100
         dirn = direction(s)
         why_not = None
@@ -1360,12 +1368,12 @@ def run_plan(date, now, d):
         else:
             if not (isnum(s.get("max_loss")) and isnum(s.get("contracts"))):
                 continue
-            mn = MIN_CONTRACT[s["asset"]]
+            mn = ACCOUNT_MIN_LOT[s["asset"]]
             loss_min = s["max_loss"] * mn / s["contracts"]
             k = int(risk_usd // loss_min) if loss_min > 0 else 0
             inst = instrument_of(s)
             if not why_not and k < 1:
-                why_not = f"мінімальний контракт: ризик ${loss_min:.0f} > ${risk_usd:.2f}"
+                why_not = f"найменший лот: ризик ${loss_min:.0f} > ${risk_usd:.2f}"
             if not why_not and inst not in rules.get("instruments", []):
                 why_not = "інструмент поза правилами"
             qty = mn * (k if not why_not else 1)
