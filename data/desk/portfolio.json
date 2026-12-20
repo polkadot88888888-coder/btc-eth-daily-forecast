@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-20T05:02:31Z",
+ "updated": "2026-12-20T12:14:49Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 500.0,
   "peak": 500.0,
-  "open_risk_usd": 0,
+  "open_risk_usd": 3.75,
   "return_total_pct": 0.0,
   "multiple": 1.0,
   "max_drawdown_pct": 0.0,
@@ -94,7 +94,7 @@
   }
  ],
  "pace": {
-  "days_elapsed": 17,
+  "days_elapsed": 18,
   "actual_daily_pct": 0.0,
   "required": [
    {
@@ -140,7 +140,78 @@
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
- "open": [],
+ "open": [
+  {
+   "id": "PT-2026-12-20-1",
+   "opened": "2026-12-20",
+   "method": "doubletop",
+   "setup_id": "dt-t2-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "short",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47370,
+     "hi": 47560
+    },
+    "stop": 48100,
+    "targets": [
+     46500,
+     45600
+    ],
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 186.87,
+    "qty": 0.003937,
+    "leverage": 0.37,
+    "legs": [],
+    "valid_until": "2026-12-22T12:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-20-3",
+   "opened": "2026-12-20",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 3,
+   "asset": "BTC",
+   "side": "long",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 45400,
+     "hi": 45650
+    },
+    "stop": 44900,
+    "targets": [
+     46500,
+     47000
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.25,
+    "size_usd": 91.05,
+    "qty": 0.002,
+    "leverage": 0.18,
+    "legs": [],
+    "valid_until": "2026-12-20T19:00:00Z"
+   }
+  }
+ ],
  "ledger": [
   {
    "id": "PT-2026-12-02-1",
@@ -410,6 +481,59 @@
     ],
     "valid_until": "2026-12-17T19:00:00Z"
    }
+  },
+  {
+   "id": "PT-2026-12-20-2",
+   "opened": "2026-12-20",
+   "method": "doubletop",
+   "setup_id": "dt-o2-btc",
+   "pick_rank": 2,
+   "asset": "BTC",
+   "side": "short",
+   "status": "infeasible",
+   "fill": {
+    "price": 46477.58,
+    "at": "2026-12-20T12:14:46Z"
+   },
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": 0.28,
+   "note": "модельна доріжка: найменший лот: ризик $5 > $2.50",
+   "instrument": "option_spread",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "targets": [],
+    "risk_pct": 0.5,
+    "risk_usd": 4.92,
+    "size_usd": null,
+    "qty": 0.01,
+    "leverage": null,
+    "legs": [
+     {
+      "side": "buy",
+      "type": "put",
+      "strike": 46000,
+      "expiry": "8JAN27",
+      "qty": 0.01,
+      "price_usd": 2576.48,
+      "iv": 66.29,
+      "delta": -0.4443
+     },
+     {
+      "side": "sell",
+      "type": "put",
+      "strike": 45000,
+      "expiry": "8JAN27",
+      "qty": 0.01,
+      "price_usd": 2112.25,
+      "iv": 67.58,
+      "delta": -0.3884
+     }
+    ],
+    "valid_until": "2026-12-22T12:00:00Z"
+   }
   }
  ],
  "equity_curve": [
@@ -500,6 +624,11 @@
   },
   {
    "date": "2026-12-19",
+   "equity": 500.0,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-20",
    "equity": 500.0,
    "drawdown_pct": 0.0
   }

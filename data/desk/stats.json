@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-19T12:15:28Z",
+ "updated": "2026-12-20T12:14:49Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 218,
-  "brier": 0.2053,
-  "brier_30d": 0.2199,
+  "n": 221,
+  "brier": 0.2046,
+  "brier_30d": 0.2182,
   "coin": 0.25,
-  "skill_pct": 17.9,
+  "skill_pct": 18.2,
   "by_type": [
    {
     "type": "touch",
-    "n": 153,
-    "brier": 0.2187
+    "n": 155,
+    "brier": 0.2185
    },
    {
     "type": "close",
-    "n": 36,
-    "brier": 0.2076
+    "n": 37,
+    "brier": 0.2033
    },
    {
     "type": "other",
@@ -52,9 +52,9 @@
    },
    {
     "bin": "0.4-0.5",
-    "p_mean": 0.418,
-    "hit_rate": 0.5,
-    "n": 52
+    "p_mean": 0.419,
+    "hit_rate": 0.481,
+    "n": 54
    },
    {
     "bin": "0.5-0.6",
@@ -70,9 +70,9 @@
    },
    {
     "bin": "0.7-0.8",
-    "p_mean": 0.738,
-    "hit_rate": 0.708,
-    "n": 24
+    "p_mean": 0.74,
+    "hit_rate": 0.72,
+    "n": 25
    },
    {
     "bin": "0.8-0.9",
@@ -262,13 +262,13 @@
    },
    {
     "date": "2026-12-19",
-    "brier_roll30": 0.2199
+    "brier_roll30": 0.2182
    }
   ]
  },
  "methodologies": {
   "savage": {
-   "published": 0,
+   "published": 1,
    "triggered": 0,
    "closed": 0,
    "wins": 0,
@@ -319,8 +319,8 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 5,
-   "triggered": 3,
+   "published": 7,
+   "triggered": 4,
    "closed": 1,
    "wins": 1,
    "losses": 0,
@@ -422,10 +422,10 @@
    "fit_counts": {
     "ok": 0,
     "wait": 18,
-    "no": 86,
-    "no_data": 0
+    "no": 93,
+    "no_data": 1
    },
-   "evaluated_days": 13
+   "evaluated_days": 14
   },
   "claude": {
    "published": 2,
@@ -491,6 +491,15 @@
   },
   {
    "method": "doubletop",
+   "id": "T2",
+   "n": 0,
+   "win_rate": null,
+   "avg_r": null,
+   "last_seen": "2026-12-20",
+   "type": "linear"
+  },
+  {
+   "method": "doubletop",
    "id": "dt-07",
    "n": 0,
    "win_rate": null,
@@ -504,8 +513,17 @@
    "n": 1,
    "win_rate": null,
    "avg_r": 1.37,
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-20",
    "type": "options"
+  },
+  {
+   "method": "savage",
+   "id": "A",
+   "n": 0,
+   "win_rate": null,
+   "avg_r": null,
+   "last_seen": "2026-12-20",
+   "type": "linear"
   }
  ],
  "picks": {
@@ -553,7 +571,7 @@
   "doubletop": 1.0,
   "s13": 1.0,
   "claude": 1.0,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "rule": "вага = clamp(1 + очікування R за 60 днів, 0.5, 1.5); лише в неділю і при ≥20 закритих за 60 днів"
  },
  "lessons": []
