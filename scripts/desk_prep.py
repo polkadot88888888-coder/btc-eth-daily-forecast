@@ -177,7 +177,36 @@ def doubletop():
     print("expiry_choice_reason: назви, ЯКЕ правило серії спрацювало (напр. «правило новини: 3–5 днів після події», "
           "а не «від 30 днів»), і чому не сусідні серії.")
     flows_context()
+    gamma_squeeze()
     print("Картка «Структури курсу · сьогодні» на табло заповнюється сама з сетапів дня; окремо писати не треба.")
+
+
+def gamma_squeeze():
+    """Фільтр G (doubletop.md §4): страйки з найбільшим OI найближчої серії, відстань у σ і DTE + паливо 9b/9c.
+    Кандидат на гамма-сквіз — страйк із топ-5 OI на ≤1σ і DTE ≤ 7. Лише факти; висновок робить метод."""
+    fuel = s13_fuel()
+    for cur in ("BTC", "ETH"):
+        o = rj("data", f"options_{cur}.json") or {}
+        S, sig, dte = o.get("spot"), o.get("em_1sigma_usd"), o.get("dte")
+        if not (isinstance(S, (int, float)) and isinstance(sig, (int, float)) and sig > 0):
+            print(f"Гамма-сквіз {cur}: даних немає (options_{cur}.json) → фільтр G не рахуємо як виконаний")
+            continue
+        rows = [("кол", x) for x in o.get("top_calls") or []] + [("пут", x) for x in o.get("top_puts") or []]
+        near = []
+        for kind, x in rows:
+            K, oi = x.get("strike"), x.get("oi")
+            if not isinstance(K, (int, float)) or not isinstance(oi, (int, float)):
+                continue
+            z = (K - S) / sig
+            if abs(z) <= 1.5:
+                near.append((abs(z), kind, K, oi, z))
+        near.sort()
+        flag = isinstance(dte, (int, float)) and dte <= 7 and any(a <= 1 for a, *_ in near)
+        items = ", ".join(f"{kind} {K:g} (OI {oi:g}, {z:+.2f}σ, {100 * (K - S) / S:+.1f}%)" for _, kind, K, oi, z in near[:4])
+        print(f"Гамма-сквіз {cur} [{o.get('code', '?')}, DTE {num(dte, '{:.1f}')}, 1σ ±{sig:g}]: "
+              f"{items or 'великих страйків у межах 1,5σ немає'}{' · ⚠ кандидат' if flag else ''} · паливо {fuel}")
+    print("Фільтр G: кандидат → страйк = ціль/магніт, продана нога лише ЗА ним, після торкання чекати відкату; "
+          "окремою угодою не публікуємо (doubletop.md §4, фільтр G).")
 
 
 def s13():

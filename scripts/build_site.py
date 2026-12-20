@@ -733,7 +733,7 @@ FACTOR = {"round1000": "кругле 1000", "round500": "кругле 500", "put
           "swing1D": "свінг 1D"}
 STRUCT = {"buy_call": "купівля колла", "buy_put": "купівля путу", "vertical": "вертикальний спред",
           "diagonal": "діагональ", "straddle": "стредл", "condor_buy": "купівля кондора",
-          "hedge_put": "хедж путом", "covered_put": "покритий пут", "none": "немає"}
+          "hedge_put": "хедж путом", "range_hedge": "хедж-сендвіч", "covered_put": "покритий пут", "none": "немає"}
 REASON = {"tp1": "TP1", "tp2": "TP2", "tp3": "TP3", "stop": "стоп", "breakeven": "беззбиток",
           "time": "час", "invalidated": "інвалідація", "expiry": "експірація"}
 PT_STATUS = {"planned": "план", "open": "відкрита", "closed": "закрита", "cancelled": "скасована",
