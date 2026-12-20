@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-20T14:22:04Z",
+ "updated": "2026-12-20T19:56:43Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 500.0,
   "peak": 500.0,
-  "open_risk_usd": 3.75,
+  "open_risk_usd": 2.5,
   "return_total_pct": 0.0,
   "multiple": 1.0,
   "max_drawdown_pct": 0.0,
@@ -177,41 +177,6 @@
     "leverage": 0.37,
     "legs": [],
     "valid_until": "2026-12-22T12:00:00Z"
-   }
-  },
-  {
-   "id": "PT-2026-12-20-3",
-   "opened": "2026-12-20",
-   "method": "savage",
-   "setup_id": "sav-a-btc",
-   "pick_rank": 3,
-   "asset": "BTC",
-   "side": "long",
-   "status": "planned",
-   "fill": null,
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": null,
-   "note": null,
-   "instrument": "perp",
-   "plan": {
-    "entry": {
-     "lo": 45400,
-     "hi": 45650
-    },
-    "stop": 44900,
-    "targets": [
-     46500,
-     47000
-    ],
-    "risk_pct": 0.25,
-    "risk_usd": 1.25,
-    "size_usd": 91.05,
-    "qty": 0.002,
-    "leverage": 0.18,
-    "legs": [],
-    "valid_until": "2026-12-20T19:00:00Z"
    }
   }
  ],
@@ -536,6 +501,41 @@
      }
     ],
     "valid_until": "2026-12-22T12:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-20-3",
+   "opened": "2026-12-20",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 3,
+   "asset": "BTC",
+   "side": "long",
+   "status": "expired",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 45400,
+     "hi": 45650
+    },
+    "stop": 44900,
+    "targets": [
+     46500,
+     47000
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.25,
+    "size_usd": 91.05,
+    "qty": 0.002,
+    "leverage": 0.18,
+    "legs": [],
+    "valid_until": "2026-12-20T19:00:00Z"
    }
   }
  ],
