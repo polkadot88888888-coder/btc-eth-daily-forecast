@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-21T05:18:01Z",
+ "updated": "2026-12-21T17:49:58Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -63,16 +63,16 @@
   }
  ],
  "equity": {
-  "now": 500.0,
-  "peak": 500.0,
+  "now": 504.09,
+  "peak": 504.09,
   "open_risk_usd": 0,
-  "return_total_pct": 0.0,
-  "multiple": 1.0,
+  "return_total_pct": 0.82,
+  "multiple": 1.0082,
   "max_drawdown_pct": 0.0,
   "drawdown_now_pct": 0.0
  },
  "progress": {
-  "log_pct": 0.0,
+  "log_pct": 0.088,
   "next_milestone": 5000
  },
  "milestones": [
@@ -94,8 +94,8 @@
   }
  ],
  "pace": {
-  "days_elapsed": 18,
-  "actual_daily_pct": 0.0,
+  "days_elapsed": 19,
+  "actual_daily_pct": 0.0429,
   "required": [
    {
     "years": 1,
@@ -125,7 +125,7 @@
   ],
   "expectancy_r": 1.4,
   "trades_needed": 663,
-  "eta_years": 32.7
+  "eta_years": 34.5
  },
  "realism": {
   "verdict": "unrealistic",
@@ -636,6 +636,11 @@
   {
    "date": "2026-12-20",
    "equity": 500.0,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 504.09,
    "drawdown_pct": 0.0
   }
  ],
