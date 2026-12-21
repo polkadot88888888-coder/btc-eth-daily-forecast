@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-20T15:56:21Z",
+  "generated_at": "2026-12-21T20:01:28Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-19T21:30:00Z",
-      "to_utc": "2026-12-20T06:30:00Z",
+      "from_utc": "2026-12-20T21:30:00Z",
+      "to_utc": "2026-12-21T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-20T15:56:21Z",
+    "checked_at": "2026-12-21T20:01:28Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 0.73,
+        "value": 1.01,
         "unit": "%",
         "threshold": 1.5,
         "triggered": false,
-        "detail": "напрям ▼; мінімум ночі $46 130, максимум $47 312"
+        "detail": "напрям ▲; мінімум ночі $45 336, максимум $46 705"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 108,
+        "value": 111,
         "unit": "BTC",
         "threshold": 300,
         "triggered": false,
-        "detail": "лонги 3 / шорти 105 (Binance-перп, Coinalyze)"
+        "detail": "лонги 104 / шорти 7 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": -0.99,
+        "value": 1.53,
         "unit": "%",
         "threshold": 4.0,
         "triggered": false,
-        "detail": "OI 113.2 тис. BTC, Binance-перп"
+        "detail": "OI 113.9 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": 0.01,
+        "value": 0.005,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,7 +50,7 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": -2595,
+        "value": -2452,
         "unit": "BTC",
         "threshold": 4000,
         "triggered": false,
@@ -59,57 +59,45 @@
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 68.5,
+        "value": 69.5,
         "unit": "п.",
         "threshold": 45,
         "triggered": true,
-        "detail": "найбільша зміна за 4 год +1.7 п."
+        "detail": "найбільша зміна за 4 год -2.0 п."
       },
       {
         "key": "blocks",
         "label": "Блоки ≥200 BTC",
-        "value": 4,
+        "value": 1,
         "unit": "шт.",
         "threshold": 1,
         "triggered": true,
-        "detail": "продаж коллів 25DEC26 55k (за ініціатором угоди)"
+        "detail": "спред, ніг: 2"
       }
     ],
     "blocks": [
       {
-        "at": "2026-12-20T02:30:26Z",
-        "instrument": "BTC-25DEC26-55000-C",
+        "at": "2026-12-21T04:27:56Z",
+        "instrument": "BTC-26MAR27-64000-C",
         "side": "sell",
         "size_btc": 200.0,
-        "structure": "продаж коллів 25DEC26 55k (за ініціатором угоди)"
-      },
-      {
-        "at": "2026-12-20T02:28:43Z",
-        "instrument": "BTC-25DEC26-53000-C",
-        "side": "sell",
-        "size_btc": 200.0,
-        "structure": "продаж коллів 25DEC26 53k (за ініціатором угоди)"
-      },
-      {
-        "at": "2026-12-20T02:26:54Z",
-        "instrument": "BTC-25DEC26-54000-C",
-        "side": "sell",
-        "size_btc": 200.0,
-        "structure": "продаж коллів 25DEC26 54k (за ініціатором угоди)"
-      },
-      {
-        "at": "2026-12-20T02:26:49Z",
-        "instrument": "BTC-25DEC26-55000-C",
-        "side": "sell",
-        "size_btc": 200.0,
-        "structure": "продаж коллів 25DEC26 55k (за ініціатором угоди)"
+        "structure": "спред, ніг: 2"
       }
     ],
-    "signals": [],
+    "signals": [
+      {
+        "code": "9b",
+        "at": "2026-12-21T01:00:00Z",
+        "fuel": "short_squeeze",
+        "text": "Ціна й CVD униз, OI +1.5%: шорти набирають, є паливо для сквізу вгору.",
+        "check_due": "2026-12-22T01:00:00Z",
+        "result": null
+      }
+    ],
     "alarms_count": 2,
     "verdict": {
-      "futures": "Ліквідації спокійні. OI змінювався до -1.0% за 4 год. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL 68.5 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 4."
+      "futures": "Ліквідації спокійні. OI змінювався до +1.5% за 4 год. Є паливо для сквізу вгору (шорти набирають).",
+      "options": "DVOL 69.5 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 1."
     },
     "sources": [
       "coinalyze",
@@ -117,30 +105,26 @@
     ]
   },
   "skew_index": {
-    "value": -1,
-    "label": "шорти трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -0.84,
-        "price_chg_pct_4h": -0.29
+        "oi_chg_pct_4h": 1.29,
+        "price_chg_pct_4h": 0.48
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.01
+        "funding_pct": 0.005
       },
       "cvd": {
-        "score": -1,
-        "cvd_btc_4h": -1995.0
+        "score": 0,
+        "cvd_btc_4h": 793.0
       }
     },
-    "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
-    "prev": 0,
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "prev": -1,
     "history": [
-      {
-        "date": "2026-12-05",
-        "value": 2
-      },
       {
         "date": "2026-12-06",
         "value": 1
@@ -192,6 +176,10 @@
       {
         "date": "2026-12-20",
         "value": -1
+      },
+      {
+        "date": "2026-12-21",
+        "value": 0
       }
     ]
   },
