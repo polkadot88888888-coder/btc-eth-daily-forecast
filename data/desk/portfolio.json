@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-20T19:56:43Z",
+ "updated": "2026-12-21T05:18:01Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 500.0,
   "peak": 500.0,
-  "open_risk_usd": 2.5,
+  "open_risk_usd": 0,
   "return_total_pct": 0.0,
   "multiple": 1.0,
   "max_drawdown_pct": 0.0,
@@ -123,63 +123,24 @@
     "monthly_pct": 8.0
    }
   ],
-  "expectancy_r": null,
-  "trades_needed": null,
-  "eta_years": null
+  "expectancy_r": 1.4,
+  "trades_needed": 663,
+  "eta_years": 32.7
  },
  "realism": {
   "verdict": "unrealistic",
-  "text": "×10 000 — це 13.3 подвоєння. Закритих угод 0; навіть при ризику 2% і очікуванні +0.3R треба ≈1 540 угод (≈6 років щоденної торгівлі). Поки немає ≥30 закритих  оцінка — нереалістично.",
+  "text": "×10 000 — це 13.3 подвоєння. Закритих угод 1; навіть при ризику 2% і очікуванні +0.3R треба ≈1 540 угод (≈6 років щоденної торгівлі). Поки немає ≥30 закритих  оцінка — нереалістично.",
   "mc": {
    "runs": 0,
    "trades": 0,
    "p_ruin": null,
    "p_reach": [],
    "median_multiple": null,
-   "basis": "0 закритих угод, потрібно ≥ 30"
+   "basis": "1 закритих угод, потрібно ≥ 30"
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
- "open": [
-  {
-   "id": "PT-2026-12-20-1",
-   "opened": "2026-12-20",
-   "method": "doubletop",
-   "setup_id": "dt-t2-btc",
-   "pick_rank": 1,
-   "asset": "BTC",
-   "side": "short",
-   "status": "open",
-   "fill": {
-    "price": 47360.53,
-    "at": "2026-12-20T13:05:00Z"
-   },
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": null,
-   "note": null,
-   "instrument": "perp",
-   "plan": {
-    "entry": {
-     "lo": 47370,
-     "hi": 47560
-    },
-    "stop": 48100,
-    "targets": [
-     46500,
-     45600
-    ],
-    "risk_pct": 0.5,
-    "risk_usd": 2.5,
-    "size_usd": 186.87,
-    "qty": 0.003937,
-    "leverage": 0.37,
-    "legs": [],
-    "valid_until": "2026-12-22T12:00:00Z"
-   }
-  }
- ],
+ "open": [],
  "ledger": [
   {
    "id": "PT-2026-12-02-1",
@@ -536,6 +497,48 @@
     "leverage": 0.18,
     "legs": [],
     "valid_until": "2026-12-20T19:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-20-1",
+   "opened": "2026-12-20",
+   "method": "doubletop",
+   "setup_id": "dt-t2-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "short",
+   "status": "closed",
+   "fill": {
+    "price": 47360.53,
+    "at": "2026-12-20T13:05:00Z"
+   },
+   "exit": {
+    "price": 45600,
+    "at": "2026-12-21T02:55:00Z",
+    "reason": "tp2"
+   },
+   "r_multiple": 1.4,
+   "pnl_usd": 4.09,
+   "fees_usd": 0.18,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47370,
+     "hi": 47560
+    },
+    "stop": 48100,
+    "targets": [
+     46500,
+     45600
+    ],
+    "risk_pct": 0.5,
+    "risk_usd": 2.5,
+    "size_usd": 186.87,
+    "qty": 0.003937,
+    "leverage": 0.37,
+    "legs": [],
+    "valid_until": "2026-12-22T12:00:00Z"
    }
   }
  ],
