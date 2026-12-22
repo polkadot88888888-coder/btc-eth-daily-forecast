@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-21T20:01:28Z",
+  "generated_at": "2026-12-22T17:48:19Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-20T21:30:00Z",
-      "to_utc": "2026-12-21T06:30:00Z",
+      "from_utc": "2026-12-21T21:30:00Z",
+      "to_utc": "2026-12-22T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-21T20:01:28Z",
+    "checked_at": "2026-12-22T17:48:19Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 1.01,
+        "value": 1.79,
         "unit": "%",
         "threshold": 1.5,
-        "triggered": false,
-        "detail": "напрям ▲; мінімум ночі $45 336, максимум $46 705"
+        "triggered": true,
+        "detail": "напрям ▼; мінімум ночі $44 589, максимум $45 874"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 111,
+        "value": 259,
         "unit": "BTC",
         "threshold": 300,
         "triggered": false,
-        "detail": "лонги 104 / шорти 7 (Binance-перп, Coinalyze)"
+        "detail": "лонги 117 / шорти 142 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": 1.53,
+        "value": -1.41,
         "unit": "%",
         "threshold": 4.0,
         "triggered": false,
-        "detail": "OI 113.9 тис. BTC, Binance-перп"
+        "detail": "OI 115.3 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": 0.005,
+        "value": -0.0009,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,7 +50,7 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": -2452,
+        "value": 3066,
         "unit": "BTC",
         "threshold": 4000,
         "triggered": false,
@@ -59,16 +59,16 @@
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 69.5,
+        "value": 65.7,
         "unit": "п.",
         "threshold": 45,
         "triggered": true,
-        "detail": "найбільша зміна за 4 год -2.0 п."
+        "detail": "найбільша зміна за 4 год -0.9 п."
       },
       {
         "key": "blocks",
         "label": "Блоки ≥200 BTC",
-        "value": 1,
+        "value": 8,
         "unit": "шт.",
         "threshold": 1,
         "triggered": true,
@@ -77,27 +77,67 @@
     ],
     "blocks": [
       {
-        "at": "2026-12-21T04:27:56Z",
-        "instrument": "BTC-26MAR27-64000-C",
+        "at": "2026-12-22T00:59:23Z",
+        "instrument": "BTC-25DEC26-60000-P",
+        "side": "sell",
+        "size_btc": 676.0,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T03:03:19Z",
+        "instrument": "BTC-29JAN27-35000-P",
+        "side": "buy",
+        "size_btc": 500.0,
+        "structure": "календар/діагональ, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T00:57:47Z",
+        "instrument": "BTC-25DEC26-55000-P",
+        "side": "buy",
+        "size_btc": 476.8,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T01:46:31Z",
+        "instrument": "BTC-25DEC26-54000-P",
+        "side": "buy",
+        "size_btc": 368.2,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T01:46:53Z",
+        "instrument": "BTC-25DEC26-66000-P",
+        "side": "buy",
+        "size_btc": 338.5,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T01:47:45Z",
+        "instrument": "BTC-25DEC26-62000-P",
+        "side": "buy",
+        "size_btc": 221.5,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T01:47:25Z",
+        "instrument": "BTC-25DEC26-62000-P",
+        "side": "buy",
+        "size_btc": 221.5,
+        "structure": "спред, ніг: 2"
+      },
+      {
+        "at": "2026-12-22T03:47:12Z",
+        "instrument": "BTC-29JAN27-50000-C",
         "side": "sell",
         "size_btc": 200.0,
-        "structure": "спред, ніг: 2"
+        "structure": "календар/діагональ, ніг: 2"
       }
     ],
-    "signals": [
-      {
-        "code": "9b",
-        "at": "2026-12-21T01:00:00Z",
-        "fuel": "short_squeeze",
-        "text": "Ціна й CVD униз, OI +1.5%: шорти набирають, є паливо для сквізу вгору.",
-        "check_due": "2026-12-22T01:00:00Z",
-        "result": null
-      }
-    ],
-    "alarms_count": 2,
+    "signals": [],
+    "alarms_count": 3,
     "verdict": {
-      "futures": "Ліквідації спокійні. OI змінювався до +1.5% за 4 год. Є паливо для сквізу вгору (шорти набирають).",
-      "options": "DVOL 69.5 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 1."
+      "futures": "Ліквідації спокійні. OI змінювався до -1.4% за 4 год. Різкий рух ціни 1.8% за годину. Палива для сквізу за сигналами №9 немає.",
+      "options": "DVOL 65.7 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 8."
     },
     "sources": [
       "coinalyze",
@@ -105,30 +145,26 @@
     ]
   },
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": -1,
+    "label": "шорти трохи переповнені",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 1.29,
-        "price_chg_pct_4h": 0.48
+        "oi_chg_pct_4h": -1.01,
+        "price_chg_pct_4h": -1.38
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.005
+        "funding_pct": -0.0009
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": 793.0
+        "score": -1,
+        "cvd_btc_4h": -2175.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
-    "prev": -1,
+    "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
+    "prev": 0,
     "history": [
-      {
-        "date": "2026-12-06",
-        "value": 1
-      },
       {
         "date": "2026-12-08",
         "value": 0
@@ -180,6 +216,10 @@
       {
         "date": "2026-12-21",
         "value": 0
+      },
+      {
+        "date": "2026-12-22",
+        "value": -1
       }
     ]
   },

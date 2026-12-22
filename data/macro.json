@@ -1,46 +1,46 @@
 {
-  "fetched_at_utc": "2026-12-21 19:58:53Z",
-  "fetched_at_unix": 1797883133,
+  "fetched_at_utc": "2026-12-22 17:45:42Z",
+  "fetched_at_unix": 1797961542,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
     "SP500": {
       "name": "S&P 500 (индекс)",
-      "date": "2026-12-18",
-      "value": 7301.33,
-      "pct_change": 1.46
+      "date": "2026-12-21",
+      "value": 7349.16,
+      "pct_change": 0.66
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
-      "date": "2026-12-18",
-      "value": 24888.18,
-      "pct_change": 1.92
+      "date": "2026-12-21",
+      "value": 25017.28,
+      "pct_change": 0.52
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-12-18",
-      "value": 49574.63,
-      "pct_change": 1.23
+      "date": "2026-12-21",
+      "value": 49799.83,
+      "pct_change": 0.45
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-12-17",
-      "value": 4.99,
-      "change_bp": 9.0,
-      "pct_change": 1.84
+      "date": "2026-12-18",
+      "value": 4.98,
+      "change_bp": -1.0,
+      "pct_change": -0.2
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "value": 4.81,
-      "change_bp": 10.0,
-      "pct_change": 2.12
+      "change_bp": 0.0,
+      "pct_change": 0.0
     },
     "DTWEXBGS": {
       "name": "Индекс доллара (широкий)",
-      "date": "2026-12-11",
-      "value": 125.1602,
-      "pct_change": -0.03
+      "date": "2026-12-18",
+      "value": 125.8799,
+      "pct_change": 0.08
     },
     "DCOILWTICO": {
       "name": "Нефть WTI, $/барр",
@@ -56,9 +56,9 @@
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
-      "date": "2026-12-18",
-      "value": 17.39,
-      "pct_change": -14.67
+      "date": "2026-12-21",
+      "value": 17.0,
+      "pct_change": -2.24
     }
   },
   "errors": {}
