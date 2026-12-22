@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-21T17:49:58Z",
+ "updated": "2026-12-22T11:22:20Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -94,8 +94,8 @@
   }
  ],
  "pace": {
-  "days_elapsed": 19,
-  "actual_daily_pct": 0.0429,
+  "days_elapsed": 20,
+  "actual_daily_pct": 0.0407,
   "required": [
    {
     "years": 1,
@@ -125,7 +125,7 @@
   ],
   "expectancy_r": 1.4,
   "trades_needed": 663,
-  "eta_years": 34.5
+  "eta_years": 36.3
  },
  "realism": {
   "verdict": "unrealistic",
@@ -640,6 +640,11 @@
   },
   {
    "date": "2026-12-21",
+   "equity": 504.09,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-22",
    "equity": 504.09,
    "drawdown_pct": 0.0
   }
