@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-23T15:41:44Z",
+ "updated": "2026-12-23T21:14:28Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -63,16 +63,16 @@
   }
  ],
  "equity": {
-  "now": 504.09,
-  "peak": 504.09,
-  "open_risk_usd": 2.52,
-  "return_total_pct": 0.82,
-  "multiple": 1.0082,
+  "now": 505.16,
+  "peak": 505.16,
+  "open_risk_usd": 1.26,
+  "return_total_pct": 1.03,
+  "multiple": 1.0103,
   "max_drawdown_pct": 0.0,
   "drawdown_now_pct": 0.0
  },
  "progress": {
-  "log_pct": 0.088,
+  "log_pct": 0.111,
   "next_milestone": 5000
  },
  "milestones": [
@@ -95,7 +95,7 @@
  ],
  "pace": {
   "days_elapsed": 21,
-  "actual_daily_pct": 0.0388,
+  "actual_daily_pct": 0.0489,
   "required": [
    {
     "years": 1,
@@ -123,62 +123,24 @@
     "monthly_pct": 8.0
    }
   ],
-  "expectancy_r": 1.4,
-  "trades_needed": 663,
-  "eta_years": 38.1
+  "expectancy_r": 1.025,
+  "trades_needed": 904,
+  "eta_years": 26.0
  },
  "realism": {
   "verdict": "unrealistic",
-  "text": "×10 000 — це 13.3 подвоєння. Закритих угод 1; навіть при ризику 2% і очікуванні +0.3R треба ≈1 540 угод (≈6 років щоденної торгівлі). Поки немає ≥30 закритих  оцінка — нереалістично.",
+  "text": "×10 000 — це 13.3 подвоєння. Закритих угод 2; навіть при ризику 2% і очікуванні +0.3R треба ≈1 540 угод (≈6 років щоденної торгівлі). Поки немає ≥30 закритих  оцінка — нереалістично.",
   "mc": {
    "runs": 0,
    "trades": 0,
    "p_ruin": null,
    "p_reach": [],
    "median_multiple": null,
-   "basis": "1 закритих угод, потрібно ≥ 30"
+   "basis": "2 закритих угод, потрібно ≥ 30"
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
  "open": [
-  {
-   "id": "PT-2026-12-23-1",
-   "opened": "2026-12-23",
-   "method": "savage",
-   "setup_id": "sav-a-btc",
-   "pick_rank": 1,
-   "asset": "BTC",
-   "side": "long",
-   "status": "open",
-   "fill": {
-    "price": 46419.28,
-    "at": "2026-12-23T14:30:00Z"
-   },
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": null,
-   "note": null,
-   "instrument": "perp",
-   "plan": {
-    "entry": {
-     "lo": 46140,
-     "hi": 46410
-    },
-    "stop": 45800,
-    "targets": [
-     47330,
-     47416
-    ],
-    "risk_pct": 0.25,
-    "risk_usd": 1.26,
-    "size_usd": 122.77,
-    "qty": 0.002653,
-    "leverage": 0.24,
-    "legs": [],
-    "valid_until": "2026-12-23T19:00:00Z"
-   }
-  },
   {
    "id": "PT-2026-12-23-2",
    "opened": "2026-12-23",
@@ -614,6 +576,48 @@
     "legs": [],
     "valid_until": "2026-12-22T12:00:00Z"
    }
+  },
+  {
+   "id": "PT-2026-12-23-1",
+   "opened": "2026-12-23",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "closed",
+   "fill": {
+    "price": 46419.28,
+    "at": "2026-12-23T14:30:00Z"
+   },
+   "exit": {
+    "price": 46867.5,
+    "at": "2026-12-23T19:00:00Z",
+    "reason": "time"
+   },
+   "r_multiple": 0.65,
+   "pnl_usd": 1.07,
+   "fees_usd": 0.12,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 46140,
+     "hi": 46410
+    },
+    "stop": 45800,
+    "targets": [
+     47330,
+     47416
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 122.77,
+    "qty": 0.002653,
+    "leverage": 0.24,
+    "legs": [],
+    "valid_until": "2026-12-23T19:00:00Z"
+   }
   }
  ],
  "equity_curve": [
@@ -724,7 +728,7 @@
   },
   {
    "date": "2026-12-23",
-   "equity": 504.09,
+   "equity": 505.16,
    "drawdown_pct": 0.0
   }
  ],
