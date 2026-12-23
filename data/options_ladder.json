@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:15:30Z",
+  "generated_at": "2026-12-23T16:41:30Z",
   "source": "deribit public API",
   "max_days": 40,
   "events_source": "builtin",
@@ -7,32 +7,32 @@
   "note": "Навчальна аналітика, не фінпорада. em = spot × ATM IV × √(dte/365), 1σ.",
   "assets": {
     "BTC": {
-      "spot": 47209.66,
+      "spot": 46721.01,
       "expiries": [
         {
           "code": "24DEC26",
           "expiry_utc": "2026-12-24T08:00:00Z",
           "kind": "daily",
-          "dte": 0.78,
-          "forward": 47218.84,
-          "atm_iv": 63.2,
-          "em_usd": 1381,
-          "em_pct": 2.93,
+          "dte": 0.64,
+          "forward": 46737.44,
+          "atm_iv": 50.3,
+          "em_usd": 983,
+          "em_pct": 2.1,
           "range_1s": [
-            45829,
-            48591
+            45738,
+            47704
           ],
           "max_pain": 46000.0,
-          "max_pain_sigma": -0.88,
+          "max_pain_sigma": -0.73,
           "pc_ratio": 0.74,
-          "call_oi": 1110.2,
-          "put_oi": 817.1,
+          "call_oi": 1220.1,
+          "put_oi": 898.5,
           "oi_share_pct": 0.4,
-          "oi_usd": 90987178,
+          "oi_usd": 98983132,
           "top_calls": [
             {
               "strike": 50000.0,
-              "oi": 210.9
+              "oi": 237.3
             },
             {
               "strike": 46000.0,
@@ -40,27 +40,26 @@
             },
             {
               "strike": 47500.0,
-              "oi": 140.3
+              "oi": 156.0
             }
           ],
           "top_puts": [
             {
               "strike": 43000.0,
-              "oi": 171.6
+              "oi": 170.9
             },
             {
               "strike": 41000.0,
-              "oi": 168.7
+              "oi": 168.1
             },
             {
               "strike": 45000.0,
-              "oi": 124.4
+              "oi": 125.1
             }
           ],
-          "atm_spread_pct": 8.8,
+          "atm_spread_pct": 12.7,
           "strikes_n": 19,
           "strikes": [
-            43500,
             44000,
             44500,
             45000,
@@ -72,9 +71,7 @@
             48000,
             48500,
             49000,
-            49500,
-            50000,
-            51000
+            49500
           ],
           "far": false,
           "events_inside": [],
@@ -85,22 +82,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 1.78,
-          "forward": 47230.14,
-          "atm_iv": 58.8,
-          "em_usd": 1938,
-          "em_pct": 4.1,
+          "dte": 1.64,
+          "forward": 46735.99,
+          "atm_iv": 51.9,
+          "em_usd": 1624,
+          "em_pct": 3.48,
           "range_1s": [
-            45272,
-            49148
+            45097,
+            48345
           ],
           "max_pain": 60000.0,
-          "max_pain_sigma": 6.6,
+          "max_pain_sigma": 8.18,
           "pc_ratio": 0.59,
-          "call_oi": 123123.7,
-          "put_oi": 72686.0,
+          "call_oi": 123142.5,
+          "put_oi": 72714.4,
           "oi_share_pct": 40.0,
-          "oi_usd": 9244109362,
+          "oi_usd": 9150632183,
           "top_calls": [
             {
               "strike": 80000.0,
@@ -118,18 +115,18 @@
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 7168.4
+              "oi": 7173.4
             },
             {
               "strike": 35000.0,
-              "oi": 7024.2
+              "oi": 7024.6
             },
             {
               "strike": 50000.0,
-              "oi": 4699.0
+              "oi": 4697.8
             }
           ],
-          "atm_spread_pct": 5.7,
+          "atm_spread_pct": 7.4,
           "strikes_n": 74,
           "strikes": [
             42000,
@@ -141,9 +138,7 @@
             48000,
             49000,
             50000,
-            51000,
-            52000,
-            53000
+            51000
           ],
           "far": false,
           "events_inside": [],
@@ -154,26 +149,26 @@
           "code": "26DEC26",
           "expiry_utc": "2026-12-26T08:00:00Z",
           "kind": "daily",
-          "dte": 2.78,
-          "forward": 47232.49,
-          "atm_iv": 55.2,
-          "em_usd": 2276,
-          "em_pct": 4.82,
+          "dte": 2.64,
+          "forward": 46750.23,
+          "atm_iv": 50.0,
+          "em_usd": 1987,
+          "em_pct": 4.25,
           "range_1s": [
-            44934,
-            49485
+            44734,
+            48708
           ],
           "max_pain": 46500.0,
-          "max_pain_sigma": -0.31,
-          "pc_ratio": 0.89,
-          "call_oi": 349.7,
-          "put_oi": 309.8,
+          "max_pain_sigma": -0.11,
+          "pc_ratio": 0.93,
+          "call_oi": 343.0,
+          "put_oi": 317.9,
           "oi_share_pct": 0.1,
-          "oi_usd": 31134771,
+          "oi_usd": 30877916,
           "top_calls": [
             {
               "strike": 49000.0,
-              "oi": 69.1
+              "oi": 84.2
             },
             {
               "strike": 48500.0,
@@ -181,7 +176,7 @@
             },
             {
               "strike": 51000.0,
-              "oi": 37.5
+              "oi": 37.6
             }
           ],
           "top_puts": [
@@ -191,14 +186,14 @@
             },
             {
               "strike": 45000.0,
-              "oi": 43.8
+              "oi": 43.7
             },
             {
               "strike": 46500.0,
               "oi": 37.2
             }
           ],
-          "atm_spread_pct": 4.9,
+          "atm_spread_pct": 7.3,
           "strikes_n": 22,
           "strikes": [
             41000,
@@ -219,9 +214,7 @@
             49500,
             50000,
             51000,
-            52000,
-            53000,
-            54000
+            52000
           ],
           "far": false,
           "events_inside": [],
@@ -232,33 +225,33 @@
           "code": "27DEC26",
           "expiry_utc": "2026-12-27T08:00:00Z",
           "kind": "daily",
-          "dte": 3.78,
-          "forward": 47234.69,
-          "atm_iv": 51.4,
-          "em_usd": 2467,
-          "em_pct": 5.23,
+          "dte": 3.64,
+          "forward": 46752.73,
+          "atm_iv": 46.8,
+          "em_usd": 2183,
+          "em_pct": 4.67,
           "range_1s": [
-            44742,
-            49677
+            44538,
+            48904
           ],
-          "max_pain": null,
-          "max_pain_sigma": null,
-          "pc_ratio": null,
-          "call_oi": 0,
+          "max_pain": 41000.0,
+          "max_pain_sigma": -2.62,
+          "pc_ratio": 0.0,
+          "call_oi": 0.5,
           "put_oi": 0,
           "oi_share_pct": 0.0,
-          "oi_usd": 0,
+          "oi_usd": 23361,
           "top_calls": [
             {
               "strike": 48000.0,
-              "oi": 0
+              "oi": 0.5
             },
             {
               "strike": 46500.0,
               "oi": 0
             },
             {
-              "strike": 43000.0,
+              "strike": 41000.0,
               "oi": 0
             }
           ],
@@ -276,9 +269,10 @@
               "oi": 0
             }
           ],
-          "atm_spread_pct": 3.5,
-          "strikes_n": 16,
+          "atm_spread_pct": 6.7,
+          "strikes_n": 17,
           "strikes": [
+            41000,
             42000,
             43000,
             44000,
@@ -305,51 +299,51 @@
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 8.78,
-          "forward": 47241.7,
-          "atm_iv": 61.0,
-          "em_usd": 4464,
-          "em_pct": 9.46,
+          "dte": 8.64,
+          "forward": 46760.95,
+          "atm_iv": 57.7,
+          "em_usd": 4146,
+          "em_pct": 8.87,
           "range_1s": [
-            42746,
-            51673
+            42575,
+            50867
           ],
           "max_pain": 46000.0,
-          "max_pain_sigma": -0.27,
-          "pc_ratio": 1.14,
-          "call_oi": 6137.4,
-          "put_oi": 6994.0,
+          "max_pain_sigma": -0.17,
+          "pc_ratio": 1.13,
+          "call_oi": 6126.7,
+          "put_oi": 6939.6,
           "oi_share_pct": 2.7,
-          "oi_usd": 619928929,
+          "oi_usd": 610470733,
           "top_calls": [
             {
               "strike": 50000.0,
-              "oi": 1274.3
+              "oi": 1275.5
             },
             {
               "strike": 53000.0,
-              "oi": 899.8
+              "oi": 899.7
             },
             {
               "strike": 49000.0,
-              "oi": 854.8
+              "oi": 854.9
             }
           ],
           "top_puts": [
             {
               "strike": 37000.0,
-              "oi": 1482.3
+              "oi": 1480.7
             },
             {
               "strike": 46000.0,
-              "oi": 1332.4
+              "oi": 1332.8
             },
             {
               "strike": 44000.0,
-              "oi": 887.4
+              "oi": 892.1
             }
           ],
-          "atm_spread_pct": 2.7,
+          "atm_spread_pct": 3.5,
           "strikes_n": 21,
           "strikes": [
             35000,
@@ -370,8 +364,7 @@
             51000,
             52000,
             53000,
-            55000,
-            60000
+            55000
           ],
           "far": false,
           "events_inside": [],
@@ -382,26 +375,26 @@
           "code": "8JAN27",
           "expiry_utc": "2027-01-08T08:00:00Z",
           "kind": "weekly",
-          "dte": 15.78,
-          "forward": 47262.83,
-          "atm_iv": 62.5,
-          "em_usd": 6135,
-          "em_pct": 13.0,
+          "dte": 15.64,
+          "forward": 46779.77,
+          "atm_iv": 60.0,
+          "em_usd": 5800,
+          "em_pct": 12.41,
           "range_1s": [
-            41074,
-            53345
+            40921,
+            52521
           ],
           "max_pain": 46000.0,
-          "max_pain_sigma": -0.2,
-          "pc_ratio": 0.5,
-          "call_oi": 2159.1,
-          "put_oi": 1079.9,
+          "max_pain_sigma": -0.12,
+          "pc_ratio": 0.54,
+          "call_oi": 2148.0,
+          "put_oi": 1170.0,
           "oi_share_pct": 0.7,
-          "oi_usd": 152912089,
+          "oi_usd": 155020311,
           "top_calls": [
             {
               "strike": 50000.0,
-              "oi": 821.2
+              "oi": 821.1
             },
             {
               "strike": 52000.0,
@@ -409,7 +402,7 @@
             },
             {
               "strike": 55000.0,
-              "oi": 259.9
+              "oi": 258.9
             }
           ],
           "top_puts": [
@@ -419,14 +412,14 @@
             },
             {
               "strike": 43000.0,
-              "oi": 158.5
+              "oi": 153.5
             },
             {
-              "strike": 44000.0,
-              "oi": 146.5
+              "strike": 40000.0,
+              "oi": 146.3
             }
           ],
-          "atm_spread_pct": 1.9,
+          "atm_spread_pct": 2.5,
           "strikes_n": 16,
           "strikes": [
             37000,
@@ -455,30 +448,30 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 36.78,
-          "forward": 47330.87,
-          "atm_iv": 63.1,
-          "em_usd": 9460,
-          "em_pct": 20.04,
+          "dte": 36.64,
+          "forward": 46846.81,
+          "atm_iv": 61.3,
+          "em_usd": 9068,
+          "em_pct": 19.41,
           "range_1s": [
-            37749,
-            56670
+            37653,
+            55789
           ],
           "max_pain": 52000.0,
-          "max_pain_sigma": 0.51,
+          "max_pain_sigma": 0.58,
           "pc_ratio": 0.83,
-          "call_oi": 44702.1,
-          "put_oi": 36897.2,
-          "oi_share_pct": 16.7,
-          "oi_usd": 3852275209,
+          "call_oi": 44664.3,
+          "put_oi": 36864.9,
+          "oi_share_pct": 16.6,
+          "oi_usd": 3809126568,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 4579.6
+              "oi": 4580.3
             },
             {
               "strike": 52000.0,
-              "oi": 2724.9
+              "oi": 2711.4
             },
             {
               "strike": 62000.0,
@@ -488,7 +481,7 @@
           "top_puts": [
             {
               "strike": 42000.0,
-              "oi": 4332.0
+              "oi": 4324.0
             },
             {
               "strike": 50000.0,
@@ -502,6 +495,7 @@
           "atm_spread_pct": 1.3,
           "strikes_n": 76,
           "strikes": [
+            30000,
             33000,
             35000,
             36000,
@@ -530,8 +524,7 @@
             60000,
             61000,
             62000,
-            63000,
-            64000
+            63000
           ],
           "far": false,
           "events_inside": [
@@ -567,22 +560,22 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 64.78,
-          "forward": 47422.71,
-          "atm_iv": 62.2,
-          "em_usd": 12374,
-          "em_pct": 26.21,
+          "dte": 64.64,
+          "forward": 46938.43,
+          "atm_iv": 60.7,
+          "em_usd": 11933,
+          "em_pct": 25.54,
           "range_1s": [
-            34836,
-            59584
+            34788,
+            58654
           ],
           "max_pain": 50000.0,
-          "max_pain_sigma": 0.23,
+          "max_pain_sigma": 0.27,
           "pc_ratio": 1.03,
-          "call_oi": 13741.2,
-          "put_oi": 14176.6,
+          "call_oi": 13788.9,
+          "put_oi": 14185.5,
           "oi_share_pct": 5.7,
-          "oi_usd": 1317989846,
+          "oi_usd": 1306992222,
           "top_calls": [
             {
               "strike": 60000.0,
@@ -614,6 +607,7 @@
           "atm_spread_pct": 1.0,
           "strikes_n": 50,
           "strikes": [
+            30000,
             34000,
             35000,
             36000,
@@ -642,8 +636,7 @@
             60000,
             61000,
             62000,
-            63000,
-            64000
+            63000
           ],
           "far": true,
           "events_inside": [
@@ -700,40 +693,40 @@
           "code": "26MAR27",
           "expiry_utc": "2027-03-26T08:00:00Z",
           "kind": "quarterly",
-          "dte": 92.78,
-          "forward": 47569.56,
-          "atm_iv": 62.3,
-          "em_usd": 14830,
-          "em_pct": 31.41,
+          "dte": 92.64,
+          "forward": 47082.38,
+          "atm_iv": 60.9,
+          "em_usd": 14325,
+          "em_pct": 30.66,
           "range_1s": [
-            32380,
-            62040
+            32396,
+            61046
           ],
           "max_pain": 55000.0,
-          "max_pain_sigma": 0.53,
-          "pc_ratio": 0.59,
-          "call_oi": 55737.0,
-          "put_oi": 32829.2,
-          "oi_share_pct": 18.1,
-          "oi_usd": 4181180189,
+          "max_pain_sigma": 0.58,
+          "pc_ratio": 0.58,
+          "call_oi": 56259.2,
+          "put_oi": 32908.1,
+          "oi_share_pct": 18.2,
+          "oi_usd": 4165986315,
           "top_calls": [
             {
               "strike": 60000.0,
-              "oi": 4067.0
-            },
-            {
-              "strike": 48000.0,
-              "oi": 2458.9
+              "oi": 4066.9
             },
             {
               "strike": 50000.0,
-              "oi": 2433.5
+              "oi": 2837.9
+            },
+            {
+              "strike": 48000.0,
+              "oi": 2463.7
             }
           ],
           "top_puts": [
             {
               "strike": 40000.0,
-              "oi": 4205.1
+              "oi": 4204.6
             },
             {
               "strike": 55000.0,
@@ -744,9 +737,10 @@
               "oi": 2625.9
             }
           ],
-          "atm_spread_pct": 1.0,
+          "atm_spread_pct": 0.8,
           "strikes_n": 66,
           "strikes": [
+            20000,
             25000,
             28000,
             30000,
@@ -775,8 +769,7 @@
             66000,
             68000,
             70000,
-            72000,
-            74000
+            72000
           ],
           "far": true,
           "events_inside": [
@@ -860,61 +853,59 @@
       ]
     },
     "ETH": {
-      "spot": 1519.65,
+      "spot": 1501.55,
       "expiries": [
         {
           "code": "24DEC26",
           "expiry_utc": "2026-12-24T08:00:00Z",
           "kind": "daily",
-          "dte": 0.78,
-          "forward": 1519.8,
-          "atm_iv": 71.3,
-          "em_usd": 50,
-          "em_pct": 3.3,
+          "dte": 0.64,
+          "forward": 1501.8,
+          "atm_iv": 53.5,
+          "em_usd": 34,
+          "em_pct": 2.24,
           "range_1s": [
-            1470,
-            1570
+            1468,
+            1535
           ],
           "max_pain": 1500.0,
-          "max_pain_sigma": -0.39,
+          "max_pain_sigma": -0.05,
           "pc_ratio": 0.6,
-          "call_oi": 11050.0,
-          "put_oi": 6611.0,
-          "oi_share_pct": 0.9,
-          "oi_usd": 26838539,
+          "call_oi": 11772.0,
+          "put_oi": 7099.0,
+          "oi_share_pct": 1.0,
+          "oi_usd": 28335750,
           "top_calls": [
             {
               "strike": 1600.0,
-              "oi": 1923.0
+              "oi": 2480.0
             },
             {
               "strike": 1520.0,
-              "oi": 1586.0
+              "oi": 1588.0
             },
             {
               "strike": 1540.0,
-              "oi": 1305.0
+              "oi": 1306.0
             }
           ],
           "top_puts": [
             {
-              "strike": 1440.0,
-              "oi": 2015.0
+              "strike": 1350.0,
+              "oi": 2115.0
             },
             {
-              "strike": 1350.0,
-              "oi": 2013.0
+              "strike": 1440.0,
+              "oi": 2016.0
             },
             {
               "strike": 1460.0,
-              "oi": 505.0
+              "oi": 504.0
             }
           ],
-          "atm_spread_pct": 7.6,
+          "atm_spread_pct": 11.3,
           "strikes_n": 23,
           "strikes": [
-            1380,
-            1400,
             1420,
             1440,
             1450,
@@ -926,11 +917,7 @@
             1550,
             1560,
             1580,
-            1600,
-            1620,
-            1640,
-            1650,
-            1660
+            1600
           ],
           "far": false,
           "events_inside": [],
@@ -941,22 +928,22 @@
           "code": "25DEC26",
           "expiry_utc": "2026-12-25T08:00:00Z",
           "kind": "quarterly",
-          "dte": 1.78,
-          "forward": 1520.28,
-          "atm_iv": 66.6,
-          "em_usd": 71,
-          "em_pct": 4.65,
+          "dte": 1.64,
+          "forward": 1502.28,
+          "atm_iv": 54.5,
+          "em_usd": 55,
+          "em_pct": 3.65,
           "range_1s": [
-            1449,
-            1590
+            1447,
+            1556
           ],
           "max_pain": 1770.0,
-          "max_pain_sigma": 3.54,
+          "max_pain_sigma": 4.9,
           "pc_ratio": 0.41,
-          "call_oi": 615096.0,
-          "put_oi": 253467.0,
+          "call_oi": 614966.0,
+          "put_oi": 253352.0,
           "oi_share_pct": 45.4,
-          "oi_usd": 1319911763,
+          "oi_usd": 1303822893,
           "top_calls": [
             {
               "strike": 3200.0,
@@ -974,21 +961,20 @@
           "top_puts": [
             {
               "strike": 1500.0,
-              "oi": 21935.0
+              "oi": 21936.0
             },
             {
               "strike": 1000.0,
-              "oi": 18606.0
+              "oi": 18622.0
             },
             {
               "strike": 1200.0,
-              "oi": 17495.0
+              "oi": 17559.0
             }
           ],
-          "atm_spread_pct": 5.4,
+          "atm_spread_pct": 10.3,
           "strikes_n": 65,
           "strikes": [
-            1330,
             1350,
             1370,
             1400,
@@ -1003,9 +989,7 @@
             1580,
             1600,
             1620,
-            1650,
-            1670,
-            1700
+            1650
           ],
           "far": false,
           "events_inside": [],
@@ -1016,26 +1000,26 @@
           "code": "26DEC26",
           "expiry_utc": "2026-12-26T08:00:00Z",
           "kind": "daily",
-          "dte": 2.78,
-          "forward": 1520.12,
-          "atm_iv": 61.4,
-          "em_usd": 81,
-          "em_pct": 5.36,
+          "dte": 2.64,
+          "forward": 1502.19,
+          "atm_iv": 53.0,
+          "em_usd": 68,
+          "em_pct": 4.51,
           "range_1s": [
-            1438,
-            1601
+            1434,
+            1569
           ],
           "max_pain": 1460.0,
-          "max_pain_sigma": -0.73,
-          "pc_ratio": 0.58,
-          "call_oi": 3153.0,
-          "put_oi": 1818.0,
+          "max_pain_sigma": -0.61,
+          "pc_ratio": 0.65,
+          "call_oi": 3163.0,
+          "put_oi": 2052.0,
           "oi_share_pct": 0.3,
-          "oi_usd": 7554180,
+          "oi_usd": 7830583,
           "top_calls": [
             {
               "strike": 1600.0,
-              "oi": 853.0
+              "oi": 854.0
             },
             {
               "strike": 1540.0,
@@ -1052,15 +1036,15 @@
               "oi": 550.0
             },
             {
-              "strike": 1460.0,
-              "oi": 237.0
+              "strike": 1400.0,
+              "oi": 288.0
             },
             {
-              "strike": 1420.0,
-              "oi": 156.0
+              "strike": 1460.0,
+              "oi": 239.0
             }
           ],
-          "atm_spread_pct": 5.8,
+          "atm_spread_pct": 8.4,
           "strikes_n": 23,
           "strikes": [
             1300,
@@ -1095,14 +1079,14 @@
           "code": "27DEC26",
           "expiry_utc": "2026-12-27T08:00:00Z",
           "kind": "daily",
-          "dte": 3.78,
-          "forward": 1520.16,
-          "atm_iv": 57.5,
-          "em_usd": 89,
-          "em_pct": 5.86,
+          "dte": 3.64,
+          "forward": 1502.15,
+          "atm_iv": 51.0,
+          "em_usd": 76,
+          "em_pct": 5.09,
           "range_1s": [
-            1431,
-            1609
+            1425,
+            1578
           ],
           "max_pain": null,
           "max_pain_sigma": null,
@@ -1131,18 +1115,20 @@
               "oi": 0
             },
             {
-              "strike": 1420.0,
+              "strike": 1380.0,
               "oi": 0
             },
             {
-              "strike": 1440.0,
+              "strike": 1420.0,
               "oi": 0
             }
           ],
-          "atm_spread_pct": 5.4,
-          "strikes_n": 16,
+          "atm_spread_pct": 4.9,
+          "strikes_n": 18,
           "strikes": [
             1300,
+            1350,
+            1380,
             1400,
             1420,
             1440,
@@ -1168,22 +1154,22 @@
           "code": "1JAN27",
           "expiry_utc": "2027-01-01T08:00:00Z",
           "kind": "weekly",
-          "dte": 8.78,
-          "forward": 1520.22,
-          "atm_iv": 66.1,
-          "em_usd": 156,
-          "em_pct": 10.25,
+          "dte": 8.64,
+          "forward": 1502.18,
+          "atm_iv": 63.0,
+          "em_usd": 146,
+          "em_pct": 9.7,
           "range_1s": [
-            1364,
-            1675
+            1356,
+            1647
           ],
           "max_pain": 1450.0,
-          "max_pain_sigma": -0.45,
-          "pc_ratio": 1.42,
-          "call_oi": 23689.0,
-          "put_oi": 33665.0,
+          "max_pain_sigma": -0.35,
+          "pc_ratio": 1.44,
+          "call_oi": 23741.0,
+          "put_oi": 34146.0,
           "oi_share_pct": 3.0,
-          "oi_usd": 87158006,
+          "oi_usd": 86920225,
           "top_calls": [
             {
               "strike": 2000.0,
@@ -1195,7 +1181,7 @@
             },
             {
               "strike": 1550.0,
-              "oi": 2351.0
+              "oi": 2350.0
             }
           ],
           "top_puts": [
@@ -1212,7 +1198,7 @@
               "oi": 4922.0
             }
           ],
-          "atm_spread_pct": 3.0,
+          "atm_spread_pct": 2.6,
           "strikes_n": 18,
           "strikes": [
             1150,
@@ -1241,26 +1227,26 @@
           "code": "8JAN27",
           "expiry_utc": "2027-01-08T08:00:00Z",
           "kind": "weekly",
-          "dte": 15.78,
-          "forward": 1520.25,
-          "atm_iv": 66.6,
-          "em_usd": 210,
-          "em_pct": 13.85,
+          "dte": 15.64,
+          "forward": 1502.43,
+          "atm_iv": 64.6,
+          "em_usd": 201,
+          "em_pct": 13.37,
           "range_1s": [
-            1309,
-            1730
+            1301,
+            1702
           ],
           "max_pain": 1500.0,
-          "max_pain_sigma": -0.09,
+          "max_pain_sigma": -0.01,
           "pc_ratio": 0.84,
-          "call_oi": 11355.0,
-          "put_oi": 9546.0,
+          "call_oi": 11374.0,
+          "put_oi": 9580.0,
           "oi_share_pct": 1.1,
-          "oi_usd": 31762205,
+          "oi_usd": 31463479,
           "top_calls": [
             {
               "strike": 1650.0,
-              "oi": 2023.0
+              "oi": 2041.0
             },
             {
               "strike": 1600.0,
@@ -1274,7 +1260,7 @@
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 1884.0
+              "oi": 1885.0
             },
             {
               "strike": 1350.0,
@@ -1285,7 +1271,7 @@
               "oi": 1444.0
             }
           ],
-          "atm_spread_pct": 1.8,
+          "atm_spread_pct": 2.3,
           "strikes_n": 15,
           "strikes": [
             1000,
@@ -1313,22 +1299,22 @@
           "code": "29JAN27",
           "expiry_utc": "2027-01-29T08:00:00Z",
           "kind": "monthly",
-          "dte": 36.78,
-          "forward": 1521.28,
-          "atm_iv": 67.1,
-          "em_usd": 324,
-          "em_pct": 21.29,
+          "dte": 36.64,
+          "forward": 1503.74,
+          "atm_iv": 66.2,
+          "em_usd": 315,
+          "em_pct": 20.96,
           "range_1s": [
-            1196,
-            1843
+            1187,
+            1816
           ],
           "max_pain": 1700.0,
-          "max_pain_sigma": 0.56,
-          "pc_ratio": 1.11,
-          "call_oi": 156116.0,
-          "put_oi": 172530.0,
+          "max_pain_sigma": 0.63,
+          "pc_ratio": 1.1,
+          "call_oi": 156111.0,
+          "put_oi": 172459.0,
           "oi_share_pct": 17.2,
-          "oi_usd": 499426894,
+          "oi_usd": 493364284,
           "top_calls": [
             {
               "strike": 1750.0,
@@ -1346,11 +1332,11 @@
           "top_puts": [
             {
               "strike": 1400.0,
-              "oi": 26791.0
+              "oi": 26796.0
             },
             {
               "strike": 1000.0,
-              "oi": 16384.0
+              "oi": 16385.0
             },
             {
               "strike": 1100.0,
@@ -1425,22 +1411,22 @@
           "code": "26FEB27",
           "expiry_utc": "2027-02-26T08:00:00Z",
           "kind": "monthly",
-          "dte": 64.78,
-          "forward": 1525.19,
-          "atm_iv": 66.5,
-          "em_usd": 426,
-          "em_pct": 28.01,
+          "dte": 64.64,
+          "forward": 1507.49,
+          "atm_iv": 65.9,
+          "em_usd": 416,
+          "em_pct": 27.72,
           "range_1s": [
-            1094,
-            1945
+            1085,
+            1918
           ],
           "max_pain": 1550.0,
-          "max_pain_sigma": 0.07,
+          "max_pain_sigma": 0.12,
           "pc_ratio": 0.73,
-          "call_oi": 27785.0,
-          "put_oi": 20322.0,
+          "call_oi": 27790.0,
+          "put_oi": 20420.0,
           "oi_share_pct": 2.5,
-          "oi_usd": 73105803,
+          "oi_usd": 72389726,
           "top_calls": [
             {
               "strike": 1750.0,
@@ -1469,7 +1455,7 @@
               "oi": 1987.0
             }
           ],
-          "atm_spread_pct": 1.3,
+          "atm_spread_pct": 1.1,
           "strikes_n": 29,
           "strikes": [
             600,
@@ -1554,22 +1540,22 @@
           "code": "26MAR27",
           "expiry_utc": "2027-03-26T08:00:00Z",
           "kind": "quarterly",
-          "dte": 92.78,
-          "forward": 1529.38,
-          "atm_iv": 66.7,
-          "em_usd": 511,
-          "em_pct": 33.63,
+          "dte": 92.64,
+          "forward": 1511.96,
+          "atm_iv": 66.1,
+          "em_usd": 500,
+          "em_pct": 33.28,
           "range_1s": [
-            1009,
-            2031
+            1002,
+            2001
           ],
           "max_pain": 1900.0,
-          "max_pain_sigma": 0.74,
+          "max_pain_sigma": 0.8,
           "pc_ratio": 0.44,
-          "call_oi": 199639.0,
-          "put_oi": 87662.0,
+          "call_oi": 199654.0,
+          "put_oi": 87657.0,
           "oi_share_pct": 15.0,
-          "oi_usd": 436596965,
+          "oi_usd": 431411832,
           "top_calls": [
             {
               "strike": 2400.0,

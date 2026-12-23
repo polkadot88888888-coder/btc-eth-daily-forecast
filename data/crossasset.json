@@ -2,9 +2,9 @@
   "tiles": [
     {
       "label": "Золото XAU",
-      "val": "$3,599",
-      "pct": "+0.00%",
-      "up": true
+      "val": "$3,590",
+      "pct": "-0.24%",
+      "up": false
     },
     {
       "label": "EUR/USD",
@@ -57,11 +57,11 @@
     {
       "asset": "VIX (страх)",
       "kind": "волатильность акций",
-      "corr": -0.4,
-      "beta": -0.19,
-      "move": -2.24,
-      "dir": "up",
-      "word": "тянет BTC вверх",
+      "corr": -0.36,
+      "beta": -0.17,
+      "move": 2.06,
+      "dir": "down",
+      "word": "давит BTC вниз",
       "days": 20,
       "stale": false
     },
@@ -69,13 +69,13 @@
       "asset": "Золото",
       "kind": "защитный актив",
       "corr": -0.38,
-      "beta": -1.24,
-      "move": 0.22,
-      "dir": "down",
-      "word": "давит BTC вниз",
+      "beta": -1.25,
+      "move": -0.03,
+      "dir": "flat",
+      "word": "связь слабая — явного сигнала нет",
       "days": 20,
       "stale": false
     }
   ],
-  "updated": 1798031724
+  "updated": 1798044085
 }
