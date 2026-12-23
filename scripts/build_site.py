@@ -2075,14 +2075,14 @@ def render_directions(dd, C):
 
 # ============================================================ 0. Навігація, шапка, банери
 
-NAV = [("today", "Сьогодні"), ("levels", "Рівні"), ("setups", "Сетапи"), ("methods", "Методи"), ("options", "Опціони"),
-       ("night", "Ніч"), ("cme", "CME"), ("pm", "Polymarket"), ("forecasts", "Прогнози"),
-       ("stats", "Статистика"), ("paper", "Паперовий рахунок"), ("bg", "Фон")]
-NAV_SUB = {"options": [("ladder", "Драбина експірацій"), ("walls", "Стіни й max pain")],
-           "methods": [("m-savage", "Savage"), ("m-doubletop", "DOUBLETOP"), ("m-s13", "S13"), ("m-claude", "Claude"),
-                       ("m-compare", "Порівняння")]}
-TABBAR = ["today", "levels", "setups", "options", "methods"]
-NAV_SHORT = {"paper": "Рахунок", "pm": "Polymkt", "stats": "Статист."}   # вузька іконкова смуга 768–1099 px
+# Табло v4: один розділ = один екран. Групи — у меню й нижній панелі, розділи групи — перемикачем угорі екрана.
+GROUPS = [("today", "Сьогодні", ["today"]), ("setups", "Сетапи", ["setups", "methods"]), ("levels", "Рівні", ["levels", "cme"]),
+          ("options", "Опціони", ["options"]), ("score", "Точність", ["forecasts", "stats", "paper"]),
+          ("market", "Ринок", ["oi", "night", "pm", "bg"])]
+SEC_NAME = {"today": "Сьогодні", "setups": "Сетапи дня", "methods": "Чотири методи", "levels": "Рівні й графік", "cme": "Геп CME",
+            "options": "Опціони", "forecasts": "Прогнози", "stats": "Статистика", "paper": "Рахунок $500",
+            "oi": "OI і фандинг", "night": "Ніч", "pm": "Polymarket", "bg": "Фон"}
+GROUP_OF = {x: k for k, _, xs in GROUPS for x in xs}
 _IC = {
     "today": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
     "setups": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
@@ -2093,6 +2093,8 @@ _IC = {
     "pm": '<circle cx="12" cy="11" r="7"/><path d="M8 21h8M12 18v3"/>',
     "levels": '<path d="M4 7h16M4 12h10M4 17h13"/>',
     "forecasts": '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "score": '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "market": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
     "stats": '<path d="M5 20V11M12 20V5M19 20v-7"/>',
     "paper": '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2.5M3 10h18"/>',
     "bg": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
@@ -2133,24 +2135,20 @@ def night_alarms(nm):
 
 
 def nav_counts(C):
-    nm = C["blk"].get("night_monitor")
-    a = night_alarms(nm) or 0
-    opens = lst(g(C, "day", "forecasts", "open")) or C["opens"]
-    return {"setups": (str(len(C["setups"])), "") if C["setups"] else ("", ""),
-            "methods": ("4", ""), "night": (f"⚠{a}", "wn") if a else ("", ""),
-            "forecasts": (str(len(opens)), "") if opens else ("", "")}
+    a = night_alarms(C["blk"].get("night_monitor")) or 0
+    n = len([x for x in C["setups"] if x.get("status") in ("active", "watch")])
+    return {"setups": (str(n), "") if n else ("", ""), "market": (f"⚠{a}", "wn") if a else ("", "")}
 
 
 def nav_items(C, cls="", subs=True):
     cnt = nav_counts(C)
     out = ""
-    for k, v in NAV:
+    for k, v, xs in GROUPS:
         n, ncls = cnt.get(k, ("", ""))
         sub = ""
-        if subs and k in NAV_SUB:
-            sub = '<ul class="subs">' + "".join(f'<li><a href="#{a}">{esc(b)}</a></li>' for a, b in NAV_SUB[k]) + "</ul>"
-        out += (f'<li data-sec="{k}"><a href="#{k}" class="{cls}">{icon(k)}<span class="nl">{esc(v)}</span>'
-                + (f'<span class="ns">{esc(NAV_SHORT[k])}</span>' if k in NAV_SHORT else "")
+        if subs and len(xs) > 1:
+            sub = '<ul class="subs">' + "".join(f'<li><a href="#{x}" data-s="{x}">{esc(SEC_NAME[x])}</a></li>' for x in xs) + "</ul>"
+        out += (f'<li data-g="{k}"><a href="#{xs[0]}" class="{cls}">{icon(k)}<span class="nl">{esc(v)}</span>'
                 + (f'<span class="nc mono {ncls}">{esc(n)}</span>' if n else "") + f'</a>{sub}</li>')
     return out
 
@@ -2158,23 +2156,24 @@ def nav_items(C, cls="", subs=True):
 def render_nav(C):
     cls, label, why = C["fresh"]
     sample = '<span class="samplepill">приклад</span>' if C["sample"] else ""
-    legend = "".join(f'<span class="lg"><i style="background:{MCOL[m]}"></i>{MNAME[m]}</span>' for m in METHODS)
     side = (f'<nav class="side" aria-label="Розділи"><div class="sh0"><div class="st0">Табло · {dm(C["date"])}{sample}</div>'
-            f'<div class="fresh {cls}" title="{esc(why)}"><i></i>дані {esc(label)}</div></div>'
+            f'<div class="fresh {cls}" title="{esc(why)}"><i></i>аналіз {esc(label)}</div></div>'
             f'<ul class="navl">{nav_items(C)}</ul>'
-            f'<div class="sfoot"><div class="lgs">{legend}</div><div class="disc0">навчальна аналітика, не фінпорада</div></div></nav>')
+            '<div class="sfoot"><div class="disc0">навчальна аналітика, не фінпорада</div></div></nav>')
     cnt = nav_counts(C)
     tb = ""
-    for k in TABBAR:
-        n = cnt.get(k, ("", ""))[0]
-        tb += (f'<a href="#{k}" data-sec="{k}">{icon(k, 20)}<span>{esc(dict(NAV)[k])}</span>'
-               + (f'<b class="mono">{esc(n)}</b>' if n and k == "setups" else "") + "</a>")
-    tb += f'<a href="#navlist" class="tbmore" data-pop="navmore">{icon("more", 20)}<span>Ще</span></a>'
-    tabbar = f'<nav class="tabbar" aria-label="Розділи (телефон)">{tb}</nav>'
-    pop = (f'<div id="navmore" popover class="navpop"><div class="nph">Усі розділи'
-           '<button class="npx" type="button" popovertarget="navmore" popovertargetaction="hide" aria-label="Закрити меню">×</button></div>'
-           f'<ul class="navl big">{nav_items(C, subs=True)}</ul></div>')
-    return side + tabbar + pop
+    for k, v, xs in GROUPS:
+        n, ncls = cnt.get(k, ("", ""))
+        tb += (f'<a href="#{xs[0]}" data-g="{k}">{icon(k, 20)}<span>{esc(v)}</span>'
+               + (f'<b class="mono {ncls}">{esc(n.replace("⚠", ""))}</b>' if n else "") + "</a>")
+    return side + f'<nav class="tabbar" aria-label="Розділи (телефон)">{tb}</nav>'
+
+
+def render_seg(C):
+    """Перемикач розділів усередині групи (Точність: Прогнози · Статистика · Рахунок)."""
+    return "".join(f'<nav class="seg" data-g="{k}" aria-label="{esc(v)}">'
+                   + "".join(f'<a href="#{x}" data-s="{x}">{esc(SEC_NAME[x])}</a>' for x in xs) + "</nav>"
+                   for k, v, xs in GROUPS if len(xs) > 1)
 
 
 def render_mtop(C):
@@ -2191,8 +2190,8 @@ def render_banners(C):
                 'Це превʼю верстки на вигаданих числах (<code>data/desk/_sample</code>), а не реальний ринок.</span></div>')
     cls = C["fresh"][0]
     if cls == "old":
-        out += (f'<div class="banner old"><b>Табло застаріло.</b> Дані за {dm(g(C, "day", "date"))}: '
-                'сьогоднішній збір не відбувся або не пройшов перевірку.</div>')
+        out += (f'<div class="banner old"><b>Текст аналізу старий</b>, за {dm(g(C, "day", "date"))}: '
+                'новий ранковий аналіз не прийшов. Ціни, OI і фандинг нижче — свіжі.</div>')
     if not C["day"]:
         out += ('<div class="banner pend"><i class="pdot"></i><div><b>Табло чекає першого ранкового запуску v3.</b> '
                 'Сетапи дня, вердикт, методи і паперовий рахунок заповняться після нього '
@@ -2202,75 +2201,196 @@ def render_banners(C):
 
 
 def render_navlist(C):
-    """Запасний список розділів унизу сторінки (телефон без підтримки popover)."""
-    return f'<nav id="navlist" class="navlist" aria-label="Усі розділи"><div class="h">Усі розділи</div><ul class="navl big">{nav_items(C, subs=False)}</ul></nav>'
+    return ""   # v4: запасний список не потрібен, усі групи є в нижній панелі
 
 
 # ============================================================ 1. Сьогодні
 
-def coin_sm(sym, name, p, vals):
-    price = g(p, "price")
-    chg = g(p, "chg")
+def levels_now(sym, C, n=4):
+    """Рівні, розкладені відносно ЖИВОЇ ціни: свіжіше джерело (скрипт або ранковий файл). Пробитий опір стає підтримкою.
+    Повертає (підтримки, опори, час джерела) — по n найближчих, від ціни назовні."""
+    px = g(C, "prices", sym, "price")
+    ta, day = C.get("ta") or {}, C["day"]
+    t1, t2 = parse_ts(ta.get("generated_at")), parse_ts(g(day, "generated_at"))
+    a, b = g(ta, "assets", sym, "suggest"), g(day, "levels", sym.lower())
+    src, at = (a, t1) if t1 and (not t2 or t1 > t2) and isinstance(a, dict) else (b, t2)
+    if not isnum(px) or not isinstance(src, dict):
+        return [], [], None
+    al = [x for x in lst(src.get("support")) + lst(src.get("resistance")) if isinstance(x, dict) and isnum(x.get("price"))]
+    return (sorted([x for x in al if x["price"] < px], key=lambda x: -x["price"])[:n],
+            sorted([x for x in al if x["price"] >= px], key=lambda x: x["price"])[:n], at)
+
+
+def near_levels(sym, C):
+    """Найближчі до ціни підтримка й опір: спершу сильні (2+ крапки), рівень ближче 0,3% нічого не каже."""
+    px = g(C, "prices", sym, "price")
+    sup, res, _ = levels_now(sym, C, 9)
+    def pick(xs):
+        xs = [x for x in xs if abs(x["price"] / px - 1) >= .003]
+        strong = [x for x in xs if (x.get("strength") or 0) >= 2]
+        return (strong or xs)[0]["price"] if xs else None
+    return pick(sup), pick(res)
+
+
+def coin_card(sym, name, C):
+    p, vals = g(C, "prices", sym) or {}, C["candles"][sym]
+    px, chg = p.get("price"), p.get("chg")
     up = (chg or 0) >= 0
-    ch = ""
-    if isnum(chg):
-        ch = f'<span class="chg {"up" if up else "down"}">{"▲" if up else "▼"}{abs(chg):.1f}%</span>'
-    return (f'<div class="coin sm {sym.lower()}"><div class="nm">{name}</div>'
-            f'<div class="prl"><span class="pr">{usd(price)}</span>{ch}</div>{spark(vals[-168:], up)}</div>')
+    ch = f'<span class="chg {"up" if up else "down"}">{"▲" if up else "▼"}{abs(chg):.1f}%</span>' if isnum(chg) else ""
+    lo, hi = near_levels(sym, C)
+    ruler = ""
+    if isnum(lo) and isnum(hi) and isnum(px):
+        pos = max(3, min(97, (px - lo) / (hi - lo) * 100))
+        ruler = (f'<div class="rul" role="img" aria-label="підтримка {usd(lo)}, ціна {usd(px)}, опір {usd(hi)}"><div class="rtr"><i style="left:{pos:.0f}%"></i></div>'
+                 f'<div class="rlb"><span class="up"><b class="mono">{usd(lo)}</b> підтримка, {abs(lo / px - 1) * 100:.1f}% нижче</span>'
+                 f'<span class="down"><b class="mono">{usd(hi)}</b> опір, {(hi / px - 1) * 100:.1f}% вище</span></div></div>')
+    return (f'<a class="coin {sym.lower()}" href="#levels"><div class="nm">{name}</div>'
+            f'<div class="prl"><span class="pr">{usd(px)}</span>{ch}<span class="spw">{spark(vals[-168:], up)}</span></div>{ruler}</a>')
 
 
-def coin_line(C):
-    out = []
-    for sym in ("BTC", "ETH"):
-        p = g(C, "prices", sym) or {}
-        chg = p.get("chg")
-        ch = (f' <span class="chg {"up" if chg >= 0 else "down"}">{"▲" if chg >= 0 else "▼"}{abs(chg):.1f}%</span>'
-              if isnum(chg) else "")
-        out.append(f'<span class="cl1 {sym.lower()}"><b>{sym}</b> <span class="mono">{usd(p.get("price"))}</span>{ch}</span>')
-    return '<div class="pxline">' + '<span class="sep">·</span>'.join(out) + "</div>"
 
 
-MOOD = {"up": ("▲", "ціна: росте", "up"), "down": ("▼", "ціна: під тиском", "down"), "flat": ("◆", "ціна: боком", "mut")}
+
+MOOD = {"up": ("▲", "ціна росте", "up"), "down": ("▼", "ціна під тиском", "down"), "flat": ("◆", "ціна стоїть", "mut")}
 
 
 def render_verdict(C):
     day, card_ = C["day"], C["card"]
     s = g(day, "summary") or {}
-    src_note = ""
-    if not s and card_ and not C["sample"]:
-        d0 = card_.get("dir") if card_.get("dir") in ("up", "down", "flat") else "flat"
-        s = {"dir": d0, "headline": "Вердикт дня одним реченням з'явиться після ранкового запуску; поки що показуємо напрям з останнього звіту.",
-             "tldr": []}
-        src_note = f'<div class="cap">напрям з архівного звіту {dm(C["report_date"])}</div>'
-    if not s.get("headline") and not s.get("mood"):
-        return f'<div class="verdict mfl"><div class="kick">Вердикт дня</div>{pending("вердикт дня одним реченням")}</div>'
+    if not s.get("headline"):
+        return f'<div class="verdict mfl"><div class="kick">Головне</div>{pending("головна думка дня одним реченням")}</div>'
     d = s.get("dir", "flat")
-    cls = {"up": "mup", "down": "mdn"}.get(d, "mfl")
     ar, word, bcls = MOOD.get(d, MOOD["flat"])
-    mood = f'<span class="vmood">{esc(s.get("mood"))}</span>' if s.get("mood") else ""
-    skew = C["blk"].get("skew_index")
-    gauge = ""
-    if isinstance(skew, dict) and isnum(skew.get("value")):
-        v = skew["value"]
-        prev = skew.get("prev")
-        delta = f' <span class="prevv">· учора {fnum(prev, 0, sign=True)}</span>' if isnum(prev) else ""
-        gauge = (f'<div class="gwrap"><div class="gk">Перекіс позицій <b class="mono">{fnum(v, 0, sign=True)}</b> · '
-                 f'{esc(skew.get("label", ""))}{delta}</div>{gauge_svg(v)}</div>')
-    elif day:
-        gauge = '<div class="cap">Даних немає: індекс перекосу (нічний монітор).</div>'
     tl = [t for t in lst(s.get("tldr")) if str(t).strip()]
-    tldr = ""
-    if tl:
-        items = "".join(f"<li>{md_inline(t)}</li>" for t in tl)
-        tldr = (f'<ul class="tldr2 dk">{items}</ul>'
-                f'<details class="more ph tl"><summary>детальніше</summary><ul class="tldr2">{items}</ul></details>')
-    return (f'<div class="verdict {cls}"><div class="kick">Вердикт дня'
-            f'<span class="vb {bcls}" title="бейдж описує рух ціни, а не пораду">{ar} {word}</span></div>'
-            f'<div class="vh">{md_inline(s.get("headline") or "")}</div>{mood}{src_note}{gauge}{tldr}</div>')
+    ul = "".join(f"<li>{md_inline(t)}</li>" for t in tl)
+    more = (f'<ul class="tldr2 dk">{ul}</ul><details class="more ph"><summary>детальніше</summary><ul class="tldr2">{"".join(f"<li>{md_inline(t)}</li>" for t in tl)}</ul></details>'
+            if tl else "")
+    when = parse_ts(g(day, "generated_at"))
+    at = f'<span class="cap0">{when.strftime("%d.%m %H:%M")} UTC</span>' if when else ""
+    return (f'<div class="verdict {"mup" if d == "up" else "mdn" if d == "down" else "mfl"}"><div class="kick">Головне {at}'
+            + ("" if C["fresh"][0] == "old" else f'<span class="vb {bcls}">{ar} {word}</span>') + f'</div><p class="vh">{md_inline(s["headline"])}</p>{more}</div>')
 
 
-NO_PICKS = ("Сьогодні жоден метод не дає сетапу з перевагою — це нормальна відповідь: "
-            "краще не торгувати, ніж торгувати навмання.")
+# ── OI × фандинг: хто відкриває позиції
+OI_TONE = {"long": "up", "avoid_short": "up", "short": "down", "avoid_long": "down"}
+OI_PLACE = {"support": "біля підтримки", "resistance": "біля опору", "middle": "посередині діапазону"}
+OI_REG = {"trend_up": "тренд угору", "trend_down": "тренд униз", "range": "рейндж"}
+
+
+def oi_plane(C):
+    """Карта: по вертикалі OI, по горизонталі фандинг. Чотири кути = хто діє. Крапки — BTC і ETH зараз."""
+    A = g(C, "oi", "assets") or {}
+    W, HH, x0, y0, w, h = 340, 236, 8, 8, 324, 200
+    cx, cy = x0 + w / 2, y0 + h / 2
+    def pt(oic, fc):
+        # корінь зі знаком: малі зміни видно, великі не вилітають за край
+        f = lambda v, m: max(-1, min(1, (abs(v) / m) ** .5 * (1 if v >= 0 else -1)))
+        return cx + f(fc, .03) * (w / 2 - 12), cy - f(oic, 12) * (h / 2 - 12)
+    qx, qy = (.005 / .03) ** .5 * (w / 2 - 12), (3 / 12) ** .5 * (h / 2 - 12)
+    out = (f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="12" class="pbg"/>'
+           f'<rect x="{x0}" y="{y0}" width="{w / 2 - qx}" height="{h / 2 - qy}" rx="12" class="pq a"/>'
+           f'<rect x="{cx + qx}" y="{y0}" width="{w / 2 - qx}" height="{h / 2 - qy}" rx="12" class="pq b"/>'
+           f'<rect x="{x0}" y="{cy + qy}" width="{w / 2 - qx}" height="{h / 2 - qy}" rx="12" class="pq c"/>'
+           f'<rect x="{cx + qx}" y="{cy + qy}" width="{w / 2 - qx}" height="{h / 2 - qy}" rx="12" class="pq d"/>')
+    for tx, ty, an, a, b in ((x0 + 10, y0 + 20, "start", "відкривають", "шорти"), (x0 + w - 10, y0 + 20, "end", "відкривають", "лонги"),
+                             (x0 + 10, y0 + h - 24, "start", "закривають", "лонги"), (x0 + w - 10, y0 + h - 24, "end", "закривають", "шорти")):
+        out += f'<text x="{tx}" y="{ty}" text-anchor="{an}" class="pl">{a}</text><text x="{tx}" y="{ty + 15}" text-anchor="{an}" class="pl b">{b}</text>'
+    out += f'<text x="{cx}" y="{y0 + 20}" text-anchor="middle" class="pl">↑ OI росте</text><text x="{cx}" y="{y0 + h - 10}" text-anchor="middle" class="pl">↓ OI падає</text>'
+    labs = []
+    for sym, col in (("BTC", "var(--btc)"), ("ETH", "var(--eth)")):
+        a = A.get(sym) or {}
+        o, f = lst(g(a, "series", "oi")), lst(g(a, "series", "funding"))
+        if not isnum(a.get("oi_chg24_pct")) or not isnum(a.get("funding_chg24")):
+            continue
+        fc = a["funding_chg24"]
+        if a.get("funding_state") == "down" and fc > -.005:
+            fc = -.007        # фандинг ≤ 0: шорти платять, тож крапка ліворуч навіть без зміни за добу
+        x, y = pt(a["oi_chg24_pct"], fc)
+        out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{col}" stroke="#0c0e1d" stroke-width="2"/>'
+        labs.append([x, y, sym, col])
+    # близькі крапки: одну підписуємо вгору, другу вниз, інакше назви злипаються
+    near = len(labs) == 2 and abs(labs[0][1] - labs[1][1]) < 18 and abs(labs[0][0] - labs[1][0]) < 70
+    for i, (x, y, sym, col) in enumerate(labs):
+        if near:
+            up_ = (y, i) == min((l[1], k) for k, l in enumerate(labs))
+            out += f'<text x="{x:.1f}" y="{y - 13 if up_ else y + 21:.1f}" text-anchor="middle" class="ps0" style="fill:{col}">{sym}</text>'
+        else:
+            r = x < x0 + w - 60
+            out += f'<text x="{x + (12 if r else -12):.1f}" y="{y + 4:.1f}" text-anchor="{"start" if r else "end"}" class="ps0" style="fill:{col}">{sym}</text>'
+    out += (f'<text x="{x0}" y="{HH - 8}" class="px0">← фандинг падає</text><text x="{x0 + w}" y="{HH - 8}" text-anchor="end" class="px0">фандинг росте →</text>')
+    return f'<svg class="plane" viewBox="0 0 {W} {HH}" role="img" aria-label="Карта OI і фандингу">{out}</svg>'
+
+
+def oi_proof(r):
+    """Одне чесне речення про минуле правила."""
+    t = f'{r["n"]} випадків з 2021: у середньому {pct(r["avg24"], 1, True)} за добу в цей бік'
+    if r.get("weight"):
+        return f'<span class="pf ok">перевірено</span> {t}'
+    why = "з 2024 майже не працює" if r["p2"] < .1 else "може бути випадковістю"
+    return f'<span class="pf">слабкий доказ</span> {t}, але {why}'
+
+
+def oi_row(sym, C):
+    a = g(C, "oi", "assets", sym)
+    if not isinstance(a, dict):
+        return ""
+    r = g(C, "oi", "rules", a.get("rule") or "")
+    tone = OI_TONE.get(g(r, "dir"), "mut") if r else "mut"
+    nums = f'OI {pct(a.get("oi_chg24_pct"), 1, True)} за добу · фандинг {trim(a.get("funding"), 3) if isnum(a.get("funding")) else "—"}% · {OI_REG.get(a.get("regime"), "")}, {OI_PLACE.get(a.get("place"), "")}'
+    body = (f'<p class="oit">{esc(r["title"])}</p><p class="oid">{esc(r["do"])}</p><p class="cap">{oi_proof(r)}</p>' if r else
+            '<p class="oid">Сигналу немає: орієнтуйся на рівні, а не на позиції натовпу.</p>')
+    return (f'<div class="oir"><div class="oih"><span class="cl {sym.lower()}">{sym}</span><b>{esc(a.get("who_text") or "Немає даних")}</b>'
+            + (f'<span class="vb {tone}">{esc(r["verdict"])}</span>' if r else "") + f'</div>{body}<div class="cap mono">{esc(nums)}</div></div>')
+
+
+def oi_at(C):
+    t = max((x for x in (parse_ts(g(C, "oi", "assets", k, "at")) for k in ("BTC", "ETH")) if x), default=None)
+    if not t:
+        return ""
+    old = (C["now"] - t).total_seconds() / 3600 > 12
+    return f'<span class="cap0">{t.strftime("%d.%m %H:%M")} UTC{" · старі дані" if old else ""}</span>'
+
+
+def render_oi_card(C):
+    if not g(C, "oi", "assets"):
+        return ""
+    return (f'<div class="card oic"><div class="kick">Хто відкриває позиції {oi_at(C)}<a class="lnk" href="#oi">як це читати →</a></div>'
+            f'<div class="oig">{oi_plane(C)}<div>{oi_row("BTC", C)}{oi_row("ETH", C)}</div></div></div>')
+
+
+def render_oi(C):
+    """Повний екран «OI і фандинг»: карта, сетап стріму, що ці правила означали раніше."""
+    if not g(C, "oi", "assets"):
+        return section("oi", "OI і фандинг", empty("OI і фандинг (oi_funding.py)"))
+    chk = ""
+    for sym in ("BTC", "ETH"):
+        cs = [c for c in lst(g(C, "oi", "assets", sym, "checklist")) if isinstance(c, dict)]
+        n = sum(bool(c.get("ok")) for c in cs)
+        ex = g(C, "oi", "assets", sym, "oi_exit")
+        chk += (f'<div><div class="chh"><span class="cl {sym.lower()}">{sym}</span><b class="mono">{n} з {len(cs)}</b></div>'
+                + "".join(f'<div class="chk {"on" if c.get("ok") else ""}"><i>{"✓" if c.get("ok") else ""}</i>{esc(c.get("label"))}</div>' for c in cs)
+                + (f'<div class="cap">Вихід: коли OI впаде до {fnum(ex)} {sym}.</div>' if isnum(ex) else "") + "</div>")
+    rows = ""
+    now_ = {g(C, "oi", "assets", k, "rule") for k in ("BTC", "ETH")}
+    for k, r in sorted((g(C, "oi", "rules") or {}).items(), key=lambda kv: (-kv[1].get("weight", 0), -kv[1].get("avg24", 0))):
+        lv = g(C, "oi", "live", k) or {}
+        live = f'{pct(lv["avg24"], 1, True)} · {lv["n"]}' if lv.get("n") else "ще немає"
+        rows += (f'<tr{" class=now" if k in now_ else ""}><td data-l="Що сталося"><b>{esc(r["title"])}</b><span class="sd">{esc(r["say"])}</span></td>'
+                 f'<td data-l="Висновок"><span class="vb {"mut" if r["verdict"] == "спостерігати" else OI_TONE.get(r["dir"], "mut")}">{esc(r["verdict"])}</span></td>'
+                 f'<td data-l="2021–2023" class="num mono">{pct(r["p1"], 1, True)}</td><td data-l="2024–2026" class="num mono">{pct(r["p2"], 1, True)}</td>'
+                 f'<td data-l="Випадків" class="num mono">{r["n"]}</td><td data-l="Наживо" class="num mono">{live}</td></tr>')
+    body = (card(f'<div class="kick">Зараз {oi_at(C)}</div><div class="oig">{oi_plane(C)}<div>{oi_row("BTC", C)}{oi_row("ETH", C)}</div></div>'
+                 + mean("OI росте — відкривають нові позиції, падає — закривають. Фандинг каже, хто саме: падає — шорти, росте — лонги."))
+            + card('<div class="kick">Сетап зі стріму: відскок від підтримки</div>'
+                   f'<div class="chg2">{chk}</div>' + mean("Вхід лише коли є всі чотири умови. З 2024 сетап у середньому виходить у нуль, тому це спостереження, а не сигнал."))
+            + card('<div class="kick">Чи працювало це раніше</div><div class="tw"><table class="stab oitab"><thead><tr><th>Що сталося</th><th>Висновок</th>'
+                   f'<th>2021–23</th><th>2024–26</th><th>Випадків</th><th>Наживо</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                   + mean("Середній рух ціни за добу в бік сигналу, BTC і ETH разом. Оцінку сетапу змінюють лише два перші правила: вони були в плюсі в обох періодах.")))
+    return section("oi", "OI і фандинг", body)
+
+
+NO_PICKS = ("Сьогодні сетапу з перевагою немає. Краще почекати."
+            "")
 
 
 def setup_by_id(C):
@@ -2342,7 +2462,7 @@ def picks_list(C):
 
 def render_best(C):
     day = C["day"]
-    head = '<div class="kick">Найкращі сетапи дня</div>'
+    head = '<div class="kick">Сетапи дня<a class="lnk" href="#setups">усі розбори →</a></div>'
     if not day:
         return f'<div class="best none">{head}{pending("до 5 найкращих сетапів з чотирьох методів, з переходом до розбору")}</div>'
     pk = picks_list(C)
@@ -2351,9 +2471,7 @@ def render_best(C):
         if weak:
             # Сильних (A/B) немає, але слабші сетапи є: показуємо їх тут же, щоб блок не суперечив розділу «Сетапи».
             n = len(weak)
-            note = (f'Сильних сетапів (оцінка A або B) сьогодні немає. Є {n} '
-                    f'{"слабший" if n == 1 else "слабших"} — оцінка C: можна вивчати, але в рахунок $500 '
-                    f'{"він не йде" if n == 1 else "вони не йдуть"}.')
+            note = "Сильних сетапів немає. Ці слабкі, лише для навчання:" if n > 1 else "Сильних сетапів немає. Цей слабкий, лише для навчання:"
             rows = "".join(f'<div class="pkw">{pickrow(s, C, i + 1, s.get("pick_score"))}</div>'
                            for i, s in enumerate(weak))
             return (f'<div class="best">{head}<p class="nonep">{note}</p>{rows}'
@@ -2368,23 +2486,14 @@ def render_best(C):
         if j is not None:
             vis[-1] = j
     rows = "".join(f'<div class="pkw{"" if i in vis else " xtra"}">{pickrow(s, C, i + 1, p.get("pick_score"))}'
-                   + (f'<div class="pwhy">{md_inline(p["why_top"])}</div>' if p.get("why_top") else "") + '</div>'
+                   + '</div>'
                    for i, (p, s) in enumerate(pk))
     hidden = [i for i in range(len(pk)) if i not in vis]
     # «ще N» на телефоні розгортає список на місці (без JS — веде до розбору першого схованого сетапу)
     more = (f'<a class="lnk pmore ph" href="#{esc(pk[hidden[0]][1].get("id", ""))}" '
             'onclick="this.closest(\'.best\').classList.add(\'allp\');this.remove();return false">'
             f'ще {len(hidden)} ↓</a>' if hidden else "")
-    top = pk[0][1]
-    spot = setup_spot(top, C)
-    mini = (vpos_svg(top, spot, compact=True, uid="mini") if top.get("type") == "linear"
-            else opt_svg(top, spot, compact=True))
-    mini_html = (f'<a class="mini dk" href="#{esc(top.get("id", ""))}" aria-label="перейти до розбору сетапу №1">'
-                 f'<span class="cap">№1 · {esc(top.get("title", ""))}</span>{mini}</a>') if mini else ""
-    return (f'<div class="best">{head}<div class="pkl">{rows}</div>{more}{mini_html}'
-            '<div class="cap">Рядок веде до повного розбору. Літера — якість сетапу за правилами його методу (A найкраща); '
-            'у цей список і в рахунок $500 ідуть лише A і B (у S13 — «ok»), тож C тут не буває навіть з високим числом. '
-            'Число 0–100 — оцінка дня (бали методу, згода методів, R/R або шанс, події); список упорядковано за ним.</div></div>')
+    return f'<div class="best">{head}<div class="pkl">{rows}</div>{more}</div>'
 
 
 def next_event(C):
@@ -2430,21 +2539,18 @@ def render_kpi(C):
               f'<span class="ks">{dt_.strftime("%d.%m %H:%M")} UTC</span></a>')
     else:
         ev = '<a class="k" href="#ladder"><span class="kk">Подія</span><b class="mono mut">—</b><span class="ks">календар у драбині</span></a>'
-    return ('<div class="kpi">'
-            f'<a class="k" href="#stats"><span class="kk">Брайер</span><b class="mono" style="color:{brier_color(b)}">{trim(b, 3) if isnum(b) else "—"}</b>'
-            f'<span class="ks">{esc(n) if n not in (None, "") else "—"} закритих</span></a>'
-            f'<a class="k" href="#night"><span class="kk">Ніч</span>{night}<span class="ks">{nsub}</span></a>{ev}</div>')
+    acc = round((.25 - b) / .25 * 100) if isnum(b) else None
+    return (f'<div class="kpi">{ev}'
+            f'<a class="k" href="#forecasts"><span class="kk">Точність прогнозів</span><b class="mono">{acc if acc is not None else "—"}/100</b>'
+            f'<span class="ks">монетка = 0 · {esc(n) if n not in (None, "") else "—"} закритих</span></a>'
+            f'<a class="k" href="#night"><span class="kk">Ніч</span>{night}<span class="ks">{nsub}</span></a></div>')
 
 
 def render_today(C):
-    px = (coin_sm("BTC", "BITCOIN", g(C, "prices", "BTC"), C["candles"]["BTC"]) +
-          coin_sm("ETH", "ETHEREUM", g(C, "prices", "ETH"), C["candles"]["ETH"]))
-    return (f'<section id="today" class="sec today"><h2 class="sh vh0">Сьогодні</h2><div class="bento">'
-            f'<div class="b-px fade" style="--d:0s"><div class="px2 dk">{px}</div>{coin_line(C)}</div>'
-            f'<div class="b-v fade" style="--d:.05s">{guarded(lambda: render_verdict(C), "вердикт дня")}</div>'
-            f'<div class="b-pick fade" style="--d:.1s">{guarded(lambda: render_best(C), "найкращі сетапи")}</div>'
-            f'<div class="b-kpi fade" style="--d:.14s">{guarded(lambda: render_kpi(C), "KPI")}</div>'
-            '</div></section>')
+    return (f'<section id="today" class="sec today"><h2 class="sh vh0">Сьогодні</h2>'
+            f'<div class="px2">{coin_card("BTC", "BITCOIN", C)}{coin_card("ETH", "ETHEREUM", C)}</div>'
+            f'<div class="t2">{guarded(lambda: render_verdict(C), "головне")}{guarded(lambda: render_best(C), "сетапи дня")}</div>'
+            f'{guarded(lambda: render_oi_card(C), "OI і фандинг")}{guarded(lambda: render_kpi(C), "KPI")}</section>')
 
 
 # ============================================================ 2. Сетапи (повні розбори)
@@ -2567,6 +2673,19 @@ def opt_chips(s, spot=None):
             f'<div class="cap">Розрахунок на {unit} — мінімальний контракт Deribit; комісії входу враховано{src}.{glt}</div>')
 
 
+def oi_line(s, C):
+    """Чи згодні OI і фандинг із напрямом лінійного сетапу (живі дані, не ранкові)."""
+    a = g(C, "oi", "assets", s.get("asset") or "")
+    if s.get("type") == "options" or not isinstance(a, dict):
+        return ""
+    r = g(C, "oi", "rules", a.get("rule") or "")
+    if not r:
+        return '<div class="kv"><span class="kl">OI і фандинг:</span> без перекосу, сетап не підсилюють і не ламають</div>'
+    good = OI_TONE.get(r["dir"]) == ("down" if s.get("side") == "short" else "up")
+    return (f'<div class="kv"><span class="kl">OI і фандинг:</span> <b class="{"up" if good else "wn"}">{"за" if good else "проти"}</b> · '
+            f'{esc(r["title"][0].lower() + r["title"][1:])}{"" if r.get("weight") else " (слабкий доказ)"}</div>')
+
+
 def setup_card(s, C):
     sid = esc(s.get("id", ""))
     m = s.get("method", "")
@@ -2641,7 +2760,7 @@ def setup_card(s, C):
             f'<div class="sgrt"><div class="stop0">{mpill(m)}{code_chip(s)}{grade}{ps}{status}</div>'
             f'<h3 class="stitle">{md_inline(s.get("title", ""))}</h3>'
             f'<p class="swhy">{md_inline(s.get("why", ""))}</p>'
-            + (bullets(why_more) if why_more else "") + kv + extra
+            + oi_line(s, C) + (f'<details class="more"><summary>умови, вихід і деталі</summary>{bullets(why_more) if why_more else ""}{kv}{extra}</details>')
             + f'<div class="slinks"><a class="lnk" href="#m-{esc(m)}">розбір методу ↓</a>{agree}{paper}</div></div></article>')
 
 
@@ -2695,8 +2814,7 @@ def render_setups(C):
                      f'<span class="st watch">{esc(PT_STATUS.get(t.get("status"), t.get("status", "")))}</span></div>')
         body += f'<div class="card plans"><div class="h">Паперові плани дня</div>{rows}{mean("Плани виконує лише скрипт за 5-хв свічками після факту; реальних ордерів немає.")}</div>'
     return section("setups", "Сетапи", body,
-                   sub="Повний розбір кожного сетапу — лише тут. Лінійні: стоп, вхід і цілі по вертикалі, як інструмент "
-                       "Long/Short Position. Опціони: ноги ліворуч, прибуток (зелене) і збиток (червоне) на день експірації.")
+                   sub="Літера — якість за правилами методу: A сильний, B середній, C слабкий.")
 
 
 # ============================================================ 3. Ніч
@@ -2748,7 +2866,7 @@ def render_night(C):
                        f'{"купівля" if b.get("side") == "buy" else "продаж"}</span><span class="mono">{esc(b.get("instrument", ""))}</span>'
                        f'<span>{fnum(b.get("size_btc"))} BTC · {esc(b.get("structure", ""))} · {hm(b.get("at"))} UTC</span></div>'
                        for b in blocks)
-        body += f'<div class="blk">{rows}</div>'
+        body += f'<details class="more"><summary>великі блоки за ніч · {len(blocks)}</summary><div class="blk">{rows}</div></details>'
     sigs = [s for s in lst(nm.get("signals")) if isinstance(s, dict)]
     if sigs:
         rows = ""
@@ -2880,8 +2998,8 @@ def opt_panel(o, asset, C):
         walls = dual(lambda W: walls_svg(o["_strikes"], o.get("spot"), o.get("max_pain"), wl, W))
         if walls.strip() and "<svg" in walls:
             walls += walls_legend() + (f'<div class="cap">{esc(o["_strikes_note"])}</div>' if o.get("_strikes_note") else "")
-    bars = (f'<div class="sbars"><div><div class="h">Топ колли за OI</div>{sbars(o.get("top_calls"), "call")}</div>'
-            f'<div><div class="h">Топ пути за OI</div>{sbars(o.get("top_puts"), "put")}</div></div>')
+    bars = (f'<details class="more"><summary>найбільші страйки списком</summary><div class="sbars"><div><div class="h">Топ колли за OI</div>{sbars(o.get("top_calls"), "call")}</div>'
+            f'<div><div class="h">Топ пути за OI</div>{sbars(o.get("top_puts"), "put")}</div></div></details>')
     means = [m for m in lst(o.get("meaning")) if m][:4]
     if not means and isnum(o.get("max_pain")) and isnum(o.get("spot")):
         side = "вище" if o["max_pain"] > o["spot"] else "нижче"
@@ -2911,9 +3029,11 @@ def tabs(name, panes):
 def build_ladder(day, now, sample):
     """Драбина експірацій (§5.2): з денного файлу або, поки його немає, прямо з data/options_ladder.json
     (≤ 20 год, експіровані серії відкинуто, dte перераховано). Повертає (ladder | None, примітка)."""
-    if day and isinstance(day.get("ladder"), dict):
-        return day["ladder"], ""
-    if day and day.get("schema") == "desk_day/v3" and day.get("ladder") is None:
+    dl = day.get("ladder") if day and isinstance(day.get("ladder"), dict) else None
+    t_raw = None if sample else parse_ts(load_json("options_ladder.json").get("generated_at"))
+    if dl and not (t_raw and t_raw > (parse_ts(dl.get("generated_at")) or t_raw) and (now - t_raw).total_seconds() <= 20 * 3600):
+        return dl, ""
+    if not dl and day and day.get("schema") == "desk_day/v3" and day.get("ladder") is None:
         return None, "драбина у денному файлі порожня (дані застаріли або скрипт не відпрацював)"
     if sample:
         return None, ""
@@ -2934,7 +3054,9 @@ def build_ladder(day, now, sample):
                 continue
             e = dict(e)
             e["dte"] = round((t - now).total_seconds() / 86400, 2)
-            e["used_by"] = []
+            # числа свіжі, а «хто яку дату взяв» — з ранкового файлу
+            e["used_by"] = next((lst(r.get("used_by")) for r in lst(g(dl, a.lower(), "expiries"))
+                                 if isinstance(r, dict) and r.get("code") == e.get("code")), [])
             for ev in lst(e.get("events_inside")):
                 if isinstance(ev, dict) and ev.get("utc"):
                     evs[(ev["utc"], ev.get("name"))] = ev
@@ -2942,7 +3064,7 @@ def build_ladder(day, now, sample):
         out[a.lower()] = {"spot": x.get("spot"), "expiries": sorted(rows, key=lambda r: r["dte"])}
     out["events_next"] = sorted([e for e in evs.values() if parse_ts(e["utc"]) and parse_ts(e["utc"]) > now
                                  and e.get("tier") in ("high", "medium")], key=lambda e: e["utc"])[:8]
-    return out, "з data/options_ladder.json; хто яку дату взяв, з'явиться після ранкового запуску"
+    return out, "" if dl else "хто яку дату взяв, з'явиться після ранкового запуску"
 
 
 def ev_chip(ev):
@@ -2981,6 +3103,9 @@ def ladder_panel(L, asset, C):
     if not rows:
         return empty(f"драбина {asset}")
     rows.sort(key=lambda r: r.get("dte") if isnum(r.get("dte")) else 99)
+    # серії з часткою OI < 1%, яких не взяв жоден метод, лише забирають увагу
+    keep = [r for r in rows if lst(r.get("used_by")) or not (isnum(r.get("oi_share_pct")) and r["oi_share_pct"] < 1)]
+    rows = keep or rows
     trs, cards, prev = "", "", set()
     for i, r in enumerate(rows):
         evs = [e for e in lst(r.get("events_inside")) if isinstance(e, dict)]
@@ -3052,7 +3177,7 @@ def render_ladder(C):
     tb = tabs("lad", [("BTC", "btc", ladder_panel(L, "BTC", C)), ("ETH", "eth", ladder_panel(L, "ETH", C))])
     rules = "".join(f'<tr><td data-l="Метод">{mpill(m)}</td><td data-l="Дата">{esc(a)}</td><td data-l="Уникає" class="sub">{esc(b)}</td></tr>'
                     for m, a, b in LADDER_RULES)
-    helpb = (f'<details class="more lhelp" id="ladder-help" open><summary>Як читати драбину і як методи обирають дату</summary>'
+    helpb = (f'<details class="more lhelp" id="ladder-help"><summary>Як читати драбину і як методи обирають дату</summary>'
              f'<p class="lhp">{md_inline(LADDER_HELP)}</p><div class="tw"><table class="stab cards compact lr"><thead><tr><th>Метод</th>'
              f'<th>Яку дату бере</th><th>Чого уникає</th></tr></thead><tbody>{rules}</tbody></table></div></details>')
     ts = asof(C, L.get("generated_at"), "Deribit + календар подій")
@@ -3085,7 +3210,7 @@ def render_options(C):
                  f'{asof(C, rd, "з архівного звіту " + dm(C["report_date"]))}{inner}</details>')
     body += "</div>"
     return section("options", "Опціони", body,
-                   sub="Драбина: усі найближчі дати експірації, події всередині й хто яку дату взяв. Нижче — стіни OI найближчої серії.")
+                   sub="Найближчі дати експірації та ціни, де стоїть найбільше контрактів.")
 
 
 # ============================================================ 5. Геп CME
@@ -3198,8 +3323,12 @@ def render_levels(C):
     lv_day = g(day, "levels") if day else None
     blocks, nums, note = "", {}, ""
     for coin in ("btc", "eth"):
-        if isinstance(lv_day, dict) and isinstance(lv_day.get(coin), dict):
+        sup, res, at = levels_now(coin.upper(), C) if not C["sample"] else ([], [], None)
+        if not sup and not res and isinstance(lv_day, dict) and isinstance(lv_day.get(coin), dict):
             sup = lst(lv_day[coin].get("support")); res = lst(lv_day[coin].get("resistance"))
+        if sup or res:
+            if at:
+                note = f'<div class="cap">рівні пораховано {at.strftime("%d.%m %H:%M")} UTC</div>'
             def tag(x, dflt):
                 srcs = [str(LVL_SRC.get(a, a)) for a in lst(g(x, "src")) if isinstance(a, str)]
                 return srcs[0] if srcs else dflt
@@ -3215,8 +3344,8 @@ def render_levels(C):
         if not sup and not res:
             continue
         blocks += (f'<div><div class="lvc {coin}">{coin.upper()}</div>'
-                   f'<div class="lvrow"><span class="lk">тримає</span><span class="lvch">{"".join(lvl_chip(x, "sup") for x in sup)}</span></div>'
-                   f'<div class="lvrow"><span class="lk">заважає</span><span class="lvch">{"".join(lvl_chip(x, "res") for x in res)}</span></div></div>')
+                   f'<div class="lvrow"><span class="lk">підтримка</span><span class="lvch">{"".join(lvl_chip(x, "sup") for x in sup)}</span></div>'
+                   f'<div class="lvrow"><span class="lk">опір</span><span class="lvch">{"".join(lvl_chip(x, "res") for x in res)}</span></div></div>')
     lv_html = f'<div class="lvgrid">{blocks}</div>{note}' if blocks else empty("рівні (звіт дня)")
     charts = ""
     for sym in ("BTC", "ETH"):
@@ -3229,7 +3358,7 @@ def render_levels(C):
         lts = (C["liqmap"] or {}).get("fetched_at_utc")
         body += (f'<details class="more box"><summary><span>Карта ліквідацій · оцінка'
                  f'{" <span class=stale>застаріло</span>" if is_stale(C, lts) else ""}</span></summary>{asof(C, lts)}{liq}</details>')
-    return section("levels", "Рівні", body, sub="Крапки • • • — сила рівня; дрібний тег — звідки рівень.")
+    return section("levels", "Рівні", body, sub="Більше крапок — сильніший рівень.")
 
 
 # ============================================================ 3. Методи (картки з розгортанням) і порівняння
@@ -3711,9 +3840,9 @@ def render_methods(C):
         meths = {}
     body = "".join(guarded(lambda m=m: method_card(m, meths.get(m), C), f"метод {m}",
                            lambda m=m: method_card(m, None, C)) for m in METHODS)
-    body += guarded(lambda: compare_html(C), "порівняння методів")
+    body += f'<details class="more box"><summary><span>Порівняння методів</span></summary>{guarded(lambda: compare_html(C), "порівняння методів")}</details>'
     return section("methods", "Методи", body,
-                   sub="Чотири способи читати той самий ринок. Натисни картку: що метод бачить сьогодні, чому, які сетапи і які дати експірації переглянув.")
+                   sub="Чотири способи читати той самий ринок. Натисни, щоб побачити розбір.")
 
 
 # ============================================================ 9. Прогнози
@@ -3725,16 +3854,27 @@ def frow(o):
             f'<td class="mono dl">{esc(o.get("deadline", ""))}</td><td>{ptxt}</td></tr>')
 
 
+UA_FC = [("коснётся", "торкнеться"), ("Свеча", "Свічка"), ("UTC-сутки", "доба UTC"), ("закроется выше", "закриється вище"),
+         ("закроется ниже", "закриється нижче"), ("Цена поставки Deribit", "Ціна поставки Deribit"), ("на экспирации", "на експірації"),
+         ("между", "між"), (" и ", " і "), ("выше", "вище"), ("ниже", "нижче"), ("Закрытие", "Закриття")]
+
+
+def ua_fc(t):
+    for a, b in UA_FC:
+        t = str(t).replace(a, b)
+    return t
+
+
 def render_forecasts(C):
     fc = g(C, "day", "forecasts") or {}
     opens = lst(fc.get("open")) or C["opens"]
-    src = "" if lst(fc.get("open")) else '<div class="cap">формулювання — з журналу прогнозів, мовою оригіналу (рос.)</div>'
+    src = "" if lst(fc.get("open")) else ""
     def key(o):
         try:
             return -int(str(o.get("n", 0)))
         except ValueError:
             return 0
-    opens = sorted([o for o in opens if isinstance(o, dict)], key=key)
+    opens = sorted([{**o, "text": ua_fc(o.get("text", ""))} for o in opens if isinstance(o, dict)], key=key)
     head = '<thead><tr><th>№</th><th>Твердження</th><th>Термін</th><th>p</th></tr></thead>'
     if opens:
         body = f'<div class="tw"><table class="ftable">{head}<tbody>{"".join(frow(o) for o in opens[:5])}</tbody></table></div>'
@@ -3748,14 +3888,14 @@ def render_forecasts(C):
         # «сталося / ні» — нейтрально (●/○); чи був прогноз добрим, показує колір Брайєра (< 0.25 — краще за монетку)
         rows = "".join(f'<div class="ctr"><span class="oc2" title="{"подія сталася" if x.get("outcome") == 1 else "подія не сталася"}">'
                        f'{"● так" if x.get("outcome") == 1 else "○ ні"}</span><span class="mono">#{esc(x.get("n", ""))}</span>'
-                       f'<span>{md_inline(x.get("text", ""))}<span class="sigm">p {fnum((x.get("p") or 0) * 100)}% · Брайер '
+                       f'<span>{md_inline(ua_fc(x.get("text", "")))}<span class="sigm">p {fnum((x.get("p") or 0) * 100)}% · Брайер '
                        f'<b class="mono" style="color:{brier_color(x.get("brier"))}">{trim(x["brier"], 3) if isnum(x.get("brier")) else "—"}</b>'
-                       f'{(" · " + esc(x.get("where"))) if x.get("where") else ""}</span></span></div>' for x in ct)
+                       f'{(" · " + esc(ua_fc(x.get("where")))) if x.get("where") else ""}</span></span></div>' for x in ct)
         body += (f'<div class="h" style="margin-top:14px">Закрито сьогодні</div>{rows}'
                  '<div class="cap">● так / ○ ні — чи сталася подія. Якість прогнозу — колір Брайєра: зелений, коли менше 0.25 '
                  '(краще за монетку).</div>')
     return section("forecasts", "Прогнози", card(body + src), icon="📈",
-                   sub="p — наша імовірність. Кожен прогноз закривається і рахується в Брайер.")
+                   sub="Відсоток — наша імовірність, що подія станеться.")
 
 
 # ============================================================ 10. Статистика
@@ -3862,7 +4002,7 @@ def render_stats(C):
     # порівняння методів і «Накопичений R» — один раз, у розділі «Методи» (не дублюємо)
     meth = card('<div class="h">Порівняння методів</div><p class="cap">Таблиця «чия методологія працює краще» і графік '
                 'накопиченого R — <a class="lnk" href="#m-compare">у розділі «Методи» ↑</a>.</p>'
-                f'<div class="h" style="margin-top:10px">Звідки n</div>{nline}{pk_t}')
+                f'<details class="more"><summary>скільки угод закрито</summary>{nline}{pk_t}</details>')
     names = setup_names(C)
     today_by_id = setup_by_id(C)
 
@@ -4301,7 +4441,7 @@ def render_footer(C):
     dq = (f'<details class="more box"><summary>Якість даних</summary><div class="tw"><table class="stab cards"><thead><tr><th></th><th>Джерело</th>'
           f'<th>Час, UTC</th><th>Примітка</th></tr></thead><tbody>{rows}</tbody></table></div>'
           + (f'<div class="cap">денний файл: {esc(C["day_file"])}</div>' if C["day_file"] else "") + bad + "</details>")
-    return (f'<footer class="foot">{arch}{dq}'
+    return (f'<footer class="foot"><div class="fmore">{arch}{dq}</div>'
             '<div class="disc">Навчальна аналітика, не фінансова порада. Угод не відкриваємо; рішення і ризик — твої. '
             'Паперовий рахунок — симуляція; опціонні структури — розрахунок «що було б», а не рекомендація.</div></footer>')
 
@@ -4792,6 +4932,39 @@ background:var(--card2);border:1px solid var(--line);padding:5px 10px;border-rad
 p,li,.vh,.mean,.swhy{overflow-wrap:anywhere}td{overflow-wrap:break-word}
 td.nw,table.ledger td.nw{white-space:nowrap}table.ledger td.setn{min-width:180px}.lsd{font-size:12px;color:var(--mut);margin-top:1px}
 .acc{display:inline-block;font-size:11px;font-weight:700;border:1px solid #34d39955;color:#6ee7b7;border-radius:999px;padding:0 6px;white-space:nowrap}.acc.mdl{border-color:#ffffff30;color:var(--mut)}
+/* v4: екрани */
+.js .sec{display:none;margin-top:0}.js .sec.on{display:block}
+.js .fmore{display:none}.js[data-view=bg] .fmore{display:block}
+.seg{display:none;gap:6px;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}.js .seg[aria-current]{display:flex}
+.seg a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+color:var(--mut);text-decoration:none;font-weight:650;font-size:14px}
+.seg a[aria-current]{color:var(--ink);background:var(--surface-3);border-color:#25e0ff66}
+.cap0{font-size:12px;color:var(--mut);font-weight:500;letter-spacing:0;text-transform:none;margin-right:auto}
+.kick .lnk{font-size:13px;letter-spacing:0;text-transform:none}
+.px2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.coin{display:block;color:var(--ink);text-decoration:none;padding:16px 18px}
+.coin .pr{font-size:32px;line-height:1.1}.prl{gap:10px;margin-top:4px;align-items:center;flex-wrap:nowrap}
+.spw{flex:1;min-width:40px}.spw .spark{height:34px;margin:0}
+.rul{margin-top:14px}.rtr{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#2ff4ad,#2ff4ad22 38%,#ff5c8a22 62%,#ff5c8a)}
+.rtr i{position:absolute;top:-5px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px var(--card)}
+.rlb{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:12.5px;color:var(--mut)}
+.rlb span{color:var(--mut)}.rlb span b{display:block;font-size:15px}.rlb .up b{color:var(--up)}.rlb .down b{color:var(--down)}.rlb .down{text-align:right}
+.t2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.t2>*{padding:16px 18px;min-width:0}.vh{font-size:20px;margin:4px 0}
+.oic{margin:0 0 12px}.oig{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center}
+.plane{display:block;width:100%;height:auto}.plane text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--mut)}
+.plane .pl.b{font-weight:800;font-size:14px;fill:#dfe3f7}.plane .ps0{font:800 13px var(--mono)}.plane .px0{font-size:11.5px}
+.plane .pbg{fill:#ffffff05;stroke:var(--line)}.pq{opacity:.13}.pq.a,.pq.d{fill:var(--up)}.pq.b,.pq.c{fill:var(--down)}.pq.c,.pq.d{opacity:.06}
+.oir{padding:12px 0}.oir+.oir{border-top:1px solid var(--line)}
+.oih{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.oih b{font-size:17px}
+.oit{margin:6px 0 0;font-weight:650;font-size:14.5px}.oid{margin:3px 0 0;font-size:14px;color:#cfd5f5}
+.pf{font-weight:700;color:var(--warn)}.pf.ok{color:var(--up)}
+.chg2{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.chh{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.chk{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:14px;color:var(--mut)}.chk.on{color:var(--ink)}
+.chk i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.chk.on i{background:var(--up);border-color:var(--up);color:#04140e}
+.oitab tr.now{background:#25e0ff0d}
+.today .kpi{height:auto}.today .kpi .k{padding:12px 16px}
 @media(min-width:780px){.vn{display:none}.vw{display:block}}
 /* планшет: іконкова рейка 72 px */
 @media(max-width:1099px){
@@ -4806,7 +4979,6 @@ nav.side .navl>li>a:has(.ns) .nl{display:none}nav.side .ns{display:block;max-wid
 nav.side .navl>li[aria-current]>a:before{top:12px;bottom:12px}
 .mtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;margin:-6px 0 6px}
 .mtop h1{font-size:17px;margin:0;font-weight:800}
-.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"px" "v" "pick" "kpi"}
 }
 /* телефон: нижня панель */
 @media(max-width:767px){
@@ -4838,10 +5010,14 @@ border-radius:16px 16px 0 0;background:var(--card);color:var(--ink);padding:10px
 .pxline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:40px;font-size:15px}
 .pxline .sep{color:var(--mut)}
 .verdict{padding:12px 14px}
-.vh{font-size:18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vh{font-size:18px}
+.oic>.kick .cap0{display:none}
+.px2,.t2,.oig,.chg2{grid-template-columns:minmax(0,1fr)}.oig{gap:6px}
+.coin,.t2>*{padding:14px}.coin .pr{font-size:27px}.rul{margin-top:12px}
+.plane{max-width:400px;margin:0 auto}
+.seg{margin:0 -16px 12px;padding:0 16px}
 .best{padding:10px 8px 10px 10px}
 .pkw.xtra{display:none}.best.allp .pkw.xtra{display:block}
-.verdict .vmood,.verdict .gk,.best>.cap{display:none}
 .verdict .gwrap{margin-top:6px}
 .verdict details.tl>summary{min-height:28px;padding-top:2px}
 .best .kick{margin-bottom:2px}
@@ -4874,6 +5050,10 @@ table.stab.compact td{padding:0}table.stab.compact td+td{margin-top:0}
 table.stab.compact td:before{display:none}
 table.stab.compact td.why,table.stab.compact td.sub{grid-column:1/-1;font-size:12.5px;color:var(--mut);line-height:1.35}
 .xchips{grid-template-columns:minmax(0,1fr)}
+table.oitab tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}
+table.oitab td:nth-child(1),table.oitab td:nth-child(2){grid-column:1/-1}
+table.oitab td:nth-child(-n+2):before{display:none}
+table.oitab td{margin:0;font-size:13px}table.oitab td:before{text-transform:none!important}
 table.legs,table.legs tbody{display:block}table.legs thead{display:none}
 table.legs tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
 table.legs td{border:0;padding:0;white-space:normal}
@@ -4884,7 +5064,7 @@ table.ledger td:before{position:static;display:block;width:auto;margin-bottom:1p
 table.ledger td[data-l="Чисто $"]{grid-column:1/-1}
 .tw:has(table.stab){overflow:visible}
 .ftable th:nth-child(3),.ftable td:nth-child(3){display:none}
-.coin .pr{font-size:21px}
+
 .eqv{font-size:30px}
 .kpi.st3 b.big{font-size:clamp(20px,6.4vw,28px)}.kpi.st3 .k{padding:8px 9px;min-width:0}
 .kpi.st3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.st3 .k:last-child{grid-column:1/-1}
@@ -4907,22 +5087,15 @@ var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
 return (d>0?d+'д ':'')+pad(h)+':'+pad(m)+(d>0?'':':'+pad(s))}
 var cds=[].slice.call(document.querySelectorAll('.cd'));
 if(cds.length){var tick=function(){var now=Date.now();cds.forEach(function(el){el.textContent=fmt(nextForecast()-now)})};setInterval(tick,1000);tick()}
-/* активний розділ у меню */
-var marks=[].slice.call(document.querySelectorAll('[data-sec]'));
-function setActive(id){marks.forEach(function(el){if(el.getAttribute('data-sec')===id)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')})}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},
-{rootMargin:'-40% 0px -55% 0px'});[].forEach.call(document.querySelectorAll('section[id]'),function(s){io.observe(s)})}
-/* активний підпункт (Savage, DOUBLETOP…, Драбина, Стіни) */
-var subl=[].slice.call(document.querySelectorAll('.subs a[href^="#"]'));
-if(subl.length&&'IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){
-if(!e.isIntersecting)return;subl.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},
-{rootMargin:'-35% 0px -60% 0px'});subl.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)io2.observe(el)})}
-/* «Ще»: аркуш знизу (popover); без підтримки — звичайне посилання на список унизу */
-var pop=document.getElementById('navmore');
-var canPop=pop&&typeof pop.showPopover==='function';
-[].forEach.call(document.querySelectorAll('[data-pop]'),function(a){a.addEventListener('click',function(ev){
-if(!canPop)return;ev.preventDefault();try{pop.togglePopover()}catch(_){}})});
-if(canPop){[].forEach.call(pop.querySelectorAll('a'),function(a){a.addEventListener('click',function(){try{pop.hidePopover()}catch(_){}})})}
+/* один розділ = один екран */
+var root=document.documentElement,G=__GROUPS__;
+function secOf(h){var el=h&&document.getElementById(h);var s=el&&el.closest('section.sec');return s?s.id:'today'}
+function show(h,first){var id=secOf(h),gr=G[id]||'today';
+[].forEach.call(document.querySelectorAll('section.sec'),function(x){x.classList.toggle('on',x.id===id)});
+[].forEach.call(document.querySelectorAll('[data-g]'),function(x){if(x.getAttribute('data-g')===gr)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+[].forEach.call(document.querySelectorAll('[data-s]'),function(x){if(x.getAttribute('data-s')===id)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+root.setAttribute('data-view',id);
+if(h&&h!==id){var t=document.getElementById(h);if(t)t.scrollIntoView()}else if(!first)window.scrollTo(0,0)}
 /* фільтр сетапів */
 var filt=document.querySelector('.filt');
 if(filt){filt.hidden=false;var cards=[].slice.call(document.querySelectorAll('article.setup'));
@@ -4938,12 +5111,12 @@ if(st[d.id])d.open=true;d.addEventListener('toggle',function(){st[d.id]=d.open;s
 var lh=document.getElementById('ladder-help');
 if(lh){if(st.ladderSeen)lh.open=false;st.ladderSeen=true;save()}
 /* перехід за якорем: відкрити згорнуте і показати світіння картки */
-function openHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+var firstRun=true;function openHash(){var h=decodeURIComponent(location.hash.slice(1));show(h,firstRun);firstRun=false;if(!h)return;var el=document.getElementById(h);if(!el)return;
 if(el.hidden){el.hidden=false}
-if(el.tagName==='DETAILS')el.open=true;[].forEach.call(el.querySelectorAll('details'),function(d){d.open=true});
+if(el.tagName==='SECTION')return;if(el.tagName==='DETAILS')el.open=true;
 var p=el.parentElement&&el.parentElement.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details')}
 if(el.tagName==='DETAILS'||el.tagName==='ARTICLE'){el.style.animation='none';void el.offsetWidth;el.style.animation=''}}
-window.addEventListener('hashchange',openHash);openHash();
+window.addEventListener('hashchange',openHash);if('scrollRestoration' in history)history.scrollRestoration='manual';openHash();
 })();
 """
 
@@ -4951,7 +5124,7 @@ window.addEventListener('hashchange',openHash);openHash();
 def page(C, nav, body):
     title = f'Табло BTC/ETH · {dm(C["date"])}' + (" · приклад" if C["sample"] else "")
     return f"""<!doctype html>
-<html lang="uk"><head>
+<html lang="uk"><head><script>document.documentElement.className="js"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060611">
 <title>{esc(title)}</title>
@@ -4962,7 +5135,7 @@ def page(C, nav, body):
 <body><div class="bgfx" aria-hidden="true"><b class="a"></b><b class="b"></b><b class="c"></b></div>
 <div class="app">{nav}<main class="main" id="main">
 {body}
-</main></div><script>{JS}</script></body></html>"""
+</main></div><script>{JS.replace("__GROUPS__", json.dumps(GROUP_OF))}</script></body></html>"""
 
 
 # ============================================================ збірка
@@ -5032,6 +5205,7 @@ def build(args):
          "opt_raw": opt_raw, "derivs": derivs, "macro": load_json("macro.json"),
          "crossasset": load_json("crossasset.json"), "directions": load_json("directions.json"),
          "liqmap": load_json("liqmap.json"), "dvol": dvol,
+         "oi": {} if sample else load_json("oi_funding.json"), "ta": {} if sample else load_json("ta_levels.json"),
          "date": (day or {}).get("date") or today}
     C["ladder"], C["ladder_note"] = build_ladder(day, now, sample)
     # Єдина «ціна зараз» для всієї сторінки: hero, позиції сетапів, опціони, геп CME.
@@ -5050,11 +5224,11 @@ def build(args):
             C["blk"][k] = v
     C["fresh"] = freshness(C)
 
-    blocks = [(render_mtop, None, "шапка"), (render_banners, None, "банери"),
+    blocks = [(render_mtop, None, "шапка"), (render_seg, None, "перемикач"), (render_banners, None, "банери"),
               (render_today, "today", "Сьогодні"), (render_levels, "levels", "Рівні"),
               (render_setups, "setups", "Сетапи"),
               (render_methods, "methods", "Методи"), (render_options, "options", "Опціони"),
-              (render_night, "night", "Ніч"), (render_cme, "cme", "Геп CME"), (render_pm, "pm", "Polymarket"),
+              (render_oi, "oi", "OI і фандинг"), (render_night, "night", "Ніч"), (render_cme, "cme", "Геп CME"), (render_pm, "pm", "Polymarket"),
               (render_forecasts, "forecasts", "Прогнози"),
               (render_stats, "stats", "Статистика"), (render_paper, "paper", "500$ → 5M · папір"),
               (render_bg, "bg", "Фон"), (render_footer, None, "підвал"), (render_navlist, None, "список розділів")]
