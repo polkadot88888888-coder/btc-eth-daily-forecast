@@ -641,6 +641,11 @@ def semantic_errors_v3(d, portfolio=None, live=False):
             if not isinstance(t, dict):
                 continue
             s = by_id.get(t.get("setup_id"))
+            closed_at = (t.get("exit") or {}).get("at")
+            # Угоду закрили вже ПІСЛЯ складання файлу (перевірка рахунку кожні 4 год) — файл лишається чинним.
+            # Без цього 20.12.2026 табло відкинуло власний свіжий файл і показувало 19.12.
+            if closed_at and d.get("generated_at") and closed_at > d["generated_at"]:
+                continue
             if s and s.get("status") in ("active", "watch") and t.get("opened") == d["date"] \
                     and t.get("status") == "closed":
                 errs.append(f"$.setups ({s.get('id')}): статус {s.get('status')}, але в portfolio.json уже є закрита "

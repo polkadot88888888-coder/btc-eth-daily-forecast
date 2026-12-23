@@ -74,6 +74,15 @@ class TestExample(unittest.TestCase):
         sem, _ = vd.semantic_errors_v3(self.d, pf)
         self.assertTrue(any("закрита" in e for e in sem), sem)
 
+    def test_trade_closed_after_file_was_built_keeps_file_valid(self):
+        sid = next(s["id"] for s in self.d["setups"] if s["status"] in ("active", "watch"))
+        t = {"id": "PT-x", "setup_id": sid, "opened": self.d["date"], "status": "closed", "exit": {"at": "2099-01-01T00:00:00Z"}}
+        sem, _ = vd.semantic_errors_v3(self.d, {"ledger": [t], "open": []})
+        self.assertFalse(any("закрита" in e for e in sem), sem)
+        t["exit"]["at"] = "2000-01-01T00:00:00Z"
+        sem, _ = vd.semantic_errors_v3(self.d, {"ledger": [t], "open": []})
+        self.assertTrue(any("закрита" in e for e in sem), sem)
+
     def test_cancelled_accepts_full_setup_id(self):
         self.d["methodologies"]["doubletop"]["cancelled"] = [{"id": "dt-t2-btc", "why": "закриття дня нижче зони"}]
         self.assertEqual(errors(self.d), [])

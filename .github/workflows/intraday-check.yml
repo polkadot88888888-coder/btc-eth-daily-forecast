@@ -30,7 +30,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Paper account check + push (лише portfolio.json)
+      # Рахунок + свіжий OI і фандинг: вони міняються за години, тому табло оновлює їх протягом дня.
+      - name: Paper account + OI/funding check + push
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,12 +41,14 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/desk_assemble.py --date "$D" --paper
-            # лише час «updated» змінився — не комітимо (інакше 5 порожніх комітів і деплоїв на добу)
+            # лише час «updated» змінився — рахунок не комітимо
             if git show HEAD:data/desk/portfolio.json | python3 -c "import json,sys;a=json.load(sys.stdin);b=json.load(open('data/desk/portfolio.json'));[x.pop('updated',None) for x in (a,b)];sys.exit(0 if a==b else 1)"; then
-              echo "змін немає"; git checkout -- data/desk/portfolio.json; exit 0
+              git checkout -- data/desk/portfolio.json
             fi
-            git add data/desk/portfolio.json
-            git commit -q -m "Рахунок: перевірка $(date -u +%H:%M) UTC"
+            python3 scripts/oi_funding.py || { echo "::warning::oi_funding не спрацював"; git checkout -- data/oi_funding.json data/oi_signals.jsonl; }
+            git add data/desk/portfolio.json data/oi_funding.json data/oi_signals.jsonl
+            if git diff --staged --quiet; then echo "змін немає"; exit 0; fi
+            git commit -q -m "Рахунок і OI: перевірка $(date -u +%H:%M) UTC"
             git push origin HEAD:main && exit 0
             sleep 20   # хтось запушив раніше — беремо свіжий main і рахуємо ще раз
           done

@@ -11,7 +11,11 @@ name: macro-snapshot
 
 on:
   schedule:
-    - cron: '0 11 * * *'   # каждый день 11:00 UTC (~1 ч до рутины)
+    # GitHub запізнює розклад на 5–9 год (грудень 2026: знімок «11:00» приходив о 15–20 UTC, тобто ПІСЛЯ рутини 12:08,
+    # і методи працювали зі вчорашніми даними). Тому ранні слоти: хоча б один встигає до 12:00.
+    - cron: '23 2 * * *'
+    - cron: '41 5 * * *'
+    - cron: '17 9 * * *'
   workflow_dispatch: {}    # можно запустить вручную кнопкой
 
 permissions:
@@ -80,6 +84,11 @@ jobs:
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
         run: python3 scripts/skew.py || echo "skew failed, skip"
 
+      - name: OI x funding — who opens positions, rule, signal journal (Coinalyze / OKX, BTC+ETH)
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: python3 scripts/oi_funding.py || echo "oi_funding failed, skip"
+
       - name: Order book imbalance + taker delta for Savage (OKX, Coinbase)
         run: python3 scripts/orderbook.py --snapshots 5 --gap 30 || echo "orderbook failed, skip"
 
@@ -97,7 +106,8 @@ jobs:
                    data/derivs.json data/derivs_state.json data/directions.json data/liqmap.json \
                    data/options_BTC.json data/options_ETH.json data/options_ladder.json data/ta_levels.json data/orderbook.json \
                    data/desk/cme_gaps.json \
-                   data/polymarket.json data/skew.json data/night.json data/signals.jsonl; do
+                   data/polymarket.json data/skew.json data/night.json data/signals.jsonl \
+                   data/oi_funding.json data/oi_signals.jsonl; do
             [ -e "$f" ] && git add "$f" || true
           done
           if git diff --staged --quiet; then
@@ -105,6 +115,6 @@ jobs:
           else
             git commit -m "Снимок данных $(date -u +%Y-%m-%d) (макро + кросс-активы + деривативы + табло v2)"
             # гілка, з якої запущено workflow (не main): ручний запуск на board-v2 не перебазує її на main
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

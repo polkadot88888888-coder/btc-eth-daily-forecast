@@ -65,7 +65,7 @@
    (новый файл `git checkout` не удаляет — без `rm` он уйдёт в пуш),
    табло останется на вчерашнем. Затем:
    ```
-   git add data/desk
+   git add data/desk data/oi_funding.json data/oi_signals.jsonl
    git commit -m "Табло v3 <DATE>"
    git push
    ```

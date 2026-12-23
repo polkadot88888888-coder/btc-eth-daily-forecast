@@ -80,7 +80,7 @@ def section(t):
 def freshness():
     section("Свіжість даних (старше 20 год → «даних немає: <джерело>»)")
     files = [("options_ladder.json", "generated_at"), ("ta_levels.json", "generated_at"), ("orderbook.json", "generated_at"),
-             ("night.json", "generated_at"), ("skew.json", "generated_at"), ("derivs.json", "updated"),
+             ("oi_funding.json", "generated_at"), ("night.json", "generated_at"), ("skew.json", "generated_at"), ("derivs.json", "updated"),
              ("liqmap.json", "fetched_at_utc")]
     out = []
     for f, key in files:
@@ -263,6 +263,31 @@ def flows_context():
               f'range_pos_pct {r.get("pos_pct")}')
 
 
+def oi_funding():
+    """Фільтр H для всіх методів: хто відкриває позиції, місце, режим, правило і його вага."""
+    section("OI × фандинг (фільтр H, для ВСІХ методів; самому не перераховувати)")
+    d = rj("data", "oi_funding.json") or {}
+    a = age_h(d.get("generated_at")) if d.get("generated_at") else None
+    if a is None or a > 20:
+        print("даних немає: oi_funding" + ("" if a is None else f" ({a:.0f} год)") + " → python3 scripts/oi_funding.py")
+        return
+    for cur in ("BTC", "ETH"):
+        x = (d.get("assets") or {}).get(cur)
+        if not x:
+            continue
+        r = (d.get("rules") or {}).get(x.get("rule") or "")
+        print(f'{cur} ({num(age_h(x["at"]), "{:.0f}")} год, {x.get("source")}): {x.get("who_text")} · OI 24г {num(x.get("oi_chg24_pct"))}% · '
+              f'фандинг {num(x.get("funding"), "{:.4f}")}% (зміна {num(x.get("funding_chg24"), "{:+.4f}")}) · {x.get("regime")} · '
+              f'місце {x.get("place")} ({num((x.get("range_pos") or 0) * 100, "{:.0f}")}% 20-ден. діапазону)')
+        if r:
+            print(f'  правило {x["rule"]}: {r["verdict"]} — {r["say"]} {r["do"]} Вплив: '
+                  + ("+1 бал лонгу, шорт ≤C" if r.get("weight") else "підказка, оцінку не міняє")
+                  + (f' · вихід, коли OI ≤ {num(x["oi_exit"], "{:.0f}")}' if x.get("oi_exit") else ""))
+        else:
+            print("  правило: немає → «OI і фандинг перекосу не показують»")
+        print("  T9: " + ", ".join(f'{"+" if c["ok"] else "–"} {c["label"].lower()}' for c in x.get("checklist") or []))
+
+
 def claude(offline):
     section("Claude (claude.md §3–§9): метрики, експірація за §4, ноги за §5")
     if offline:
@@ -417,9 +442,17 @@ def main(argv=None):
                            capture_output=True, text=True, timeout=60)
         except (OSError, subprocess.SubprocessError):
             pass
+        oi_at = (rj("data", "oi_funding.json") or {}).get("generated_at")
+        if not oi_at or (age_h(oi_at) or 0) > 3:   # запис Actions свіжий — не чіпаємо (там Binance, тут запасний OKX)
+            try:
+                subprocess.run([sys.executable, os.path.join(HERE, "oi_funding.py")], cwd=ROOT,
+                               capture_output=True, text=True, timeout=90)
+            except (OSError, subprocess.SubprocessError):
+                pass
     freshness()
     ladder()
     levels()
+    oi_funding()
     savage(a.offline)
     doubletop()
     s13()
