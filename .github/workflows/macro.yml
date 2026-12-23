@@ -97,6 +97,12 @@ jobs:
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
         run: python3 scripts/night.py || echo "night failed, skip"
 
+      # Останнім із кроків Coinalyze: 24 запити, щоб не з'їсти хвилинний ліміт ключа в інших.
+      - name: Multi-exchange OI, funding, long/short, liquidations — Binance + Bybit + OKX (Coinalyze)
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
+        run: python3 scripts/doubletop.py || echo "::warning::doubletop не спрацював, лишився попередній файл"
+
       - name: Commit and push
         run: |
           git config user.name "macro-bot"
@@ -107,7 +113,7 @@ jobs:
                    data/options_BTC.json data/options_ETH.json data/options_ladder.json data/ta_levels.json data/orderbook.json \
                    data/desk/cme_gaps.json \
                    data/polymarket.json data/skew.json data/night.json data/signals.jsonl \
-                   data/oi_funding.json data/oi_signals.jsonl; do
+                   data/oi_funding.json data/oi_signals.jsonl data/doubletop.json; do
             [ -e "$f" ] && git add "$f" || true
           done
           if git diff --staged --quiet; then

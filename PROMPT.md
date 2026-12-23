@@ -97,8 +97,8 @@ curl -s "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instru
      COINALYZE_API_KEY) или `deribit` (OI + funding без ключа, запасной путь). Используй
      эти числа в разделе «Рынок сейчас»; если поле пустое (null) — просто не упоминай его.
    - **Мультибиржевые данные — `data/doubletop.json`** (DoubleTop/Coinalyze: Binance + Bybit + OKX;
-     фандинг, OI, ликвидации, лонг/шорт; плюс индекс страха/жадности акций США). Если файла нет или
-     `updated_utc` старше ~6 ч — пропусти. OI и ликвидации там в монетах, не в $. Используй как
+     фандинг, OI, ликвидации, лонг/шорт за 24 ч; пишет сам GitHub Action `scripts/doubletop.py`). Если файла нет или
+     `updated_utc` старше ~10 ч — пропусти; биржи из `missing` в сумму не вошли. OI и ликвидации там в монетах, не в $. Используй как
      подтверждение/противоречие к Deribit в отчёте, CARD и разборе методов табло.
    - **Карта ликвидаций (оценка) — готовый файл `data/liqmap.json`** (Action `scripts/liqmap.py`):
      ```

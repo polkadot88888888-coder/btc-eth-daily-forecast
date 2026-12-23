@@ -46,7 +46,8 @@ jobs:
               git checkout -- data/desk/portfolio.json
             fi
             python3 scripts/oi_funding.py || { echo "::warning::oi_funding не спрацював"; git checkout -- data/oi_funding.json data/oi_signals.jsonl; }
-            git add data/desk/portfolio.json data/oi_funding.json data/oi_signals.jsonl
+            python3 scripts/doubletop.py || { echo "::warning::doubletop не спрацював"; git checkout -- data/doubletop.json; }
+            git add data/desk/portfolio.json data/oi_funding.json data/oi_signals.jsonl data/doubletop.json
             if git diff --staged --quiet; then echo "змін немає"; exit 0; fi
             git commit -q -m "Рахунок і OI: перевірка $(date -u +%H:%M) UTC"
             git push origin HEAD:main && exit 0
