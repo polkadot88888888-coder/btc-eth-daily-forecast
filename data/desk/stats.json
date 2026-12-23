@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-20T12:14:49Z",
+ "updated": "2026-12-23T12:14:39Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 221,
-  "brier": 0.2046,
-  "brier_30d": 0.2182,
+  "n": 231,
+  "brier": 0.2049,
+  "brier_30d": 0.2188,
   "coin": 0.25,
-  "skill_pct": 18.2,
+  "skill_pct": 18.0,
   "by_type": [
    {
     "type": "touch",
-    "n": 155,
-    "brier": 0.2185
+    "n": 163,
+    "brier": 0.2203
    },
    {
     "type": "close",
-    "n": 37,
-    "brier": 0.2033
+    "n": 39,
+    "brier": 0.1949
    },
    {
     "type": "other",
@@ -46,21 +46,21 @@
    },
    {
     "bin": "0.3-0.4",
-    "p_mean": 0.34,
-    "hit_rate": 0.37,
-    "n": 54
+    "p_mean": 0.341,
+    "hit_rate": 0.382,
+    "n": 55
    },
    {
     "bin": "0.4-0.5",
-    "p_mean": 0.419,
-    "hit_rate": 0.481,
-    "n": 54
+    "p_mean": 0.421,
+    "hit_rate": 0.483,
+    "n": 58
    },
    {
     "bin": "0.5-0.6",
-    "p_mean": 0.514,
-    "hit_rate": 0.429,
-    "n": 7
+    "p_mean": 0.51,
+    "hit_rate": 0.4,
+    "n": 10
    },
    {
     "bin": "0.6-0.7",
@@ -76,9 +76,9 @@
    },
    {
     "bin": "0.8-0.9",
-    "p_mean": 0.821,
-    "hit_rate": 0.889,
-    "n": 9
+    "p_mean": 0.817,
+    "hit_rate": 0.909,
+    "n": 11
    },
    {
     "bin": "0.9-1.0",
@@ -263,12 +263,20 @@
    {
     "date": "2026-12-19",
     "brier_roll30": 0.2182
+   },
+   {
+    "date": "2026-12-20",
+    "brier_roll30": 0.2213
+   },
+   {
+    "date": "2026-12-21",
+    "brier_roll30": 0.2188
    }
   ]
  },
  "methodologies": {
   "savage": {
-   "published": 1,
+   "published": 2,
    "triggered": 0,
    "closed": 0,
    "wins": 0,
@@ -319,16 +327,16 @@
    "max_dd_r": null
   },
   "doubletop": {
-   "published": 7,
-   "triggered": 4,
-   "closed": 1,
-   "wins": 1,
+   "published": 8,
+   "triggered": 5,
+   "closed": 2,
+   "wins": 2,
    "losses": 0,
    "breakeven": 0,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": 1.37,
-   "expectancy_r": 1.37,
+   "avg_r": 1.385,
+   "expectancy_r": 1.385,
    "by_grade": {
     "A": {
      "n": 0,
@@ -336,9 +344,9 @@
      "avg_r": null
     },
     "B": {
-     "n": 0,
+     "n": 1,
      "win_rate": null,
-     "avg_r": null
+     "avg_r": 1.4
     },
     "C": {
      "n": 1,
@@ -347,15 +355,15 @@
     }
    },
    "last_30d": {
-    "n": 1,
+    "n": 2,
     "win_rate": null,
-    "avg_r": 1.37
+    "avg_r": 1.385
    },
    "by_type": {
     "linear": {
-     "n": 0,
+     "n": 1,
      "win_rate": null,
-     "avg_r": null
+     "avg_r": 1.4
     },
     "options": {
      "n": 1,
@@ -421,11 +429,11 @@
    "max_dd_r": null,
    "fit_counts": {
     "ok": 0,
-    "wait": 18,
-    "no": 93,
+    "wait": 19,
+    "no": 100,
     "no_data": 1
    },
-   "evaluated_days": 14
+   "evaluated_days": 15
   },
   "claude": {
    "published": 2,
@@ -492,10 +500,19 @@
   {
    "method": "doubletop",
    "id": "T2",
+   "n": 1,
+   "win_rate": null,
+   "avg_r": 1.4,
+   "last_seen": "2026-12-20",
+   "type": "linear"
+  },
+  {
+   "method": "doubletop",
+   "id": "T6",
    "n": 0,
    "win_rate": null,
    "avg_r": null,
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "type": "linear"
   },
   {
@@ -522,18 +539,18 @@
    "n": 0,
    "win_rate": null,
    "avg_r": null,
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-23",
    "type": "linear"
   }
  ],
  "picks": {
-  "n": 0,
+  "n": 1,
   "win_rate": null,
-  "avg_r": null,
+  "avg_r": 1.4,
   "baseline": {
    "name": "усі active-сетапи методів (модельна доріжка)",
    "win_rate": null,
-   "avg_r": 1.37
+   "avg_r": 1.385
   }
  },
  "signals": {
@@ -542,12 +559,12 @@
   "by_code": [
    {
     "code": "9b",
-    "n": 13,
-    "confirmed": 10,
-    "rate": 0.769,
+    "n": 15,
+    "confirmed": 11,
+    "rate": 0.733,
     "ci": [
-     0.497,
-     0.918
+     0.48,
+     0.891
     ]
    },
    {
@@ -560,11 +577,11 @@
   ]
  },
  "paper": {
-  "trades": 0,
+  "trades": 1,
   "win_rate": null,
-  "avg_r": null,
+  "avg_r": 1.4,
   "max_dd_pct": 0,
-  "equity": 500.0
+  "equity": 504.09
  },
  "weights": {
   "savage": 1.0,

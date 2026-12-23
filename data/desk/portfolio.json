@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-22T11:22:20Z",
+ "updated": "2026-12-23T12:14:39Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 504.09,
   "peak": 504.09,
-  "open_risk_usd": 0,
+  "open_risk_usd": 2.52,
   "return_total_pct": 0.82,
   "multiple": 1.0082,
   "max_drawdown_pct": 0.0,
@@ -94,8 +94,8 @@
   }
  ],
  "pace": {
-  "days_elapsed": 20,
-  "actual_daily_pct": 0.0407,
+  "days_elapsed": 21,
+  "actual_daily_pct": 0.0388,
   "required": [
    {
     "years": 1,
@@ -125,7 +125,7 @@
   ],
   "expectancy_r": 1.4,
   "trades_needed": 663,
-  "eta_years": 36.3
+  "eta_years": 38.1
  },
  "realism": {
   "verdict": "unrealistic",
@@ -140,7 +140,78 @@
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
- "open": [],
+ "open": [
+  {
+   "id": "PT-2026-12-23-1",
+   "opened": "2026-12-23",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 46140,
+     "hi": 46410
+    },
+    "stop": 45800,
+    "targets": [
+     47330,
+     47416
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 122.77,
+    "qty": 0.002653,
+    "leverage": 0.24,
+    "legs": [],
+    "valid_until": "2026-12-23T19:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-23-2",
+   "opened": "2026-12-23",
+   "method": "doubletop",
+   "setup_id": "dt-t6-btc",
+   "pick_rank": 2,
+   "asset": "BTC",
+   "side": "short",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47993,
+     "hi": 48452
+    },
+    "stop": 49650,
+    "targets": [
+     47330,
+     46140
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 42.57,
+    "qty": 0.000883,
+    "leverage": 0.08,
+    "legs": [],
+    "valid_until": "2026-12-25T12:00:00Z"
+   }
+  }
+ ],
  "ledger": [
   {
    "id": "PT-2026-12-02-1",
@@ -645,6 +716,11 @@
   },
   {
    "date": "2026-12-22",
+   "equity": 504.09,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-23",
    "equity": 504.09,
    "drawdown_pct": 0.0
   }
