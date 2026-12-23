@@ -1,20 +1,20 @@
 {
-  "fetched_at_utc": "2026-12-23 03:49:34Z",
-  "fetched_at_unix": 1797997774,
+  "fetched_at_utc": "2026-12-23 12:40:52Z",
+  "fetched_at_unix": 1798029652,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
     "SP500": {
       "name": "S&P 500 (индекс)",
-      "date": "2026-12-21",
-      "value": 7349.16,
-      "pct_change": 0.66
+      "date": "2026-12-22",
+      "value": 7318.07,
+      "pct_change": -0.42
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
-      "date": "2026-12-21",
-      "value": 25017.28,
-      "pct_change": 0.52
+      "date": "2026-12-22",
+      "value": 24745.98,
+      "pct_change": -1.08
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",

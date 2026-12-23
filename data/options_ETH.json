@@ -2,11 +2,11 @@
   "currency": "ETH",
   "expiry": "2026-12-25",
   "code": "25DEC26",
-  "spot": 1519.63,
+  "spot": 1521.66,
   "max_pain": 1770.0,
   "pc": 0.41,
   "call_oi": 615096.0,
-  "put_oi": 253528.0,
+  "put_oi": 253493.0,
   "wall_call": 3200.0,
   "wall_put": 1500.0,
   "strikes": [
@@ -93,7 +93,7 @@
     {
       "k": 1520.0,
       "c": 1065.0,
-      "p": 1461.0
+      "p": 1426.0
     },
     {
       "k": 1540.0,
@@ -336,13 +336,13 @@
       "p": 1415.0
     }
   ],
-  "updated": 1798027793,
+  "updated": 1798029662,
   "asset": "ETH",
-  "dte": 1.83,
+  "dte": 1.8,
   "pc_ratio": 0.41,
-  "atm_iv": 66.0,
-  "em_1sigma_usd": 71,
-  "max_pain_sigma": 3.53,
+  "atm_iv": 67.2,
+  "em_1sigma_usd": 72,
+  "max_pain_sigma": 3.46,
   "top_calls": [
     {
       "strike": 3200.0,
@@ -390,19 +390,19 @@
   "put_payout_at": [
     {
       "price": 1500.0,
-      "usd": 81040900
+      "usd": 81040200
     },
     {
       "price": 1400.0,
-      "usd": 95550250
+      "usd": 95546050
     },
     {
       "price": 1300.0,
-      "usd": 112276640
+      "usd": 112268940
     }
   ],
   "oi_share_pct": 45.4,
-  "selection": "вручную",
+  "selection": "ближайшая с OI ≥ 3% (45.4%)",
   "source": "deribit",
-  "generated_at": "2026-12-23T12:09:53Z"
+  "generated_at": "2026-12-23T12:41:02Z"
 }
