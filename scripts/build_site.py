@@ -2720,7 +2720,7 @@ def setup_card(s, C):
         nb = "\u00a0"   # нерозривний пробіл: «TP2 60 600» не розривається посередині пари
         lv = " · ".join(x.replace(" ", nb) for x in [f'стоп {kfmt(s.get("stop"))}', f'вхід {zone_txt(s.get("entry"))}']
                         + [f"TP{i + 1} {kfmt(t)}" for i, t in enumerate(tps)])
-        under = f'<div class="cap mono lvline">{lv}</div>'
+        under = f'<div class="cap mono lvline dk">{lv}</div>'
         extra = ""
     vu = s.get("valid_until")
     vu_t = f"Діє до {dmhm(vu)} UTC" if vu else ""
@@ -2812,7 +2812,7 @@ def render_setups(C):
                      f'<span>{esc(SIDE.get(t.get("side"), t.get("side", "")))} {esc(t.get("asset", ""))} · {esc(INSTR.get(t.get("instrument"), t.get("instrument", "")))}</span>'
                      f'<span class="mono">ризик {usd(pl.get("risk_usd"))}</span>'
                      f'<span class="st watch">{esc(PT_STATUS.get(t.get("status"), t.get("status", "")))}</span></div>')
-        body += f'<div class="card plans"><div class="h">Паперові плани дня</div>{rows}{mean("Плани виконує лише скрипт за 5-хв свічками після факту; реальних ордерів немає.")}</div>'
+        body += f'<details class="more box"><summary><span>Плани для навчального рахунку · {len(plans)}</span></summary>{rows}{mean("Плани виконує лише скрипт за 5-хв свічками після факту; реальних ордерів немає.")}</details>'
     return section("setups", "Сетапи", body,
                    sub="Літера — якість за правилами методу: A сильний, B середній, C слабкий.")
 
