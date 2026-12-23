@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-23T12:14:39Z",
+ "updated": "2026-12-23T15:41:44Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -149,8 +149,11 @@
    "pick_rank": 1,
    "asset": "BTC",
    "side": "long",
-   "status": "planned",
-   "fill": null,
+   "status": "open",
+   "fill": {
+    "price": 46419.28,
+    "at": "2026-12-23T14:30:00Z"
+   },
    "exit": null,
    "r_multiple": null,
    "pnl_usd": null,
