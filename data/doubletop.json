@@ -1,80 +1,74 @@
 {
- "updated_utc": "2026-12-20T04:20:00Z",
- "source": "DoubleTop → Coinalyze (Binance .A, Bybit .6, OKX .3)",
+ "updated_utc": "2026-12-23T13:17:59Z",
+ "source": "Coinalyze (Binance .A, Bybit .6, OKX .3) — те же данные, что в DoubleTop",
  "units": "OI и ликвидации — в монетах (BTC/ETH), не в $; funding — % за 8 ч; long_short — доля аккаунтов",
- "window_oi_ls": "последние 24 ч, часовые свечи",
- "window_liq": "с 00:00 UTC сегодняшнего дня (неполные сутки)",
+ "window": "последние 24 ч, часовые свечи (OI, long/short, ликвидации)",
  "coins": {
   "BTC": {
    "oi_coins": {
-    "binance": 112979.6,
-    "bybit": 65559.3,
-    "okx": 31660.5
+    "binance": 116725.9,
+    "bybit": 67361.2,
+    "okx": 32325.1
    },
-   "oi_total_coins": 210199.4,
-   "oi_chg_24h_pct": -1.47,
+   "oi_total_coins": 216412.2,
+   "oi_chg_24h_pct": 2.27,
    "funding_8h_pct": {
     "binance": 0.01,
-    "bybit": 0.01,
-    "okx": 0.00617
+    "bybit": 0.00782,
+    "okx": 0.01
    },
-   "funding_avg_8h_pct": 0.0087,
+   "funding_avg_8h_pct": 0.00927,
    "long_short": {
     "binance": {
-     "ratio": 1.9257,
-     "long_pct": 65.82,
-     "ratio_24h_ago": 2.1837
+     "ratio": 2.0572,
+     "long_pct": 67.29,
+     "ratio_24h_ago": 2.3761
     },
     "bybit": {
-     "ratio": 2.0441,
-     "long_pct": 67.15,
-     "ratio_24h_ago": 2.3887
+     "ratio": 2.3267,
+     "long_pct": 69.94,
+     "ratio_24h_ago": 2.2196
     }
    },
    "liq_coins": {
-    "long": 154.0,
-    "short": 5.58
+    "long": 839.9,
+    "short": 2465.99
    },
-   "liq_side": "лонги"
+   "liq_side": "шорты",
+   "missing": []
   },
   "ETH": {
    "oi_coins": {
-    "binance": 2903985.1,
-    "bybit": 841022.8,
-    "okx": 718428.5
+    "binance": 2720810.4,
+    "bybit": 748814.1,
+    "okx": 670166.3
    },
-   "oi_total_coins": 4463436.5,
-   "oi_chg_24h_pct": -0.16,
+   "oi_total_coins": 4139790.8,
+   "oi_chg_24h_pct": -1.93,
    "funding_8h_pct": {
-    "binance": 0.01,
-    "bybit": 0.00323,
-    "okx": 0.00337
+    "binance": -0.00026,
+    "bybit": 0.00266,
+    "okx": 0.00575
    },
-   "funding_avg_8h_pct": 0.0055,
+   "funding_avg_8h_pct": 0.00272,
    "long_short": {
     "binance": {
-     "ratio": 1.1839,
-     "long_pct": 54.21,
-     "ratio_24h_ago": 1.2758
+     "ratio": 1.8629,
+     "long_pct": 65.07,
+     "ratio_24h_ago": 1.9709
     },
     "bybit": {
-     "ratio": 2.4686,
-     "long_pct": 71.17,
-     "ratio_24h_ago": 2.6377
+     "ratio": 2.9277,
+     "long_pct": 74.54,
+     "ratio_24h_ago": 2.7566
     }
    },
    "liq_coins": {
-    "long": 1583.6,
-    "short": 277.55
+    "long": 9113.43,
+    "short": 27499.85
    },
-   "liq_side": "лонги"
+   "liq_side": "шорты",
+   "missing": []
   }
- },
- "us_stocks_fear_greed": {
-  "score": 40.4,
-  "rating": "fear",
-  "prev_close": 32.0,
-  "as_of": "2026-12-18",
-  "note": "это индекс акций США (CNN), не крипто"
  }
 }
