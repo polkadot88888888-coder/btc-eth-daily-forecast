@@ -1,6 +1,6 @@
 {
   "schema": "cme_gaps/v1",
-  "updated": "2026-12-24T09:02:24Z",
+  "updated": "2026-12-24T12:47:15Z",
   "ok": true,
   "source": "yahoo BTC=F 1h 730d",
   "params": {

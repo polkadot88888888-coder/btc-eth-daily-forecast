@@ -1,26 +1,26 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-24T09:02:26Z",
+  "generated_at": "2026-12-24T12:47:18Z",
   "ok": true,
   "skew_index": {
-    "value": 1,
-    "label": "лонги трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.17,
-        "price_chg_pct_4h": 1.9
+        "oi_chg_pct_4h": 0.0,
+        "price_chg_pct_4h": 1.06
       },
       "funding": {
         "score": 0,
         "funding_pct": 0.0096
       },
       "cvd": {
-        "score": 1,
-        "cvd_btc_4h": 3506.0
+        "score": 0,
+        "cvd_btc_4h": 362.0
       }
     },
-    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
       {
@@ -77,23 +77,23 @@
       },
       {
         "date": "2026-12-24",
-        "value": 1
+        "value": 0
       }
     ]
   },
   "signals_now": [],
   "inputs": {
-    "price": 48045.0,
-    "price_chg_pct_4h": 1.9014,
-    "oi": 116042.632,
-    "oi_chg_pct_4h": 0.1664,
-    "oi_up_max_pct": 0.4158,
-    "cvd_btc_4h": 3505.95,
+    "price": 48282.5,
+    "price_chg_pct_4h": 1.057,
+    "oi": 115566.137,
+    "oi_chg_pct_4h": 0.0035,
+    "oi_up_max_pct": 0.0035,
+    "cvd_btc_4h": 362.405,
     "funding_pct": 0.0096,
     "at_24h_low": false,
     "at_24h_high": true,
-    "liq_long_4h": 20.261,
-    "liq_short_4h": 180.198
+    "liq_long_4h": 22.448,
+    "liq_short_4h": 104.606
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -152,7 +152,7 @@
     },
     {
       "date": "2026-12-24",
-      "value": 1
+      "value": 0
     }
   ],
   "sources": {
@@ -163,8 +163,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-24T09:00:00Z",
+  "at": "2026-12-24T12:00:00Z",
   "signals_scanned": 3,
   "signals_logged": 0,
-  "backchecked": 1
+  "backchecked": 0
 }

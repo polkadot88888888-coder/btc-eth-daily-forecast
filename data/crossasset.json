@@ -2,9 +2,9 @@
   "tiles": [
     {
       "label": "Золото XAU",
-      "val": "$3,657",
-      "pct": "+1.87%",
-      "up": true
+      "val": "$3,638",
+      "pct": "-0.51%",
+      "up": false
     },
     {
       "label": "EUR/USD",
@@ -69,13 +69,13 @@
       "asset": "Золото",
       "kind": "защитный актив",
       "corr": -0.41,
-      "beta": -1.26,
-      "move": 1.87,
+      "beta": -1.29,
+      "move": 1.35,
       "dir": "down",
       "word": "давит BTC вниз",
       "days": 20,
       "stale": false
     }
   ],
-  "updated": 1798102935
+  "updated": 1798116428
 }
