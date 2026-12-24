@@ -1,7 +1,7 @@
 {
   "schema": "oi_funding/v1",
-  "generated_at": "2026-12-24T09:02:27Z",
-  "ok": true,
+  "generated_at": "2026-12-24T12:11:36Z",
+  "ok": false,
   "assets": {
     "BTC": {
       "price": 48045.0,
@@ -544,7 +544,10 @@
       }
     }
   },
-  "errors": [],
+  "errors": [
+    "BTC: https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network s",
+    "ETH: https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network s"
+  ],
   "rules": {
     "breakout_fuel": {
       "dir": "long",

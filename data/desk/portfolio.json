@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-23T21:14:28Z",
+ "updated": "2026-12-24T12:13:20Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 505.16,
   "peak": 505.16,
-  "open_risk_usd": 1.26,
+  "open_risk_usd": 2.52,
   "return_total_pct": 1.03,
   "multiple": 1.0103,
   "max_drawdown_pct": 0.0,
@@ -94,8 +94,8 @@
   }
  ],
  "pace": {
-  "days_elapsed": 21,
-  "actual_daily_pct": 0.0489,
+  "days_elapsed": 22,
+  "actual_daily_pct": 0.0467,
   "required": [
    {
     "years": 1,
@@ -125,7 +125,7 @@
   ],
   "expectancy_r": 1.025,
   "trades_needed": 904,
-  "eta_years": 26.0
+  "eta_years": 27.2
  },
  "realism": {
   "verdict": "unrealistic",
@@ -149,8 +149,11 @@
    "pick_rank": 2,
    "asset": "BTC",
    "side": "short",
-   "status": "planned",
-   "fill": null,
+   "status": "open",
+   "fill": {
+    "price": 47983.4,
+    "at": "2026-12-24T08:05:00Z"
+   },
    "exit": null,
    "r_multiple": null,
    "pnl_usd": null,
@@ -174,6 +177,41 @@
     "leverage": 0.08,
     "legs": [],
     "valid_until": "2026-12-25T12:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-24-1",
+   "opened": "2026-12-24",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47074,
+     "hi": 47458
+    },
+    "stop": 46700,
+    "targets": [
+     48100,
+     48381
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 105.46,
+    "qty": 0.002231,
+    "leverage": 0.21,
+    "legs": [],
+    "valid_until": "2026-12-24T19:00:00Z"
    }
   }
  ],
@@ -248,10 +286,14 @@
     "price": 48613.78,
     "at": "2026-12-09T12:14:48Z"
    },
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": 2.92,
+   "exit": {
+    "price": 48270.16,
+    "at": "2026-12-24T12:12:04Z",
+    "reason": "time"
+   },
+   "r_multiple": -0.52,
+   "pnl_usd": -94.22,
+   "fees_usd": 4.55,
    "note": "модельна доріжка: мінімальний контракт: ризик $183 > $2.50",
    "instrument": "option_spread",
    "plan": {
@@ -728,6 +770,11 @@
   },
   {
    "date": "2026-12-23",
+   "equity": 505.16,
+   "drawdown_pct": 0.0
+  },
+  {
+   "date": "2026-12-24",
    "equity": 505.16,
    "drawdown_pct": 0.0
   }
