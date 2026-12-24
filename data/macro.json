@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-24 12:47:06Z",
-  "fetched_at_unix": 1798116426,
+  "fetched_at_utc": "2026-12-24 16:34:41Z",
+  "fetched_at_unix": 1798130081,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
@@ -56,9 +56,9 @@
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
-      "date": "2026-12-22",
-      "value": 17.35,
-      "pct_change": 2.06
+      "date": "2026-12-23",
+      "value": 15.68,
+      "pct_change": -9.63
     }
   },
   "errors": {}

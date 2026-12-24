@@ -1,6 +1,6 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-24T12:49:43Z",
+  "generated_at": "2026-12-24T16:37:18Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
@@ -9,7 +9,7 @@
       "to_utc": "2026-12-24T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-24T12:49:43Z",
+    "checked_at": "2026-12-24T16:37:18Z",
     "metrics": [
       {
         "key": "price_move",

@@ -1,6 +1,6 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-24T12:47:18Z",
+  "generated_at": "2026-12-24T16:34:54Z",
   "ok": true,
   "skew_index": {
     "value": 0,
@@ -8,8 +8,8 @@
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.0,
-        "price_chg_pct_4h": 1.06
+        "oi_chg_pct_4h": 0.13,
+        "price_chg_pct_4h": 2.2
       },
       "funding": {
         "score": 0,
@@ -17,7 +17,7 @@
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": 362.0
+        "cvd_btc_4h": 1129.0
       }
     },
     "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
@@ -83,17 +83,17 @@
   },
   "signals_now": [],
   "inputs": {
-    "price": 48282.5,
-    "price_chg_pct_4h": 1.057,
-    "oi": 115566.137,
-    "oi_chg_pct_4h": 0.0035,
-    "oi_up_max_pct": 0.0035,
-    "cvd_btc_4h": 362.405,
+    "price": 49342.5,
+    "price_chg_pct_4h": 2.1954,
+    "oi": 115712.161,
+    "oi_chg_pct_4h": 0.1264,
+    "oi_up_max_pct": 0.2165,
+    "cvd_btc_4h": 1129.043,
     "funding_pct": 0.0096,
     "at_24h_low": false,
     "at_24h_high": true,
-    "liq_long_4h": 22.448,
-    "liq_short_4h": 104.606
+    "liq_long_4h": 89.497,
+    "liq_short_4h": 410.112
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -163,7 +163,7 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-24T12:00:00Z",
+  "at": "2026-12-24T16:00:00Z",
   "signals_scanned": 3,
   "signals_logged": 0,
   "backchecked": 0
