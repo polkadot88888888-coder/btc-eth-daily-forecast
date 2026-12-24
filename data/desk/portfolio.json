@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-24T15:38:20Z",
+ "updated": "2026-12-24T21:14:51Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 503.65,
   "peak": 505.16,
-  "open_risk_usd": 1.26,
+  "open_risk_usd": 0,
   "return_total_pct": 0.73,
   "multiple": 1.0073,
   "max_drawdown_pct": 0.3,
@@ -140,43 +140,7 @@
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
- "open": [
-  {
-   "id": "PT-2026-12-24-1",
-   "opened": "2026-12-24",
-   "method": "savage",
-   "setup_id": "sav-a-btc",
-   "pick_rank": 1,
-   "asset": "BTC",
-   "side": "long",
-   "status": "planned",
-   "fill": null,
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": null,
-   "note": null,
-   "instrument": "perp",
-   "plan": {
-    "entry": {
-     "lo": 47074,
-     "hi": 47458
-    },
-    "stop": 46700,
-    "targets": [
-     48100,
-     48381
-    ],
-    "risk_pct": 0.25,
-    "risk_usd": 1.26,
-    "size_usd": 105.46,
-    "qty": 0.002231,
-    "leverage": 0.21,
-    "legs": [],
-    "valid_until": "2026-12-24T19:00:00Z"
-   }
-  }
- ],
+ "open": [],
  "ledger": [
   {
    "id": "PT-2026-12-02-1",
@@ -663,6 +627,41 @@
     "leverage": 0.08,
     "legs": [],
     "valid_until": "2026-12-25T12:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-24-1",
+   "opened": "2026-12-24",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "expired",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47074,
+     "hi": 47458
+    },
+    "stop": 46700,
+    "targets": [
+     48100,
+     48381
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 105.46,
+    "qty": 0.002231,
+    "leverage": 0.21,
+    "legs": [],
+    "valid_until": "2026-12-24T19:00:00Z"
    }
   }
  ],
