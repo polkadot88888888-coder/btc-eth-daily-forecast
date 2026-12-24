@@ -1,32 +1,28 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-23T16:41:34Z",
+  "generated_at": "2026-12-24T09:02:26Z",
   "ok": true,
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": 1,
+    "label": "лонги трохи переповнені",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.34,
-        "price_chg_pct_4h": -1.17
+        "oi_chg_pct_4h": 0.17,
+        "price_chg_pct_4h": 1.9
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.01
+        "funding_pct": 0.0096
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": 266.0
+        "score": 1,
+        "cvd_btc_4h": 3506.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
-      {
-        "date": "2026-12-10",
-        "value": 0
-      },
       {
         "date": "2026-12-11",
         "value": 0
@@ -78,30 +74,30 @@
       {
         "date": "2026-12-23",
         "value": 0
+      },
+      {
+        "date": "2026-12-24",
+        "value": 1
       }
     ]
   },
   "signals_now": [],
   "inputs": {
-    "price": 46636.0,
-    "price_chg_pct_4h": -1.1729,
-    "oi": 117076.608,
-    "oi_chg_pct_4h": 0.3376,
-    "oi_up_max_pct": 0.3376,
-    "cvd_btc_4h": 265.91,
-    "funding_pct": 0.01,
+    "price": 48045.0,
+    "price_chg_pct_4h": 1.9014,
+    "oi": 116042.632,
+    "oi_chg_pct_4h": 0.1664,
+    "oi_up_max_pct": 0.4158,
+    "cvd_btc_4h": 3505.95,
+    "funding_pct": 0.0096,
     "at_24h_low": false,
-    "at_24h_high": false,
-    "liq_long_4h": 118.693,
-    "liq_short_4h": 46.194
+    "at_24h_high": true,
+    "liq_long_4h": 20.261,
+    "liq_short_4h": 180.198
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
   "history": [
-    {
-      "date": "2026-12-10",
-      "value": 0
-    },
     {
       "date": "2026-12-11",
       "value": 0
@@ -153,6 +149,10 @@
     {
       "date": "2026-12-23",
       "value": 0
+    },
+    {
+      "date": "2026-12-24",
+      "value": 1
     }
   ],
   "sources": {
@@ -163,8 +163,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-23T16:00:00Z",
+  "at": "2026-12-24T09:00:00Z",
   "signals_scanned": 3,
   "signals_logged": 0,
-  "backchecked": 0
+  "backchecked": 1
 }
