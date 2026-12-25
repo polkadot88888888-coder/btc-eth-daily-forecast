@@ -8,8 +8,8 @@
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.45,
-      "why": "VIX ↓9.63% (прямая связь +0.15); Bitcoin ↑1.18% (обратная связь -0.32)",
+      "lean": -0.19,
+      "why": "VIX ↓9.63% (прямая связь +0.15); Bitcoin ↓0.85% (обратная связь -0.32)",
       "drivers": [
         {
           "from": "VIX",
@@ -24,10 +24,10 @@
           "from": "Bitcoin",
           "corr": -0.32,
           "src": "изм.",
-          "move": 1.18,
-          "push": "down",
+          "move": -0.85,
+          "push": "up",
           "stale": false,
-          "mag": 0.15104
+          "mag": 0.1088
         },
         {
           "from": "Nasdaq",
@@ -46,20 +46,11 @@
       "level": "$3,637",
       "move": 0.03,
       "stale": false,
-      "dir": "down",
-      "conf": "средняя",
-      "lean": -0.12,
-      "why": "Bitcoin ↑1.18% (обратная связь -0.18); VIX ↓9.63% (прямая связь +0.06)",
+      "dir": "flat",
+      "conf": "низкая",
+      "lean": 0.02,
+      "why": "VIX ↓9.63% (прямая связь +0.06); Bitcoin ↓0.85% (обратная связь -0.18)",
       "drivers": [
-        {
-          "from": "Bitcoin",
-          "corr": -0.18,
-          "src": "изм.",
-          "move": 1.18,
-          "push": "down",
-          "stale": false,
-          "mag": 0.08496
-        },
         {
           "from": "VIX",
           "corr": 0.06,
@@ -68,6 +59,15 @@
           "push": "down",
           "stale": false,
           "mag": 0.08254285714285715
+        },
+        {
+          "from": "Bitcoin",
+          "corr": -0.18,
+          "src": "изм.",
+          "move": -0.85,
+          "push": "up",
+          "stale": false,
+          "mag": 0.06119999999999999
         },
         {
           "from": "Доллар (DXY)",
@@ -83,8 +83,8 @@
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$50.4k",
-      "move": 1.18,
+      "level": "$49.4k",
+      "move": -0.85,
       "stale": false,
       "dir": "up",
       "conf": "средняя",
@@ -121,6 +121,6 @@
       ]
     }
   ],
-  "updated": 1798202192,
+  "updated": 1798216722,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }
