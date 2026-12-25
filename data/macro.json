@@ -1,6 +1,6 @@
 {
-  "fetched_at_utc": "2026-12-25 09:15:13Z",
-  "fetched_at_unix": 1798190113,
+  "fetched_at_utc": "2026-12-25 12:36:25Z",
+  "fetched_at_unix": 1798202185,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {

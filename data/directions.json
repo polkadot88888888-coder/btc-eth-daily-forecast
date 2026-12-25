@@ -8,8 +8,8 @@
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.35,
-      "why": "VIX ↓9.63% (прямая связь +0.15); Nasdaq ↑0.63% (обратная связь -0.17)",
+      "lean": -0.45,
+      "why": "VIX ↓9.63% (прямая связь +0.15); Bitcoin ↑1.18% (обратная связь -0.32)",
       "drivers": [
         {
           "from": "VIX",
@@ -21,6 +21,15 @@
           "mag": 0.20635714285714288
         },
         {
+          "from": "Bitcoin",
+          "corr": -0.32,
+          "src": "изм.",
+          "move": 1.18,
+          "push": "down",
+          "stale": false,
+          "mag": 0.15104
+        },
+        {
           "from": "Nasdaq",
           "corr": -0.17,
           "src": "изм.",
@@ -28,15 +37,6 @@
           "push": "down",
           "stale": false,
           "mag": 0.09736363636363636
-        },
-        {
-          "from": "Bitcoin",
-          "corr": -0.32,
-          "src": "изм.",
-          "move": 0.4,
-          "push": "down",
-          "stale": false,
-          "mag": 0.0512
         }
       ]
     },
@@ -48,9 +48,18 @@
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.07,
-      "why": "VIX ↓9.63% (прямая связь +0.06); Доллар (DXY) ↓0.10% (обратная связь -0.13)",
+      "lean": -0.12,
+      "why": "Bitcoin ↑1.18% (обратная связь -0.18); VIX ↓9.63% (прямая связь +0.06)",
       "drivers": [
+        {
+          "from": "Bitcoin",
+          "corr": -0.18,
+          "src": "изм.",
+          "move": 1.18,
+          "push": "down",
+          "stale": false,
+          "mag": 0.08496
+        },
         {
           "from": "VIX",
           "corr": 0.06,
@@ -68,23 +77,14 @@
           "push": "up",
           "stale": false,
           "mag": 0.04333333333333334
-        },
-        {
-          "from": "Bitcoin",
-          "corr": -0.18,
-          "src": "изм.",
-          "move": 0.4,
-          "push": "down",
-          "stale": false,
-          "mag": 0.0288
         }
       ]
     },
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$50.0k",
-      "move": 0.4,
+      "level": "$50.4k",
+      "move": 1.18,
       "stale": false,
       "dir": "up",
       "conf": "средняя",
@@ -121,6 +121,6 @@
       ]
     }
   ],
-  "updated": 1798190120,
+  "updated": 1798202192,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }
