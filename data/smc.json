@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T20:00:00Z",
+  "updated": "2026-12-25T21:15:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 49446.5,
+      "price": 49450.0,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -28,7 +28,7 @@
       "bias": 0,
       "ath": 126307.0,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 1,
       "zones": [],
       "zones_n": 0,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1576.4,
+      "price": 1573.9,
       "week": {
         "trend": -1,
         "stairs": 1,
@@ -61,7 +61,7 @@
       "bias": 0,
       "ath": 4957.05,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -94,7 +94,7 @@
       "bias": -1,
       "ath": 31616.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [
         {
@@ -142,7 +142,7 @@
       "bias": -1,
       "ath": 7897.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [
         {
