@@ -550,6 +550,10 @@ def dmhm(s):
     return dt.strftime("%d.%m %H:%M") if isinstance(dt, datetime) else "—"
 
 
+def iso_ts(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if isnum(ts) else None
+
+
 def dm(s):
     if not s:
         return "—"
@@ -2076,10 +2080,10 @@ def render_directions(dd, C):
 # ============================================================ 0. Навігація, шапка, банери
 
 # Табло v4: один розділ = один екран. Групи — у меню й нижній панелі, розділи групи — перемикачем угорі екрана.
-GROUPS = [("today", "Сьогодні", ["today"]), ("setups", "Сетапи", ["setups", "methods"]), ("levels", "Рівні", ["levels", "cme"]),
+GROUPS = [("today", "Сьогодні", ["today"]), ("setups", "Сетапи", ["setups", "methods", "smc"]), ("levels", "Рівні", ["levels", "cme"]),
           ("options", "Опціони", ["options"]), ("score", "Точність", ["forecasts", "stats", "paper"]),
           ("market", "Ринок", ["oi", "night", "pm", "bg"])]
-SEC_NAME = {"today": "Сьогодні", "setups": "Сетапи дня", "methods": "Чотири методи", "levels": "Рівні й графік", "cme": "Геп CME",
+SEC_NAME = {"today": "Сьогодні", "setups": "Сетапи дня", "methods": "Чотири методи", "smc": "Смарт мані", "levels": "Рівні й графік", "cme": "Геп CME",
             "options": "Опціони", "forecasts": "Прогнози", "stats": "Статистика", "paper": "Рахунок $500",
             "oi": "OI і фандинг", "night": "Ніч", "pm": "Polymarket", "bg": "Фон"}
 GROUP_OF = {x: k for k, _, xs in GROUPS for x in xs}
@@ -3845,6 +3849,98 @@ def render_methods(C):
                    sub="Чотири способи читати той самий ринок. Натисни, щоб побачити розбір.")
 
 
+# ============================================================ 8б. Смарт мані (scripts/smc.py)
+
+SMC_DIR = {1: ("вгору", "up"), -1: ("вниз", "down"), 0: ("без напряму", "mut")}
+
+
+def smc_wait(x):
+    """Одне речення: на якому кроці зупинився актив і чого він чекає."""
+    if x.get("position"):
+        return "Угода відкрита, чекаємо стоп або ціль."
+    if x.get("order"):
+        return "Сигнал є, чекаємо відкату до ціни входу."
+    w, d = g(x, "week", "trend") or 0, g(x, "day", "trend") or 0
+    if w != d:
+        return f"Тиждень дивиться {SMC_DIR[w][0]}, день {SMC_DIR[d][0]}. Чекаємо, поки збіжаться."
+    if not x.get("bias"):
+        return "Рух на тижні або дні ще не підтверджений удруге. Чекаємо."
+    if x.get("near_ath"):
+        return "Ціна біля історичного максимуму. Тут метод не торгує."
+    side = "лонг" if x["bias"] > 0 else "шорт"
+    if x.get("work"):
+        return ["", "Ціна в зоні. Чекаємо, поки знімуть найближчий екстремум на 5m.", "Екстремум знято. Чекаємо першу структуру.",
+                "Перша структура є. Чекаємо другу, після неї вхід."][min(x["work"], 3)]
+    zs = lst(x.get("zones"))
+    if zs:
+        z = zs[0]
+        return f"Шукаємо {side}. Найближча зона {z['tf']}: {fnum(z['lo'])}–{fnum(z['hi'])}, до неї {pct(z['dist_pct'], 1, True)}."
+    return f"Шукаємо {side}, але свіжої зони поруч немає."
+
+
+def smc_asset(sym, x):
+    w, d = g(x, "week", "trend") or 0, g(x, "day", "trend") or 0
+    same = w == d and w != 0
+    k = x.get("work") or 0
+    deal = bool(x.get("order") or x.get("position"))
+    steps = [(f'Тиждень {SMC_DIR[w][0]}, день {SMC_DIR[d][0]}', same), ("Рух підтверджено двічі", same and bool(x.get("bias"))),
+             ("Ціна дійшла до зони", deal or k >= 1), ("Зняли ліквідність на 5m", deal or k >= 2),
+             ("Дві структури, є сигнал", deal)]
+    out = (f'<div><div class="chh"><span class="cl {sym.lower()}">{sym}</span><b class="mono">{sum(ok for _, ok in steps)} з 5</b>'
+           + ('<span class="muted">дані старі</span>' if x.get("stale") else "") + "</div>"
+           + "".join(f'<div class="chk {"on" if ok else ""}"><i>{"✓" if ok else ""}</i>{esc(t)}</div>' for t, ok in steps)
+           + mean(smc_wait(x)))
+    o = x.get("position") or x.get("order")
+    if o:
+        r = f' · зараз {fnum(o.get("now_r"), 2, True)}R' if x.get("position") else ""
+        out += (f'<div class="cap mono">{"ЛОНГ" if o["side"] == "long" else "ШОРТ"} · вхід {fnum(o["entry"], 1)} · стоп {fnum(o["stop"], 1)} · '
+                f'ціль {fnum(o["tp"], 1)} ({esc(o["target"])}) · R/R {trim(o["rr"], 1)}{r}</div>')
+    return out + "</div>"
+
+
+def smc_row(name, st, note=""):
+    st = st or {}
+    n = st.get("n") or 0
+    v = lambda k, f: f(st[k]) if n and isnum(st.get(k)) else "—"  # noqa: E731
+    sr = st.get("sum_r")
+    if not n:
+        return (f'<tr><td data-l="Що"><b>{esc(name)}</b><span class="sd">{esc(note)}</span></td>'
+                '<td data-l="Угод" colspan="5" class="muted">ще немає</td></tr>')
+    tone = "" if not n or not isnum(sr) else " up" if sr > 0 else " down"
+    return (f'<tr><td data-l="Що"><b>{esc(name)}</b>' + (f'<span class="sd">{esc(note)}</span>' if note else "") + "</td>"
+            f'<td data-l="Угод" class="num mono">{n}</td><td data-l="У плюс" class="num mono">{v("win_pct", lambda a: fnum(a) + "%")}</td>'
+            f'<td data-l="Середня, R" class="num mono">{v("avg_r", lambda a: fnum(a, 2, True))}</td>'
+            f'<td data-l="Разом, R" class="num mono{tone}">{v("sum_r", lambda a: fnum(a, 1, True))}</td>'
+            f'<td data-l="Просадка, R" class="num mono">{v("max_dd_r", lambda a: fnum(a, 1))}</td></tr>')
+
+
+def render_smc(C):
+    S, B = C.get("smc") or {}, C.get("smc_bt") or {}
+    if not S.get("assets"):
+        return section("smc", "Смарт мані", empty("Смарт мані (smc.py)"))
+    since = f'на папері з {dm(S.get("since"))}, BTC, ETH, NQ, ES'
+    rows = smc_row("Наживо, за правилами", g(S, "live", "rules", "all"), since)
+    rows += smc_row("Наживо, вільніше", g(S, "live", "wide", "all"), "цілодобово, без згоди тижня")
+    for r in lst(B.get("rows")):
+        rows += smc_row(r["name"], r["stats"], r.get("note", ""))
+    tr = ""
+    for t in lst(S.get("trades"))[::-1][:10]:
+        tr += (f'<tr><td data-l="Вхід" class="mono">{dmhm(iso_ts(t["t_in"]))}</td><td data-l="Актив"><b>{esc(t["asset"])}</b> {"лонг" if t["side"] == "long" else "шорт"}{", вільніше" if t.get("v") == "wide" else ""}</td>'
+               f'<td data-l="Ціна" class="num mono">{fnum(t["entry"], 1)} → {fnum(t["exit"], 1)}</td><td data-l="Вихід">{esc(t["why"])}</td>'
+               f'<td data-l="Результат, R" class="num mono {"up" if t["r"] > 0 else "down"}">{fnum(t["r"], 2, True)}</td></tr>')
+    trades = (f'<div class="tw"><table class="stab"><thead><tr><th>Вхід</th><th>Актив</th><th>Ціна</th><th>Вихід</th><th>R</th></tr></thead><tbody>{tr}</tbody></table></div>'
+              if tr else '<div class="cap">Закритих угод наживо ще немає.</div>')
+    A = S["assets"]
+    body = (card(f'<div class="kick">Де ми зараз <span class="cap0">{dmhm(S.get("updated"))} UTC</span></div>'
+                 f'<div class="chg2">{"".join(smc_asset(k, A[k]) for k in ("BTC", "ETH", "NQ", "ES") if A.get(k))}</div>')
+            + card('<div class="kick">Як це відпрацьовує</div><div class="tw"><table class="stab"><thead><tr><th>Що</th><th>Угод</th><th>У плюс</th>'
+                   f'<th>Середня, R</th><th>Разом, R</th><th>Просадка, R</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                   + mean(B.get("verdict", "") + " 1R — ризик однієї угоди, комісії враховано."))
+            + card(f'<div class="kick">Останні угоди наживо</div>{trades}'))
+    return section("smc", "Смарт мані", body,
+                   sub="Скрипт сам шукає входи за правилами Smart Money на BTC, ETH, NQ та ES і веде рахунок на папері. Угод не відкриває.")
+
+
 # ============================================================ 9. Прогнози
 
 def frow(o):
@@ -5206,6 +5302,7 @@ def build(args):
          "crossasset": load_json("crossasset.json"), "directions": load_json("directions.json"),
          "liqmap": load_json("liqmap.json"), "dvol": dvol,
          "oi": {} if sample else load_json("oi_funding.json"), "ta": {} if sample else load_json("ta_levels.json"),
+         "smc": {} if sample else load_json("smc.json"), "smc_bt": {} if sample else load_json("smc_backtest.json"),
          "date": (day or {}).get("date") or today}
     C["ladder"], C["ladder_note"] = build_ladder(day, now, sample)
     # Єдина «ціна зараз» для всієї сторінки: hero, позиції сетапів, опціони, геп CME.
@@ -5227,7 +5324,7 @@ def build(args):
     blocks = [(render_mtop, None, "шапка"), (render_seg, None, "перемикач"), (render_banners, None, "банери"),
               (render_today, "today", "Сьогодні"), (render_levels, "levels", "Рівні"),
               (render_setups, "setups", "Сетапи"),
-              (render_methods, "methods", "Методи"), (render_options, "options", "Опціони"),
+              (render_methods, "methods", "Методи"), (render_smc, "smc", "Смарт мані"), (render_options, "options", "Опціони"),
               (render_oi, "oi", "OI і фандинг"), (render_night, "night", "Ніч"), (render_cme, "cme", "Геп CME"), (render_pm, "pm", "Polymarket"),
               (render_forecasts, "forecasts", "Прогнози"),
               (render_stats, "stats", "Статистика"), (render_paper, "paper", "500$ → 5M · папір"),
