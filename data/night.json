@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-24T16:37:18Z",
+  "generated_at": "2026-12-25T09:17:49Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-23T21:30:00Z",
-      "to_utc": "2026-12-24T06:30:00Z",
+      "from_utc": "2026-12-24T21:30:00Z",
+      "to_utc": "2026-12-25T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-24T16:37:18Z",
+    "checked_at": "2026-12-25T09:17:49Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 1.17,
+        "value": 0.93,
         "unit": "%",
         "threshold": 1.5,
         "triggered": false,
-        "detail": "напрям ▲; мінімум ночі $46 798, максимум $47 936"
+        "detail": "напрям ▲; мінімум ночі $48 388, максимум $49 857"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 130,
+        "value": 195,
         "unit": "BTC",
         "threshold": 300,
         "triggered": false,
-        "detail": "лонги 18 / шорти 112 (Binance-перп, Coinalyze)"
+        "detail": "лонги 170 / шорти 26 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": -1.24,
+        "value": -3.08,
         "unit": "%",
         "threshold": 4.0,
         "triggered": false,
-        "detail": "OI 115.6 тис. BTC, Binance-перп"
+        "detail": "OI 116.2 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": 0.01,
+        "value": 0.0058,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,20 +50,20 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": 3066,
+        "value": 4186,
         "unit": "BTC",
         "threshold": 4000,
-        "triggered": false,
+        "triggered": true,
         "detail": "Coinalyze, Binance-перп"
       },
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 63.3,
+        "value": 63.5,
         "unit": "п.",
         "threshold": 45,
         "triggered": true,
-        "detail": "найбільша зміна за 4 год -0.6 п."
+        "detail": "найбільша зміна за 4 год -2.2 п."
       },
       {
         "key": "blocks",
@@ -72,15 +72,24 @@
         "unit": "шт.",
         "threshold": 1,
         "triggered": false,
-        "detail": "переглянуто угод: 1342"
+        "detail": "переглянуто угод: 1468"
       }
     ],
     "blocks": [],
-    "signals": [],
-    "alarms_count": 1,
+    "signals": [
+      {
+        "code": "9a",
+        "at": "2026-12-25T02:00:00Z",
+        "fuel": "none",
+        "text": "CVD перпа за 4 год +4 186 BTC: дуже сильні ринкові купівлі.",
+        "check_due": "2026-12-26T02:00:00Z",
+        "result": null
+      }
+    ],
+    "alarms_count": 2,
     "verdict": {
-      "futures": "Ліквідації спокійні. OI змінювався до -1.2% за 4 год. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL 63.3 — вище 45: опціони дорогі, купувати рух дорого."
+      "futures": "Ліквідації спокійні. OI змінювався до -3.1% за 4 год. Палива для сквізу за сигналами №9 немає.",
+      "options": "DVOL 63.5 — вище 45: опціони дорогі, купувати рух дорого."
     },
     "sources": [
       "coinalyze",
@@ -88,30 +97,26 @@
     ]
   },
   "skew_index": {
-    "value": 1,
-    "label": "лонги трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -0.51,
-        "price_chg_pct_4h": 0.95
+        "oi_chg_pct_4h": 1.31,
+        "price_chg_pct_4h": 0.74
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.01
+        "funding_pct": 0.0058
       },
       "cvd": {
-        "score": 1,
-        "cvd_btc_4h": 2525.0
+        "score": 0,
+        "cvd_btc_4h": -53.0
       }
     },
-    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
-      {
-        "date": "2026-12-11",
-        "value": 0
-      },
       {
         "date": "2026-12-12",
         "value": 1
@@ -162,7 +167,11 @@
       },
       {
         "date": "2026-12-24",
-        "value": 1
+        "value": 0
+      },
+      {
+        "date": "2026-12-25",
+        "value": 0
       }
     ]
   },
