@@ -1,6 +1,6 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-26T08:50:56Z",
+  "generated_at": "2026-12-26T11:55:50Z",
   "ok": true,
   "skew_index": {
     "value": 1,
@@ -8,16 +8,16 @@
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 1.06,
-        "price_chg_pct_4h": 0.42
+        "oi_chg_pct_4h": -0.6,
+        "price_chg_pct_4h": 0.84
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.002
+        "funding_pct": 0.0089
       },
       "cvd": {
         "score": 1,
-        "cvd_btc_4h": 3691.0
+        "cvd_btc_4h": 3004.0
       }
     },
     "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
@@ -81,19 +81,28 @@
       }
     ]
   },
-  "signals_now": [],
+  "signals_now": [
+    {
+      "code": "9d",
+      "at": "2026-12-26T11:00:00Z",
+      "fuel": "short_squeeze",
+      "text": "Ціна на мінімумі 24 год, а CVD +3004 BTC: продажі поглинають (дивергенція).",
+      "check_due": "2026-12-27T11:00:00Z",
+      "result": null
+    }
+  ],
   "inputs": {
-    "price": 49198.5,
-    "price_chg_pct_4h": 0.4174,
-    "oi": 116909.202,
-    "oi_chg_pct_4h": 1.0588,
-    "oi_up_max_pct": 1.0588,
-    "cvd_btc_4h": 3691.2,
-    "funding_pct": 0.002,
-    "at_24h_low": false,
+    "price": 49356.0,
+    "price_chg_pct_4h": 0.8438,
+    "oi": 116835.072,
+    "oi_chg_pct_4h": -0.6018,
+    "oi_up_max_pct": -0.0634,
+    "cvd_btc_4h": 3004.263,
+    "funding_pct": 0.0089,
+    "at_24h_low": true,
     "at_24h_high": false,
-    "liq_long_4h": 26.268,
-    "liq_short_4h": 13.773
+    "liq_long_4h": 35.356,
+    "liq_short_4h": 32.099
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -163,8 +172,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-26T08:00:00Z",
+  "at": "2026-12-26T11:00:00Z",
   "signals_scanned": 3,
   "signals_logged": 1,
-  "backchecked": 3
+  "backchecked": 0
 }
