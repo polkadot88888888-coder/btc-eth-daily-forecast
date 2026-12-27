@@ -1,73 +1,73 @@
 {
- "updated_utc": "2026-12-27T16:20:23Z",
+ "updated_utc": "2026-12-27T20:34:11Z",
  "source": "Coinalyze (Binance .A, Bybit .6, OKX .3) — те же данные, что в DoubleTop",
  "units": "OI и ликвидации — в монетах (BTC/ETH), не в $; funding — % за 8 ч; long_short — доля аккаунтов",
  "window": "последние 24 ч, часовые свечи (OI, long/short, ликвидации)",
  "coins": {
   "BTC": {
    "oi_coins": {
-    "binance": 119685.2,
-    "bybit": 71865.8,
-    "okx": 35365.6
+    "binance": 119540.3,
+    "bybit": 71864.4,
+    "okx": 35259.8
    },
-   "oi_total_coins": 226916.6,
-   "oi_chg_24h_pct": 1.44,
+   "oi_total_coins": 226664.5,
+   "oi_chg_24h_pct": 1.72,
    "funding_8h_pct": {
     "binance": -0.00144,
     "bybit": -1e-05,
-    "okx": -0.0025
+    "okx": 0.00475
    },
-   "funding_avg_8h_pct": -0.00132,
+   "funding_avg_8h_pct": 0.0011,
    "long_short": {
     "binance": {
-     "ratio": 1.2743,
-     "long_pct": 56.03,
-     "ratio_24h_ago": 1.412
+     "ratio": 1.2774,
+     "long_pct": 56.09,
+     "ratio_24h_ago": 1.4015
     },
     "bybit": {
-     "ratio": 1.7678,
-     "long_pct": 63.87,
-     "ratio_24h_ago": 1.7541
+     "ratio": 1.7793,
+     "long_pct": 64.02,
+     "ratio_24h_ago": 1.7571
     }
    },
    "liq_coins": {
-    "long": 171.65,
-    "short": 286.49
+    "long": 175.9,
+    "short": 337.38
    },
    "liq_side": "шорты",
    "missing": []
   },
   "ETH": {
    "oi_coins": {
-    "binance": 2831786.0,
-    "bybit": 771169.7,
-    "okx": 723832.4
+    "binance": 2831305.6,
+    "bybit": 772175.4,
+    "okx": 705701.5
    },
-   "oi_total_coins": 4326788.1,
-   "oi_chg_24h_pct": 2.96,
+   "oi_total_coins": 4309182.5,
+   "oi_chg_24h_pct": 2.71,
    "funding_8h_pct": {
     "binance": 0.00582,
     "bybit": 0.00157,
-    "okx": 0.00023
+    "okx": 0.00497
    },
-   "funding_avg_8h_pct": 0.00254,
+   "funding_avg_8h_pct": 0.00412,
    "long_short": {
     "binance": {
-     "ratio": 1.2316,
-     "long_pct": 55.19,
-     "ratio_24h_ago": 1.4988
+     "ratio": 1.2326,
+     "long_pct": 55.21,
+     "ratio_24h_ago": 1.4869
     },
     "bybit": {
-     "ratio": 2.5727,
-     "long_pct": 72.01,
-     "ratio_24h_ago": 2.6206
+     "ratio": 2.614,
+     "long_pct": 72.33,
+     "ratio_24h_ago": 2.6036
     }
    },
    "liq_coins": {
-    "long": 3867.99,
-    "short": 4226.81
+    "long": 3552.33,
+    "short": 4830.21
    },
-   "liq_side": "сбалансировано",
+   "liq_side": "шорты",
    "missing": []
   }
  }
