@@ -33,10 +33,10 @@
           "from": "Bitcoin",
           "corr": -0.32,
           "src": "изм.",
-          "move": 0.31,
+          "move": 0.32,
           "push": "down",
           "stale": false,
-          "mag": 0.03968
+          "mag": 0.04096
         }
       ]
     },
@@ -71,20 +71,20 @@
         },
         {
           "from": "Bitcoin",
-          "corr": -0.11,
+          "corr": -0.1,
           "src": "изм.",
-          "move": 0.31,
+          "move": 0.32,
           "push": "down",
           "stale": false,
-          "mag": 0.01364
+          "mag": 0.0128
         }
       ]
     },
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$49.3k",
-      "move": 0.31,
+      "level": "$49.7k",
+      "move": 0.32,
       "stale": false,
       "dir": "up",
       "conf": "средняя",
@@ -121,6 +121,6 @@
       ]
     }
   ],
-  "updated": 1798299869,
+  "updated": 1798362227,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }
