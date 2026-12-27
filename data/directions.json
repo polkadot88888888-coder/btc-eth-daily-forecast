@@ -8,8 +8,8 @@
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.39,
-      "why": "VIX ↓9.63% (прямая связь +0.15); Nasdaq ↑0.63% (обратная связь -0.17)",
+      "lean": -0.4,
+      "why": "VIX ↓9.63% (прямая связь +0.15); Bitcoin ↑0.79% (обратная связь -0.32)",
       "drivers": [
         {
           "from": "VIX",
@@ -21,6 +21,15 @@
           "mag": 0.20635714285714288
         },
         {
+          "from": "Bitcoin",
+          "corr": -0.32,
+          "src": "изм.",
+          "move": 0.79,
+          "push": "down",
+          "stale": false,
+          "mag": 0.10112
+        },
+        {
           "from": "Nasdaq",
           "corr": -0.17,
           "src": "изм.",
@@ -28,15 +37,6 @@
           "push": "down",
           "stale": false,
           "mag": 0.09736363636363636
-        },
-        {
-          "from": "Bitcoin",
-          "corr": -0.32,
-          "src": "изм.",
-          "move": 0.66,
-          "push": "down",
-          "stale": false,
-          "mag": 0.08448
         }
       ]
     },
@@ -73,18 +73,18 @@
           "from": "Bitcoin",
           "corr": -0.1,
           "src": "изм.",
-          "move": 0.66,
+          "move": 0.79,
           "push": "down",
           "stale": false,
-          "mag": 0.026400000000000003
+          "mag": 0.0316
         }
       ]
     },
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$49.9k",
-      "move": 0.66,
+      "level": "$50.0k",
+      "move": 0.79,
       "stale": false,
       "dir": "up",
       "conf": "средняя",
@@ -121,6 +121,6 @@
       ]
     }
   ],
-  "updated": 1798373076,
+  "updated": 1798388270,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }
