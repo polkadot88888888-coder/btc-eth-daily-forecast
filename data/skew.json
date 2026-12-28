@@ -1,26 +1,26 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-28T14:49:51Z",
+  "generated_at": "2026-12-28T20:08:46Z",
   "ok": true,
   "skew_index": {
-    "value": 1,
-    "label": "лонги трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -0.24,
-        "price_chg_pct_4h": 0.61
+        "oi_chg_pct_4h": -0.78,
+        "price_chg_pct_4h": 0.08
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0025
+        "funding_pct": 0.004
       },
       "cvd": {
-        "score": 1,
-        "cvd_btc_4h": 2848.0
+        "score": 0,
+        "cvd_btc_4h": -652.0
       }
     },
-    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
       {
@@ -77,23 +77,23 @@
       },
       {
         "date": "2026-12-28",
-        "value": 1
+        "value": 0
       }
     ]
   },
   "signals_now": [],
   "inputs": {
-    "price": 48584.5,
-    "price_chg_pct_4h": 0.6099,
-    "oi": 118401.368,
-    "oi_chg_pct_4h": -0.2378,
-    "oi_up_max_pct": 0.1178,
-    "cvd_btc_4h": 2847.807,
-    "funding_pct": 0.0025,
+    "price": 48556.5,
+    "price_chg_pct_4h": 0.0763,
+    "oi": 117725.055,
+    "oi_chg_pct_4h": -0.779,
+    "oi_up_max_pct": -0.1449,
+    "cvd_btc_4h": -651.927,
+    "funding_pct": 0.004,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 30.74,
-    "liq_short_4h": 50.361
+    "liq_long_4h": 40.033,
+    "liq_short_4h": 18.016
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -152,7 +152,7 @@
     },
     {
       "date": "2026-12-28",
-      "value": 1
+      "value": 0
     }
   ],
   "sources": {
@@ -163,8 +163,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-28T14:00:00Z",
-  "signals_scanned": 0,
-  "signals_logged": 0,
+  "at": "2026-12-28T20:00:00Z",
+  "signals_scanned": 2,
+  "signals_logged": 1,
   "backchecked": 0
 }
