@@ -6,50 +6,50 @@
       "level": "106.36",
       "move": 0.14,
       "stale": false,
-      "dir": "down",
-      "conf": "средняя",
-      "lean": -0.4,
-      "why": "Bitcoin ↑1.52% (обратная связь -0.31); VIX ↓5.48% (прямая связь +0.15)",
+      "dir": "flat",
+      "conf": "низкая",
+      "lean": 0.02,
+      "why": "Nasdaq ↓0.38% (обратная связь -0.18); Bitcoin ↑0.36% (обратная связь -0.31)",
       "drivers": [
-        {
-          "from": "Bitcoin",
-          "corr": -0.31,
-          "src": "изм.",
-          "move": 1.52,
-          "push": "down",
-          "stale": false,
-          "mag": 0.18847999999999998
-        },
         {
           "from": "VIX",
           "corr": 0.15,
           "src": "изм.",
           "move": -5.48,
           "push": "down",
-          "stale": false,
+          "stale": true,
           "mag": 0.11742857142857144
         },
         {
           "from": "Nasdaq",
-          "corr": -0.17,
+          "corr": -0.18,
           "src": "изм.",
-          "move": 0.63,
+          "move": -0.38,
+          "push": "up",
+          "stale": false,
+          "mag": 0.06218181818181817
+        },
+        {
+          "from": "Bitcoin",
+          "corr": -0.31,
+          "src": "изм.",
+          "move": 0.36,
           "push": "down",
           "stale": false,
-          "mag": 0.09736363636363636
+          "mag": 0.04464
         }
       ]
     },
     {
       "key": "Gold",
       "name": "Золото (XAU)",
-      "level": "$3,591",
-      "move": -1.26,
+      "level": "$3,610",
+      "move": 0.53,
       "stale": false,
       "dir": "down",
       "conf": "средняя",
-      "lean": -0.42,
-      "why": "VIX ↓5.48% (прямая связь +0.26); Доллар (DXY) ↑0.14% (обратная связь -0.25)",
+      "lean": -0.14,
+      "why": "Доллар (DXY) ↑0.14% (обратная связь -0.25); Bitcoin ↑0.36% (обратная связь -0.14)",
       "drivers": [
         {
           "from": "VIX",
@@ -57,7 +57,7 @@
           "src": "изм.",
           "move": -5.48,
           "push": "down",
-          "stale": false,
+          "stale": true,
           "mag": 0.20354285714285716
         },
         {
@@ -71,25 +71,25 @@
         },
         {
           "from": "Bitcoin",
-          "corr": -0.16,
+          "corr": -0.14,
           "src": "изм.",
-          "move": 1.52,
+          "move": 0.36,
           "push": "down",
           "stale": false,
-          "mag": 0.09728
+          "mag": 0.02016
         }
       ]
     },
     {
       "key": "BTC",
       "name": "Bitcoin",
-      "level": "$48.7k",
-      "move": 1.52,
+      "level": "$48.6k",
+      "move": 0.36,
       "stale": false,
-      "dir": "up",
+      "dir": "down",
       "conf": "средняя",
-      "lean": 0.72,
-      "why": "VIX ↓5.48% (обратная связь -0.52); Nasdaq ↑0.63% (прямая связь +0.40)",
+      "lean": -0.38,
+      "why": "Nasdaq ↓0.38% (прямая связь +0.43); Доллар (DXY) ↑0.14% (обратная связь -0.31)",
       "drivers": [
         {
           "from": "VIX",
@@ -97,30 +97,30 @@
           "src": "изм.",
           "move": -5.48,
           "push": "up",
-          "stale": false,
+          "stale": true,
           "mag": 0.40708571428571433
         },
         {
           "from": "Nasdaq",
-          "corr": 0.4,
+          "corr": 0.43,
           "src": "изм.",
-          "move": 0.63,
-          "push": "up",
+          "move": -0.38,
+          "push": "down",
           "stale": false,
-          "mag": 0.22909090909090907
+          "mag": 0.1485454545454545
         },
         {
-          "from": "Золото (XAU)",
-          "corr": -0.16,
+          "from": "Доллар (DXY)",
+          "corr": -0.31,
           "src": "изм.",
-          "move": -1.26,
-          "push": "up",
+          "move": 0.14,
+          "push": "down",
           "stale": false,
-          "mag": 0.22399999999999998
+          "mag": 0.1446666666666667
         }
       ]
     }
   ],
-  "updated": 1798488428,
+  "updated": 1798537637,
   "note": "Склонность на день из кросс-активного давления, не гарантия."
 }
