@@ -2,18 +2,18 @@
   "currency": "ETH",
   "expiry": "2027-01-01",
   "code": "1JAN27",
-  "spot": 1558.06,
+  "spot": 1546.64,
   "max_pain": 1530.0,
-  "pc": 1.32,
-  "call_oi": 37543.0,
-  "put_oi": 49630.0,
+  "pc": 1.33,
+  "call_oi": 37544.0,
+  "put_oi": 49877.0,
   "wall_call": 2000.0,
   "wall_put": 1200.0,
   "strikes": [
     {
       "k": 1050.0,
       "c": 0,
-      "p": 6325.0
+      "p": 6572.0
     },
     {
       "k": 1150.0,
@@ -117,7 +117,7 @@
     },
     {
       "k": 1700.0,
-      "c": 2110.0,
+      "c": 2111.0,
       "p": 75.0
     },
     {
@@ -131,13 +131,13 @@
       "p": 60.0
     }
   ],
-  "updated": 1798537638,
+  "updated": 1798552668,
   "asset": "ETH",
-  "dte": 2.93,
-  "pc_ratio": 1.32,
-  "atm_iv": 61.7,
-  "em_1sigma_usd": 86,
-  "max_pain_sigma": -0.33,
+  "dte": 2.75,
+  "pc_ratio": 1.33,
+  "atm_iv": 62.0,
+  "em_1sigma_usd": 83,
+  "max_pain_sigma": -0.2,
   "top_calls": [
     {
       "strike": 2000.0,
@@ -167,7 +167,7 @@
     },
     {
       "strike": 1050.0,
-      "oi": 6325.0
+      "oi": 6572.0
     },
     {
       "strike": 1150.0,
@@ -193,11 +193,11 @@
     },
     {
       "price": 1000.0,
-      "usd": 14153770
+      "usd": 14166120
     }
   ],
   "oi_share_pct": 7.7,
   "selection": "ближайшая с OI ≥ 3% (7.7%)",
   "source": "deribit",
-  "generated_at": "2026-12-29T09:47:18Z"
+  "generated_at": "2026-12-29T13:57:48Z"
 }
