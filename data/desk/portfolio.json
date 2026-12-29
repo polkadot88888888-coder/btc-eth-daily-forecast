@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-29T12:19:33Z",
+ "updated": "2026-12-29T22:08:40Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -677,10 +677,14 @@
     "price": 49996.0,
     "at": "2026-12-25T12:13:22Z"
    },
-   "exit": null,
-   "r_multiple": null,
-   "pnl_usd": null,
-   "fees_usd": 0.3,
+   "exit": {
+    "price": 48058.04,
+    "at": "2026-12-29T22:08:40Z",
+    "reason": "stop"
+   },
+   "r_multiple": -0.54,
+   "pnl_usd": -7.98,
+   "fees_usd": 0.59,
    "note": "модельна доріжка: найменший лот: ризик $15 > $2.52",
    "instrument": "option_spread",
    "plan": {

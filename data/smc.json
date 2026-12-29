@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-29T12:15:00Z",
+  "updated": "2026-12-29T22:05:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 48292.5,
+      "price": 48041.0,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1547.8,
+      "price": 1537.2,
       "week": {
         "trend": -1,
         "stairs": 1,
@@ -70,7 +70,7 @@
       "position": null
     },
     "NQ": {
-      "price": 28085.0,
+      "price": 28009.5,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -96,29 +96,14 @@
       "near_ath": false,
       "session": "off",
       "asia": 0,
-      "zones": [
-        {
-          "tf": "4H",
-          "kind": "FVG",
-          "lo": 29768.5,
-          "hi": 29785.75,
-          "dist_pct": 5.99
-        },
-        {
-          "tf": "4H",
-          "kind": "OB",
-          "lo": 29785.75,
-          "hi": 30009.0,
-          "dist_pct": 6.06
-        }
-      ],
-      "zones_n": 2,
+      "zones": [],
+      "zones_n": 0,
       "work": 0,
       "order": null,
       "position": null
     },
     "ES": {
-      "price": 7468.0,
+      "price": 7452.75,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -150,14 +135,14 @@
           "kind": "OB",
           "lo": 7687.5,
           "hi": 7746.25,
-          "dist_pct": 2.94
+          "dist_pct": 3.15
         },
         {
           "tf": "4H",
           "kind": "OB",
           "lo": 7756.25,
           "hi": 7794.25,
-          "dist_pct": 3.86
+          "dist_pct": 4.07
         }
       ],
       "zones_n": 2,
