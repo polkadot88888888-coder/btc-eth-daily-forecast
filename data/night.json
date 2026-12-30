@@ -1,6 +1,6 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-30T09:40:57Z",
+  "generated_at": "2026-12-30T13:11:55Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
@@ -9,7 +9,7 @@
       "to_utc": "2026-12-30T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-30T09:40:57Z",
+    "checked_at": "2026-12-30T13:11:55Z",
     "metrics": [
       {
         "key": "price_move",
@@ -59,11 +59,11 @@
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": null,
+        "value": 58.8,
         "unit": "п.",
         "threshold": 45,
-        "triggered": false,
-        "detail": "немає даних: DVOL Deribit"
+        "triggered": true,
+        "detail": "найбільша зміна за 4 год -1.5 п."
       },
       {
         "key": "blocks",
@@ -77,10 +77,10 @@
     ],
     "blocks": [],
     "signals": [],
-    "alarms_count": 1,
+    "alarms_count": 2,
     "verdict": {
       "futures": "Ліквідації спокійні. OI змінювався до +0.7% за 4 год. Різкий рух ціни 1.6% за годину. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL недоступний."
+      "options": "DVOL 58.8 — вище 45: опціони дорогі, купувати рух дорого."
     },
     "sources": [
       "coinalyze",
@@ -178,7 +178,5 @@
     "blocks": 1,
     "block_size": 200
   },
-  "errors": [
-    "dvol: https://www.deribit.com/api/v2/public/get_volatility_index_data: HTTP Error 400: Bad Request"
-  ]
+  "errors": []
 }

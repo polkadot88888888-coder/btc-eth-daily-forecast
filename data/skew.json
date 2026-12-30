@@ -1,26 +1,26 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2026-12-30T09:38:23Z",
+  "generated_at": "2026-12-30T13:09:32Z",
   "ok": true,
   "skew_index": {
-    "value": 1,
-    "label": "лонги трохи переповнені",
+    "value": 0,
+    "label": "рівновага",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": -0.79,
-        "price_chg_pct_4h": 1.91
+        "oi_chg_pct_4h": -0.35,
+        "price_chg_pct_4h": -0.31
       },
       "funding": {
         "score": 0,
         "funding_pct": 0.01
       },
       "cvd": {
-        "score": 1,
-        "cvd_btc_4h": 4087.0
+        "score": 0,
+        "cvd_btc_4h": -379.0
       }
     },
-    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
+    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
       {
@@ -77,32 +77,23 @@
       },
       {
         "date": "2026-12-30",
-        "value": 1
+        "value": 0
       }
     ]
   },
-  "signals_now": [
-    {
-      "code": "9a",
-      "at": "2026-12-30T09:00:00Z",
-      "fuel": "none",
-      "text": "CVD перпа за 4 год +4 087 BTC: дуже сильні ринкові купівлі.",
-      "check_due": "2026-12-31T09:00:00Z",
-      "result": null
-    }
-  ],
+  "signals_now": [],
   "inputs": {
-    "price": 48803.0,
-    "price_chg_pct_4h": 1.915,
-    "oi": 119034.378,
-    "oi_chg_pct_4h": -0.7871,
-    "oi_up_max_pct": 0.0944,
-    "cvd_btc_4h": 4087.405,
+    "price": 48650.5,
+    "price_chg_pct_4h": -0.3125,
+    "oi": 118621.545,
+    "oi_chg_pct_4h": -0.3468,
+    "oi_up_max_pct": 0.0155,
+    "cvd_btc_4h": -378.906,
     "funding_pct": 0.01,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 2.98,
-    "liq_short_4h": 107.298
+    "liq_long_4h": 11.32,
+    "liq_short_4h": 31.901
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -161,7 +152,7 @@
     },
     {
       "date": "2026-12-30",
-      "value": 1
+      "value": 0
     }
   ],
   "sources": {
@@ -172,8 +163,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2026-12-30T09:00:00Z",
-  "signals_scanned": 2,
-  "signals_logged": 1,
+  "at": "2026-12-30T13:00:00Z",
+  "signals_scanned": 0,
+  "signals_logged": 0,
   "backchecked": 0
 }
