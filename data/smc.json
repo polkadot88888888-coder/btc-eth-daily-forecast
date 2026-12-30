@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-29T22:05:00Z",
+  "updated": "2026-12-30T05:55:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 48041.0,
+      "price": 48601.5,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -28,7 +28,7 @@
       "bias": 0,
       "ath": 126307.0,
       "near_ath": false,
-      "session": "off",
+      "session": "asia",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1537.2,
+      "price": 1572.0,
       "week": {
         "trend": -1,
         "stairs": 1,
@@ -61,7 +61,7 @@
       "bias": 0,
       "ath": 4957.05,
       "near_ath": false,
-      "session": "off",
+      "session": "asia",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -70,7 +70,7 @@
       "position": null
     },
     "NQ": {
-      "price": 28009.5,
+      "price": 28156.25,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -94,7 +94,7 @@
       "bias": -1,
       "ath": 31616.5,
       "near_ath": false,
-      "session": "off",
+      "session": "asia",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -103,7 +103,7 @@
       "position": null
     },
     "ES": {
-      "price": 7452.75,
+      "price": 7468.25,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -127,7 +127,7 @@
       "bias": -1,
       "ath": 7897.5,
       "near_ath": false,
-      "session": "off",
+      "session": "asia",
       "asia": 0,
       "zones": [
         {
@@ -135,17 +135,10 @@
           "kind": "OB",
           "lo": 7687.5,
           "hi": 7746.25,
-          "dist_pct": 3.15
-        },
-        {
-          "tf": "4H",
-          "kind": "OB",
-          "lo": 7756.25,
-          "hi": 7794.25,
-          "dist_pct": 4.07
+          "dist_pct": 2.94
         }
       ],
-      "zones_n": 2,
+      "zones_n": 1,
       "work": 0,
       "order": null,
       "position": null
