@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-29T22:08:40Z",
+ "updated": "2026-12-30T02:13:23Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 503.08,
   "peak": 505.16,
-  "open_risk_usd": 0,
+  "open_risk_usd": 1.26,
   "return_total_pct": 0.62,
   "multiple": 1.0062,
   "max_drawdown_pct": 0.41,
@@ -140,7 +140,43 @@
   },
   "min_size_note": "Опціони рахунок $500 бере найменшим лотом (0.01 BTC, 0.1 ETH) і лише вузькими спредами: широкий спред і на такому лоті дає ризик понад 1,5%. Такі угоди йдуть у модельну доріжку методу в R."
  },
- "open": [],
+ "open": [
+  {
+   "id": "PT-2026-12-29-1",
+   "opened": "2026-12-29",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47642,
+     "hi": 48030
+    },
+    "stop": 47460,
+    "targets": [
+     48507,
+     49329
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 160.01,
+    "qty": 0.003345,
+    "leverage": 0.32,
+    "legs": [],
+    "valid_until": "2026-12-30T19:00:00Z"
+   }
+  }
+ ],
  "ledger": [
   {
    "id": "PT-2026-12-02-1",

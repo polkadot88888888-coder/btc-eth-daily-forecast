@@ -1,29 +1,29 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-25T12:13:26Z",
+ "updated": "2026-12-30T02:13:23Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 244,
-  "brier": 0.2015,
-  "brier_30d": 0.2069,
+  "n": 251,
+  "brier": 0.2018,
+  "brier_30d": 0.2041,
   "coin": 0.25,
-  "skill_pct": 19.4,
+  "skill_pct": 19.3,
   "by_type": [
+   {
+    "type": "touch",
+    "n": 175,
+    "brier": 0.2225
+   },
+   {
+    "type": "close",
+    "n": 42,
+    "brier": 0.183
+   },
    {
     "type": "other",
     "n": 32,
     "brier": 0.1117
-   },
-   {
-    "type": "touch",
-    "n": 169,
-    "brier": 0.2218
-   },
-   {
-    "type": "close",
-    "n": 41,
-    "brier": 0.1868
    },
    {
     "type": "range",
@@ -52,15 +52,15 @@
    },
    {
     "bin": "0.4-0.5",
-    "p_mean": 0.424,
-    "hit_rate": 0.5,
-    "n": 62
+    "p_mean": 0.426,
+    "hit_rate": 0.485,
+    "n": 66
    },
    {
     "bin": "0.5-0.6",
-    "p_mean": 0.508,
-    "hit_rate": 0.417,
-    "n": 12
+    "p_mean": 0.507,
+    "hit_rate": 0.429,
+    "n": 14
    },
    {
     "bin": "0.6-0.7",
@@ -76,9 +76,9 @@
    },
    {
     "bin": "0.8-0.9",
-    "p_mean": 0.822,
-    "hit_rate": 0.938,
-    "n": 16
+    "p_mean": 0.823,
+    "hit_rate": 0.941,
+    "n": 17
    },
    {
     "bin": "0.9-1.0",
@@ -282,22 +282,26 @@
    },
    {
     "date": "2026-12-25",
-    "brier_roll30": 0.2069
+    "brier_roll30": 0.207
+   },
+   {
+    "date": "2026-12-26",
+    "brier_roll30": 0.2041
    }
   ]
  },
  "methodologies": {
   "savage": {
-   "published": 4,
-   "triggered": 1,
-   "closed": 1,
+   "published": 5,
+   "triggered": 2,
+   "closed": 2,
    "wins": 1,
-   "losses": 0,
+   "losses": 1,
    "breakeven": 0,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": 0.65,
-   "expectancy_r": 0.65,
+   "avg_r": 0.145,
+   "expectancy_r": 0.145,
    "by_grade": {
     "A": {
      "n": 0,
@@ -310,21 +314,21 @@
      "avg_r": null
     },
     "C": {
-     "n": 1,
+     "n": 2,
      "win_rate": null,
-     "avg_r": 0.65
+     "avg_r": 0.145
     }
    },
    "last_30d": {
-    "n": 1,
+    "n": 2,
     "win_rate": null,
-    "avg_r": 0.65
+    "avg_r": 0.145
    },
    "by_type": {
     "linear": {
-     "n": 1,
+     "n": 2,
      "win_rate": null,
-     "avg_r": 0.65
+     "avg_r": 0.145
     },
     "options": {
      "n": 0,
@@ -336,7 +340,7 @@
     "n": 0,
     "brier": null
    },
-   "max_dd_r": -0.0
+   "max_dd_r": -0.36
   },
   "doubletop": {
    "published": 8,
@@ -450,14 +454,14 @@
   "claude": {
    "published": 3,
    "triggered": 3,
-   "closed": 1,
+   "closed": 2,
    "wins": 0,
-   "losses": 1,
+   "losses": 2,
    "breakeven": 0,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": -0.52,
-   "expectancy_r": -0.52,
+   "avg_r": -0.53,
+   "expectancy_r": -0.53,
    "by_grade": {
     "A": {
      "n": 0,
@@ -470,15 +474,15 @@
      "avg_r": -0.52
     },
     "C": {
-     "n": 0,
+     "n": 1,
      "win_rate": null,
-     "avg_r": null
+     "avg_r": -0.54
     }
    },
    "last_30d": {
-    "n": 1,
+    "n": 2,
     "win_rate": null,
-    "avg_r": -0.52
+    "avg_r": -0.53
    },
    "by_type": {
     "linear": {
@@ -487,25 +491,25 @@
      "avg_r": null
     },
     "options": {
-     "n": 1,
+     "n": 2,
      "win_rate": null,
-     "avg_r": -0.52
+     "avg_r": -0.53
     }
    },
    "brier_pop": {
     "n": 0,
     "brier": null
    },
-   "max_dd_r": -0.52
+   "max_dd_r": -1.06
   }
  },
  "setups": [
   {
    "method": "claude",
    "id": "cl-debit-vertical",
-   "n": 1,
+   "n": 2,
    "win_rate": null,
-   "avg_r": -0.52,
+   "avg_r": -0.53,
    "last_seen": "2026-12-25",
    "type": "options"
   },
@@ -548,21 +552,21 @@
   {
    "method": "savage",
    "id": "A",
-   "n": 1,
+   "n": 2,
    "win_rate": null,
-   "avg_r": 0.65,
-   "last_seen": "2026-12-25",
+   "avg_r": 0.145,
+   "last_seen": "2026-12-29",
    "type": "linear"
   }
  ],
  "picks": {
-  "n": 4,
+  "n": 6,
   "win_rate": null,
-  "avg_r": 0.125,
+  "avg_r": -0.067,
   "baseline": {
    "name": "усі active-сетапи методів (модельна доріжка)",
    "win_rate": null,
-   "avg_r": 0.374
+   "avg_r": 0.139
   }
  },
  "signals": {
@@ -571,17 +575,17 @@
   "by_code": [
    {
     "code": "9b",
-    "n": 15,
-    "confirmed": 11,
-    "rate": 0.733,
+    "n": 17,
+    "confirmed": 12,
+    "rate": 0.706,
     "ci": [
-     0.48,
-     0.891
+     0.469,
+     0.867
     ]
    },
    {
     "code": "9d",
-    "n": 4,
+    "n": 5,
     "confirmed": 4,
     "rate": null,
     "ci": null
@@ -589,11 +593,11 @@
   ]
  },
  "paper": {
-  "trades": 3,
+  "trades": 4,
   "win_rate": null,
-  "avg_r": 0.34,
-  "max_dd_pct": 0.3,
-  "equity": 503.65
+  "avg_r": 0.165,
+  "max_dd_pct": 0.41,
+  "equity": 503.08
  },
  "weights": {
   "savage": 1.0,
