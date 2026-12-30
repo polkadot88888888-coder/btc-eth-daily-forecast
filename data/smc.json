@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T15:55:00Z",
+  "updated": "2026-12-30T21:55:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 48828.5,
+      "price": 48795.0,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -28,7 +28,7 @@
       "bias": 0,
       "ath": 126307.0,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1576.3,
+      "price": 1568.65,
       "week": {
         "trend": -1,
         "stairs": 1,
@@ -61,7 +61,7 @@
       "bias": 0,
       "ath": 4957.05,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 1,
       "zones": [],
       "zones_n": 0,
@@ -70,7 +70,7 @@
       "position": null
     },
     "NQ": {
-      "price": 27973.75,
+      "price": 27793.0,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -94,7 +94,7 @@
       "bias": -1,
       "ath": 31616.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -103,7 +103,7 @@
       "position": null
     },
     "ES": {
-      "price": 7435.25,
+      "price": 7388.25,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -115,30 +115,44 @@
         "key": 7674.75
       },
       "h4": {
-        "trend": 1,
-        "stairs": 2,
-        "key": 7425.75
+        "trend": -1,
+        "stairs": 1,
+        "key": 7499.75
       },
       "h1": {
-        "trend": 1,
-        "stairs": 2,
-        "key": 7440.0
+        "trend": -1,
+        "stairs": 1,
+        "key": 7499.75
       },
       "bias": -1,
       "ath": 7897.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "off",
       "asia": 0,
       "zones": [
+        {
+          "tf": "1H",
+          "kind": "FVG",
+          "lo": 7457.25,
+          "hi": 7460.25,
+          "dist_pct": 0.93
+        },
+        {
+          "tf": "4H",
+          "kind": "OB",
+          "lo": 7457.75,
+          "hi": 7496.0,
+          "dist_pct": 0.94
+        },
         {
           "tf": "4H",
           "kind": "OB",
           "lo": 7687.5,
           "hi": 7746.25,
-          "dist_pct": 3.39
+          "dist_pct": 4.05
         }
       ],
-      "zones_n": 1,
+      "zones_n": 3,
       "work": 0,
       "order": null,
       "position": null
