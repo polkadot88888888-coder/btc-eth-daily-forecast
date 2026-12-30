@@ -1,6 +1,6 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-30T02:13:23Z",
+ "updated": "2026-12-30T12:14:11Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
@@ -292,8 +292,8 @@
  },
  "methodologies": {
   "savage": {
-   "published": 5,
-   "triggered": 2,
+   "published": 6,
+   "triggered": 3,
    "closed": 2,
    "wins": 1,
    "losses": 1,
@@ -343,8 +343,8 @@
    "max_dd_r": -0.36
   },
   "doubletop": {
-   "published": 8,
-   "triggered": 6,
+   "published": 9,
+   "triggered": 7,
    "closed": 3,
    "wins": 2,
    "losses": 1,
@@ -446,14 +446,14 @@
    "fit_counts": {
     "ok": 0,
     "wait": 20,
-    "no": 114,
-    "no_data": 2
+    "no": 121,
+    "no_data": 3
    },
-   "evaluated_days": 17
+   "evaluated_days": 18
   },
   "claude": {
-   "published": 3,
-   "triggered": 3,
+   "published": 4,
+   "triggered": 4,
    "closed": 2,
    "wins": 0,
    "losses": 2,
@@ -510,7 +510,7 @@
    "n": 2,
    "win_rate": null,
    "avg_r": -0.53,
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-30",
    "type": "options"
   },
   {
@@ -550,12 +550,21 @@
    "type": "options"
   },
   {
+   "method": "doubletop",
+   "id": "dt-p5",
+   "n": 0,
+   "win_rate": null,
+   "avg_r": null,
+   "last_seen": "2026-12-30",
+   "type": "options"
+  },
+  {
    "method": "savage",
    "id": "A",
    "n": 2,
    "win_rate": null,
    "avg_r": 0.145,
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "type": "linear"
   }
  ],

@@ -1,6 +1,6 @@
 {
  "schema": "desk_portfolio/v3",
- "updated": "2026-12-30T05:59:47Z",
+ "updated": "2026-12-30T12:14:11Z",
  "mode": "paper",
  "currency": "USD",
  "start_date": "2026-12-02",
@@ -65,7 +65,7 @@
  "equity": {
   "now": 503.08,
   "peak": 505.16,
-  "open_risk_usd": 1.26,
+  "open_risk_usd": 2.52,
   "return_total_pct": 0.62,
   "multiple": 1.0062,
   "max_drawdown_pct": 0.41,
@@ -94,8 +94,8 @@
   }
  ],
  "pace": {
-  "days_elapsed": 27,
-  "actual_daily_pct": 0.0227,
+  "days_elapsed": 28,
+  "actual_daily_pct": 0.0219,
   "required": [
    {
     "years": 1,
@@ -125,7 +125,7 @@
   ],
   "expectancy_r": 0.165,
   "trades_needed": 5587,
-  "eta_years": 103.3
+  "eta_years": 107.1
  },
  "realism": {
   "verdict": "unrealistic",
@@ -175,6 +175,41 @@
     "size_usd": 160.01,
     "qty": 0.003345,
     "leverage": 0.32,
+    "legs": [],
+    "valid_until": "2026-12-30T19:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-30-1",
+   "opened": "2026-12-30",
+   "method": "savage",
+   "setup_id": "sav-a-btc",
+   "pick_rank": 1,
+   "asset": "BTC",
+   "side": "long",
+   "status": "planned",
+   "fill": null,
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": null,
+   "note": null,
+   "instrument": "perp",
+   "plan": {
+    "entry": {
+     "lo": 47852,
+     "hi": 48237
+    },
+    "stop": 47550,
+    "targets": [
+     48925,
+     49329
+    ],
+    "risk_pct": 0.25,
+    "risk_usd": 1.26,
+    "size_usd": 122.2,
+    "qty": 0.002543,
+    "leverage": 0.24,
     "legs": [],
     "valid_until": "2026-12-30T19:00:00Z"
    }
@@ -801,6 +836,132 @@
     "legs": [],
     "valid_until": "2026-12-25T19:00:00Z"
    }
+  },
+  {
+   "id": "PT-2026-12-30-2",
+   "opened": "2026-12-30",
+   "method": "claude",
+   "setup_id": "cl-debit-vertical-eth",
+   "pick_rank": 2,
+   "asset": "ETH",
+   "side": "long",
+   "status": "infeasible",
+   "fill": {
+    "price": 1571.74,
+    "at": "2026-12-30T12:14:06Z"
+   },
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": 0.1,
+   "note": "модельна доріжка: BTC і ETH в один бік = одна угода",
+   "instrument": "option_spread",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "targets": [],
+    "risk_pct": 0.5,
+    "risk_usd": 6.57,
+    "size_usd": null,
+    "qty": 0.1,
+    "leverage": null,
+    "legs": [
+     {
+      "side": "buy",
+      "type": "call",
+      "strike": 1600,
+      "expiry": "29JAN27",
+      "qty": 0.1,
+      "price_usd": 103.44,
+      "iv": 61.69,
+      "delta": 0.5099
+     },
+     {
+      "side": "sell",
+      "type": "call",
+      "strike": 1800,
+      "expiry": "29JAN27",
+      "qty": 0.1,
+      "price_usd": 38.69,
+      "iv": 61.24,
+      "delta": 0.2581
+     }
+    ],
+    "valid_until": "2026-12-31T08:00:00Z"
+   }
+  },
+  {
+   "id": "PT-2026-12-30-3",
+   "opened": "2026-12-30",
+   "method": "doubletop",
+   "setup_id": "dt-p5-btc",
+   "pick_rank": 3,
+   "asset": "BTC",
+   "side": "long",
+   "status": "infeasible",
+   "fill": {
+    "price": 48629.15,
+    "at": "2026-12-30T12:14:06Z"
+   },
+   "exit": null,
+   "r_multiple": null,
+   "pnl_usd": null,
+   "fees_usd": 0.58,
+   "note": "модельна доріжка: найменший лот: ризик $34 > $2.52",
+   "instrument": "option_multi",
+   "plan": {
+    "entry": null,
+    "stop": null,
+    "targets": [],
+    "risk_pct": 0.5,
+    "risk_usd": 33.75,
+    "size_usd": null,
+    "qty": 0.01,
+    "leverage": null,
+    "legs": [
+     {
+      "side": "buy",
+      "type": "put",
+      "strike": 46000,
+      "expiry": "26FEB27",
+      "qty": 0.01,
+      "price_usd": 3021.46,
+      "iv": 57.88,
+      "delta": -0.3474
+     },
+     {
+      "side": "sell",
+      "type": "put",
+      "strike": 43000,
+      "expiry": "26FEB27",
+      "qty": 0.01,
+      "price_usd": 1973.7,
+      "iv": 60.1,
+      "delta": -0.2519
+     },
+     {
+      "side": "sell",
+      "type": "call",
+      "strike": 54000,
+      "expiry": "26FEB27",
+      "qty": 0.01,
+      "price_usd": 2363.56,
+      "iv": 54.49,
+      "delta": 0.3683
+     },
+     {
+      "side": "buy",
+      "type": "call",
+      "strike": 57000,
+      "expiry": "26FEB27",
+      "qty": 0.01,
+      "price_usd": 1632.56,
+      "iv": 54.08,
+      "delta": 0.277
+     }
+    ],
+    "valid_until": "2027-01-01T08:00:00Z"
+   }
   }
  ],
  "equity_curve": [
@@ -941,6 +1102,11 @@
   },
   {
    "date": "2026-12-29",
+   "equity": 503.08,
+   "drawdown_pct": 0.41
+  },
+  {
+   "date": "2026-12-30",
    "equity": 503.08,
    "drawdown_pct": 0.41
   }
