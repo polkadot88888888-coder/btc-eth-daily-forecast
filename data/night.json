@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2026-12-29T17:23:16Z",
+  "generated_at": "2026-12-30T09:40:57Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-28T21:30:00Z",
-      "to_utc": "2026-12-29T06:30:00Z",
+      "from_utc": "2026-12-29T21:30:00Z",
+      "to_utc": "2026-12-30T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2026-12-29T17:23:16Z",
+    "checked_at": "2026-12-30T09:40:57Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 0.65,
+        "value": 1.58,
         "unit": "%",
         "threshold": 1.5,
-        "triggered": false,
-        "detail": "напрям ▲; мінімум ночі $48 434, максимум $49 262"
+        "triggered": true,
+        "detail": "напрям ▲; мінімум ночі $47 658, максимум $48 843"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 108,
+        "value": 142,
         "unit": "BTC",
         "threshold": 300,
         "triggered": false,
-        "detail": "лонги 18 / шорти 90 (Binance-перп, Coinalyze)"
+        "detail": "лонги 33 / шорти 110 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": 0.85,
+        "value": 0.69,
         "unit": "%",
         "threshold": 4.0,
         "triggered": false,
-        "detail": "OI 119.4 тис. BTC, Binance-перп"
+        "detail": "OI 119.1 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": 0.0058,
+        "value": 0.0061,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,7 +50,7 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": 1914,
+        "value": 2592,
         "unit": "BTC",
         "threshold": 4000,
         "triggered": false,
@@ -59,50 +59,28 @@
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 59.8,
+        "value": null,
         "unit": "п.",
         "threshold": 45,
-        "triggered": true,
-        "detail": "найбільша зміна за 4 год -1.2 п."
+        "triggered": false,
+        "detail": "немає даних: DVOL Deribit"
       },
       {
         "key": "blocks",
         "label": "Блоки ≥200 BTC",
-        "value": 3,
+        "value": 0,
         "unit": "шт.",
         "threshold": 1,
-        "triggered": true,
-        "detail": "продаж коллів 26MAR27 65k (за ініціатором угоди)"
+        "triggered": false,
+        "detail": "переглянуто угод: 1657"
       }
     ],
-    "blocks": [
-      {
-        "at": "2026-12-29T03:04:10Z",
-        "instrument": "BTC-26MAR27-65000-C",
-        "side": "sell",
-        "size_btc": 250.0,
-        "structure": "продаж коллів 26MAR27 65k (за ініціатором угоди)"
-      },
-      {
-        "at": "2026-12-29T02:58:32Z",
-        "instrument": "BTC-26MAR27-110000-C",
-        "side": "buy",
-        "size_btc": 250.0,
-        "structure": "спред, ніг: 2"
-      },
-      {
-        "at": "2026-12-29T05:00:49Z",
-        "instrument": "BTC-8JAN27-56000-C",
-        "side": "sell",
-        "size_btc": 200.0,
-        "structure": "продаж коллів 8JAN27 56k (за ініціатором угоди)"
-      }
-    ],
+    "blocks": [],
     "signals": [],
-    "alarms_count": 2,
+    "alarms_count": 1,
     "verdict": {
-      "futures": "Ліквідації спокійні. OI змінювався до +0.8% за 4 год. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL 59.8 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 3."
+      "futures": "Ліквідації спокійні. OI змінювався до +0.7% за 4 год. Різкий рух ціни 1.6% за годину. Палива для сквізу за сигналами №9 немає.",
+      "options": "DVOL недоступний."
     },
     "sources": [
       "coinalyze",
@@ -110,30 +88,26 @@
     ]
   },
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": 1,
+    "label": "лонги трохи переповнені",
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.85,
-        "price_chg_pct_4h": 0.09
+        "oi_chg_pct_4h": -0.22,
+        "price_chg_pct_4h": 0.88
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0058
+        "funding_pct": 0.0061
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": -993.0
+        "score": 1,
+        "cvd_btc_4h": 2073.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "meaning": "Лонги трохи переважають: паливо для сквізу вниз невелике. Індекс показує паливо, а не напрям.",
     "prev": 0,
     "history": [
-      {
-        "date": "2026-12-16",
-        "value": 1
-      },
       {
         "date": "2026-12-17",
         "value": 0
@@ -185,6 +159,10 @@
       {
         "date": "2026-12-29",
         "value": 0
+      },
+      {
+        "date": "2026-12-30",
+        "value": 1
       }
     ]
   },
@@ -200,5 +178,7 @@
     "blocks": 1,
     "block_size": 200
   },
-  "errors": []
+  "errors": [
+    "dvol: https://www.deribit.com/api/v2/public/get_volatility_index_data: HTTP Error 400: Bad Request"
+  ]
 }
