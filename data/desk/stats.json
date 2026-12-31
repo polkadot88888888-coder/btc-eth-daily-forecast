@@ -1,24 +1,24 @@
 {
  "schema": "desk_stats/v3",
- "updated": "2026-12-30T12:14:11Z",
+ "updated": "2026-12-31T12:13:17Z",
  "since": "2026-12-02",
  "min_n": 10,
  "forecasts": {
-  "n": 251,
-  "brier": 0.2018,
-  "brier_30d": 0.2041,
+  "n": 256,
+  "brier": 0.2027,
+  "brier_30d": 0.2105,
   "coin": 0.25,
-  "skill_pct": 19.3,
+  "skill_pct": 18.9,
   "by_type": [
    {
     "type": "touch",
-    "n": 175,
-    "brier": 0.2225
+    "n": 179,
+    "brier": 0.2243
    },
    {
     "type": "close",
-    "n": 42,
-    "brier": 0.183
+    "n": 43,
+    "brier": 0.1792
    },
    {
     "type": "other",
@@ -52,9 +52,9 @@
    },
    {
     "bin": "0.4-0.5",
-    "p_mean": 0.426,
-    "hit_rate": 0.485,
-    "n": 66
+    "p_mean": 0.428,
+    "hit_rate": 0.514,
+    "n": 70
    },
    {
     "bin": "0.5-0.6",
@@ -76,9 +76,9 @@
    },
    {
     "bin": "0.8-0.9",
-    "p_mean": 0.823,
-    "hit_rate": 0.941,
-    "n": 17
+    "p_mean": 0.824,
+    "hit_rate": 0.944,
+    "n": 18
    },
    {
     "bin": "0.9-1.0",
@@ -88,6 +88,10 @@
    }
   ],
   "curve": [
+   {
+    "date": "2026-01-01",
+    "brier_roll30": 0.2864
+   },
    {
     "date": "2026-10-28",
     "brier_roll30": 0.2296
@@ -287,21 +291,29 @@
    {
     "date": "2026-12-26",
     "brier_roll30": 0.2041
+   },
+   {
+    "date": "2026-12-30",
+    "brier_roll30": 0.2083
+   },
+   {
+    "date": "2026-12-31",
+    "brier_roll30": 0.2105
    }
   ]
  },
  "methodologies": {
   "savage": {
-   "published": 6,
-   "triggered": 3,
-   "closed": 2,
-   "wins": 1,
+   "published": 7,
+   "triggered": 4,
+   "closed": 4,
+   "wins": 2,
    "losses": 1,
-   "breakeven": 0,
+   "breakeven": 1,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": 0.145,
-   "expectancy_r": 0.145,
+   "avg_r": 0.23,
+   "expectancy_r": 0.23,
    "by_grade": {
     "A": {
      "n": 0,
@@ -314,21 +326,21 @@
      "avg_r": null
     },
     "C": {
-     "n": 2,
+     "n": 4,
      "win_rate": null,
-     "avg_r": 0.145
+     "avg_r": 0.23
     }
    },
    "last_30d": {
-    "n": 2,
+    "n": 4,
     "win_rate": null,
-    "avg_r": 0.145
+    "avg_r": 0.23
    },
    "by_type": {
     "linear": {
-     "n": 2,
+     "n": 4,
      "win_rate": null,
-     "avg_r": 0.145
+     "avg_r": 0.23
     },
     "options": {
      "n": 0,
@@ -345,14 +357,14 @@
   "doubletop": {
    "published": 9,
    "triggered": 7,
-   "closed": 3,
+   "closed": 5,
    "wins": 2,
-   "losses": 1,
+   "losses": 3,
    "breakeven": 0,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": 0.58,
-   "expectancy_r": 0.58,
+   "avg_r": -0.052,
+   "expectancy_r": -0.052,
    "by_grade": {
     "A": {
      "n": 0,
@@ -365,15 +377,15 @@
      "avg_r": 1.4
     },
     "C": {
-     "n": 2,
+     "n": 4,
      "win_rate": null,
-     "avg_r": 0.17
+     "avg_r": -0.415
     }
    },
    "last_30d": {
-    "n": 3,
+    "n": 5,
     "win_rate": null,
-    "avg_r": 0.58
+    "avg_r": -0.052
    },
    "by_type": {
     "linear": {
@@ -382,16 +394,16 @@
      "avg_r": 0.185
     },
     "options": {
-     "n": 1,
+     "n": 3,
      "win_rate": null,
-     "avg_r": 1.37
+     "avg_r": -0.21
     }
    },
    "brier_pop": {
     "n": 0,
     "brier": null
    },
-   "max_dd_r": -1.03
+   "max_dd_r": -3.03
   },
   "s13": {
    "published": 0,
@@ -446,22 +458,22 @@
    "fit_counts": {
     "ok": 0,
     "wait": 20,
-    "no": 121,
-    "no_data": 3
+    "no": 128,
+    "no_data": 4
    },
-   "evaluated_days": 18
+   "evaluated_days": 19
   },
   "claude": {
-   "published": 4,
-   "triggered": 4,
-   "closed": 2,
-   "wins": 0,
+   "published": 5,
+   "triggered": 5,
+   "closed": 3,
+   "wins": 1,
    "losses": 2,
    "breakeven": 0,
    "win_rate": null,
    "win_rate_ci": null,
-   "avg_r": -0.53,
-   "expectancy_r": -0.53,
+   "avg_r": 0.12,
+   "expectancy_r": 0.12,
    "by_grade": {
     "A": {
      "n": 0,
@@ -474,15 +486,15 @@
      "avg_r": -0.52
     },
     "C": {
-     "n": 1,
+     "n": 2,
      "win_rate": null,
-     "avg_r": -0.54
+     "avg_r": 0.44
     }
    },
    "last_30d": {
-    "n": 2,
+    "n": 3,
     "win_rate": null,
-    "avg_r": -0.53
+    "avg_r": 0.12
    },
    "by_type": {
     "linear": {
@@ -491,9 +503,9 @@
      "avg_r": null
     },
     "options": {
-     "n": 2,
+     "n": 3,
      "win_rate": null,
-     "avg_r": -0.53
+     "avg_r": 0.12
     }
    },
    "brier_pop": {
@@ -507,10 +519,10 @@
   {
    "method": "claude",
    "id": "cl-debit-vertical",
-   "n": 2,
+   "n": 3,
    "win_rate": null,
-   "avg_r": -0.53,
-   "last_seen": "2026-12-30",
+   "avg_r": 0.12,
+   "last_seen": "2026-12-31",
    "type": "options"
   },
   {
@@ -543,9 +555,9 @@
   {
    "method": "doubletop",
    "id": "dt-08",
-   "n": 1,
+   "n": 3,
    "win_rate": null,
-   "avg_r": 1.37,
+   "avg_r": -0.21,
    "last_seen": "2026-12-20",
    "type": "options"
   },
@@ -561,21 +573,21 @@
   {
    "method": "savage",
    "id": "A",
-   "n": 2,
+   "n": 4,
    "win_rate": null,
-   "avg_r": 0.145,
-   "last_seen": "2026-12-30",
+   "avg_r": 0.23,
+   "last_seen": "2026-12-31",
    "type": "linear"
   }
  ],
  "picks": {
-  "n": 6,
+  "n": 8,
   "win_rate": null,
-  "avg_r": -0.067,
+  "avg_r": 0.029,
   "baseline": {
    "name": "усі active-сетапи методів (модельна доріжка)",
-   "win_rate": null,
-   "avg_r": 0.139
+   "win_rate": 0.455,
+   "avg_r": 0.085
   }
  },
  "signals": {
@@ -602,11 +614,11 @@
   ]
  },
  "paper": {
-  "trades": 4,
+  "trades": 6,
   "win_rate": null,
-  "avg_r": 0.165,
+  "avg_r": 0.215,
   "max_dd_pct": 0.41,
-  "equity": 503.08
+  "equity": 504.29
  },
  "weights": {
   "savage": 1.0,
