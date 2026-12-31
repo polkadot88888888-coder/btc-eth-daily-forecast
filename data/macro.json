@@ -1,37 +1,37 @@
 {
-  "fetched_at_utc": "2026-12-30 17:05:14Z",
-  "fetched_at_unix": 1798650314,
+  "fetched_at_utc": "2026-12-31 09:38:31Z",
+  "fetched_at_unix": 1798709911,
   "source": "FRED (Federal Reserve Bank of St. Louis), EOD",
   "note": "Данные на конец торгового дня, не live-котировки.",
   "data": {
     "SP500": {
       "name": "S&P 500 (индекс)",
-      "date": "2026-12-29",
-      "value": 7393.4,
-      "pct_change": -0.34
+      "date": "2026-12-30",
+      "value": 7331.44,
+      "pct_change": -0.84
     },
     "NASDAQCOM": {
       "name": "Nasdaq Composite (индекс)",
-      "date": "2026-12-29",
-      "value": 24936.33,
-      "pct_change": -0.61
+      "date": "2026-12-30",
+      "value": 24729.82,
+      "pct_change": -0.83
     },
     "DJIA": {
       "name": "Dow Jones (индекс)",
-      "date": "2026-12-29",
-      "value": 50455.94,
-      "pct_change": -0.05
+      "date": "2026-12-30",
+      "value": 49962.51,
+      "pct_change": -0.98
     },
     "DGS10": {
       "name": "UST 10Y доходность, %",
-      "date": "2026-12-28",
-      "value": 5.04,
-      "change_bp": 0.0,
-      "pct_change": 0.0
+      "date": "2026-12-29",
+      "value": 5.07,
+      "change_bp": 3.0,
+      "pct_change": 0.6
     },
     "DGS2": {
       "name": "UST 2Y доходность, %",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "value": 4.85,
       "change_bp": 0.0,
       "pct_change": 0.0
@@ -44,15 +44,15 @@
     },
     "DCOILWTICO": {
       "name": "Нефть WTI, $/барр",
-      "date": "2026-12-22",
-      "value": 86.64,
-      "pct_change": 2.57
+      "date": "2026-12-29",
+      "value": 80.9,
+      "pct_change": -1.84
     },
     "DCOILBRENTEU": {
       "name": "Нефть Brent, $/барр",
-      "date": "2026-12-22",
-      "value": 93.05,
-      "pct_change": 1.13
+      "date": "2026-12-29",
+      "value": 88.09,
+      "pct_change": -2.24
     },
     "VIXCLS": {
       "name": "VIX (волатильность акций)",
