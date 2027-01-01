@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-31T16:15:00Z",
+  "updated": "2027-01-01T01:20:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 49514.5,
+      "price": 49130.0,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -28,7 +28,7 @@
       "bias": 0,
       "ath": 126307.0,
       "near_ath": false,
-      "session": "ny",
+      "session": "asia",
       "asia": 0,
       "zones": [],
       "zones_n": 0,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1600.85,
+      "price": 1588.9,
       "week": {
         "trend": -1,
         "stairs": 1,
@@ -61,8 +61,8 @@
       "bias": 0,
       "ath": 4957.05,
       "near_ath": false,
-      "session": "ny",
-      "asia": 1,
+      "session": "asia",
+      "asia": 0,
       "zones": [],
       "zones_n": 0,
       "work": 0,
@@ -70,7 +70,7 @@
       "position": null
     },
     "NQ": {
-      "price": 27489.25,
+      "price": 27471.0,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -87,23 +87,45 @@
         "key": 28697.0
       },
       "h1": {
-        "trend": 1,
+        "trend": -1,
         "stairs": 1,
-        "key": 27577.75
+        "key": 28389.5
       },
       "bias": -1,
       "ath": 31616.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "asia",
       "asia": 0,
-      "zones": [],
-      "zones_n": 0,
+      "zones": [
+        {
+          "tf": "1H",
+          "kind": "FVG",
+          "lo": 27959.75,
+          "hi": 28023.0,
+          "dist_pct": 1.78
+        },
+        {
+          "tf": "1H",
+          "kind": "FVG",
+          "lo": 28121.5,
+          "hi": 28131.25,
+          "dist_pct": 2.37
+        },
+        {
+          "tf": "1H",
+          "kind": "OB",
+          "lo": 28311.5,
+          "hi": 28383.5,
+          "dist_pct": 3.06
+        }
+      ],
+      "zones_n": 3,
       "work": 0,
       "order": null,
       "position": null
     },
     "ES": {
-      "price": 7320.75,
+      "price": 7306.0,
       "week": {
         "trend": -1,
         "stairs": 2,
@@ -127,32 +149,32 @@
       "bias": -1,
       "ath": 7897.5,
       "near_ath": false,
-      "session": "ny",
+      "session": "asia",
       "asia": -1,
       "zones": [
+        {
+          "tf": "4H",
+          "kind": "FVG",
+          "lo": 7397.5,
+          "hi": 7420.5,
+          "dist_pct": 1.25
+        },
         {
           "tf": "1H",
           "kind": "FVG",
           "lo": 7429.0,
           "hi": 7448.25,
-          "dist_pct": 1.48
+          "dist_pct": 1.68
         },
         {
           "tf": "4H",
           "kind": "FVG",
           "lo": 7429.0,
           "hi": 7451.5,
-          "dist_pct": 1.48
-        },
-        {
-          "tf": "1H",
-          "kind": "FVG",
-          "lo": 7457.25,
-          "hi": 7460.25,
-          "dist_pct": 1.86
+          "dist_pct": 1.68
         }
       ],
-      "zones_n": 5,
+      "zones_n": 7,
       "work": 0,
       "order": null,
       "position": null
