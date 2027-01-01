@@ -1,63 +1,63 @@
 {
- "fetched_at_utc": "2027-01-01T13:56:50Z",
+ "fetched_at_utc": "2027-01-01T17:31:12Z",
  "method": "оценка: OKX (рост OI) + Hyperliquid (объём, откалиброван на его OI) → позиции по плечам 10/25/50/100x (на HL до его максимума) → уровни ликвидации, пройденные ценой убраны",
  "data": {
   "BTC": {
    "coin": "BTC",
-   "price": 49511.1,
+   "price": 49318.1,
    "source": "okx+hyperliquid",
    "units": "BTC",
    "long_below": [
     {
      "price": 47750,
-     "amount": 639.2,
-     "cum": 1790.2,
-     "share_pct": 3.8,
-     "dist_pct": -3.6
+     "amount": 621.2,
+     "cum": 1612.8,
+     "share_pct": 3.6,
+     "dist_pct": -3.2
     },
     {
      "price": 47500,
-     "amount": 1064.1,
-     "cum": 2854.3,
-     "share_pct": 6.4,
-     "dist_pct": -4.1
+     "amount": 1115.0,
+     "cum": 2727.7,
+     "share_pct": 6.5,
+     "dist_pct": -3.7
     },
     {
      "price": 47250,
-     "amount": 782.6,
-     "cum": 3636.9,
-     "share_pct": 4.7,
-     "dist_pct": -4.6
+     "amount": 908.0,
+     "cum": 3635.7,
+     "share_pct": 5.3,
+     "dist_pct": -4.2
     }
    ],
    "short_above": [
     {
      "price": 52750,
-     "amount": 742.1,
-     "cum": 3228.0,
-     "share_pct": 4.5,
-     "dist_pct": 6.5
-    },
-    {
-     "price": 53000,
-     "amount": 707.5,
-     "cum": 3935.5,
+     "amount": 741.7,
+     "cum": 3535.0,
      "share_pct": 4.3,
      "dist_pct": 7.0
     },
     {
-     "price": 54000,
-     "amount": 704.2,
-     "cum": 5698.1,
+     "price": 53000,
+     "amount": 708.5,
+     "cum": 4243.6,
      "share_pct": 4.2,
-     "dist_pct": 9.1
+     "dist_pct": 7.5
+    },
+    {
+     "price": 54000,
+     "amount": 683.3,
+     "cum": 6132.5,
+     "share_pct": 4.0,
+     "dist_pct": 9.5
     }
    ],
-   "long_total": 9259.9,
-   "short_total": 7370.7,
+   "long_total": 9347.6,
+   "short_total": 7723.7,
    "bias": "ниже больше (лонги)",
-   "okx_oi": 35079.0,
-   "hl_oi": 55485.8,
+   "okx_oi": 35307.6,
+   "hl_oi": 55616.9,
    "exchanges": [
     "okx",
     "hyperliquid"
@@ -65,60 +65,60 @@
   },
   "ETH": {
    "coin": "ETH",
-   "price": 1621.02,
+   "price": 1624.61,
    "source": "okx+hyperliquid",
    "units": "ETH",
    "long_below": [
     {
      "price": 1520,
-     "amount": 19946.0,
-     "cum": 52754.0,
-     "share_pct": 7.0,
-     "dist_pct": -6.2
+     "amount": 17957.9,
+     "cum": 53116.0,
+     "share_pct": 6.2,
+     "dist_pct": -6.4
     },
     {
      "price": 1490,
-     "amount": 18250.3,
-     "cum": 92231.2,
-     "share_pct": 6.4,
-     "dist_pct": -8.1
+     "amount": 18398.4,
+     "cum": 93056.2,
+     "share_pct": 6.3,
+     "dist_pct": -8.3
     },
     {
      "price": 1430,
-     "amount": 14757.9,
-     "cum": 137963.0,
-     "share_pct": 5.1,
-     "dist_pct": -11.8
+     "amount": 14266.3,
+     "cum": 139568.6,
+     "share_pct": 4.9,
+     "dist_pct": -12.0
     }
    ],
    "short_above": [
     {
      "price": 1670,
-     "amount": 11420.9,
-     "cum": 28452.8,
-     "share_pct": 4.0,
-     "dist_pct": 3.0
+     "amount": 13420.0,
+     "cum": 31396.9,
+     "share_pct": 4.6,
+     "dist_pct": 2.8
     },
     {
      "price": 1700,
-     "amount": 13704.5,
-     "cum": 54188.4,
+     "amount": 13830.2,
+     "cum": 57907.7,
      "share_pct": 4.8,
-     "dist_pct": 4.9
+     "dist_pct": 4.6
     },
     {
      "price": 1730,
-     "amount": 13334.5,
-     "cum": 88271.7,
-     "share_pct": 4.6,
-     "dist_pct": 6.7
+     "amount": 12992.1,
+     "cum": 90115.0,
+     "share_pct": 4.5,
+     "dist_pct": 6.5
     }
    ],
-   "long_total": 166451.7,
-   "short_total": 120438.0,
+   "long_total": 167117.0,
+   "short_total": 123234.0,
    "bias": "ниже больше (лонги)",
-   "okx_oi": 685773.7,
-   "hl_oi": 628870.3,
+   "okx_oi": 687878.3,
+   "hl_oi": 639863.9,
    "exchanges": [
     "okx",
     "hyperliquid"

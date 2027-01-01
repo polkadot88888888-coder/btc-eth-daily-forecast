@@ -1,23 +1,23 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2027-01-01T13:56:56Z",
+  "generated_at": "2027-01-01T17:31:18Z",
   "ok": true,
   "skew_index": {
     "value": -1,
     "label": "шорти трохи переповнені",
     "components": {
       "oi": {
-        "score": -1,
-        "oi_chg_pct_4h": 1.68,
-        "price_chg_pct_4h": -0.0
+        "score": 0,
+        "oi_chg_pct_4h": 1.42,
+        "price_chg_pct_4h": -0.45
       },
       "funding": {
         "score": 0,
-        "funding_pct": 0.0006
+        "funding_pct": 0.0023
       },
       "cvd": {
-        "score": 0,
-        "cvd_btc_4h": -688.0
+        "score": -1,
+        "cvd_btc_4h": -1538.0
       }
     },
     "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
@@ -81,28 +81,19 @@
       }
     ]
   },
-  "signals_now": [
-    {
-      "code": "9b",
-      "at": "2027-01-01T13:00:00Z",
-      "fuel": "short_squeeze",
-      "text": "Ціна й CVD униз, OI +1.7%: шорти набирають, є паливо для сквізу вгору.",
-      "check_due": "2027-01-02T13:00:00Z",
-      "result": null
-    }
-  ],
+  "signals_now": [],
   "inputs": {
-    "price": 49334.0,
-    "price_chg_pct_4h": -0.002,
-    "oi": 117577.987,
-    "oi_chg_pct_4h": 1.6832,
-    "oi_up_max_pct": 1.6832,
-    "cvd_btc_4h": -687.857,
-    "funding_pct": 0.0006,
+    "price": 49111.5,
+    "price_chg_pct_4h": -0.451,
+    "oi": 119251.724,
+    "oi_chg_pct_4h": 1.4235,
+    "oi_up_max_pct": 1.4235,
+    "cvd_btc_4h": -1537.582,
+    "funding_pct": 0.0023,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 7.851,
-    "liq_short_4h": 11.538
+    "liq_long_4h": 112.767,
+    "liq_short_4h": 25.619
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -172,8 +163,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2027-01-01T13:00:00Z",
+  "at": "2027-01-01T17:00:00Z",
   "signals_scanned": 2,
-  "signals_logged": 1,
-  "backchecked": 0
+  "signals_logged": 0,
+  "backchecked": 1
 }
