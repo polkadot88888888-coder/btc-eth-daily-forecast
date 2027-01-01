@@ -1,15 +1,15 @@
 {
   "schema": "skew/v1",
-  "generated_at": "2027-01-01T09:57:39Z",
+  "generated_at": "2027-01-01T13:56:56Z",
   "ok": true,
   "skew_index": {
-    "value": 0,
-    "label": "рівновага",
+    "value": -1,
+    "label": "шорти трохи переповнені",
     "components": {
       "oi": {
-        "score": 0,
-        "oi_chg_pct_4h": 0.27,
-        "price_chg_pct_4h": 0.5
+        "score": -1,
+        "oi_chg_pct_4h": 1.68,
+        "price_chg_pct_4h": -0.0
       },
       "funding": {
         "score": 0,
@@ -17,10 +17,10 @@
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": -752.0
+        "cvd_btc_4h": -688.0
       }
     },
-    "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
+    "meaning": "Шорти трохи переважають: паливо для сквізу вгору невелике. Індекс показує паливо, а не напрям.",
     "prev": -1,
     "history": [
       {
@@ -77,23 +77,32 @@
       },
       {
         "date": "2027-01-01",
-        "value": 0
+        "value": -1
       }
     ]
   },
-  "signals_now": [],
+  "signals_now": [
+    {
+      "code": "9b",
+      "at": "2027-01-01T13:00:00Z",
+      "fuel": "short_squeeze",
+      "text": "Ціна й CVD униз, OI +1.7%: шорти набирають, є паливо для сквізу вгору.",
+      "check_due": "2027-01-02T13:00:00Z",
+      "result": null
+    }
+  ],
   "inputs": {
-    "price": 49335.0,
-    "price_chg_pct_4h": 0.5001,
-    "oi": 115631.726,
-    "oi_chg_pct_4h": 0.2746,
-    "oi_up_max_pct": 0.2746,
-    "cvd_btc_4h": -751.842,
+    "price": 49334.0,
+    "price_chg_pct_4h": -0.002,
+    "oi": 117577.987,
+    "oi_chg_pct_4h": 1.6832,
+    "oi_up_max_pct": 1.6832,
+    "cvd_btc_4h": -687.857,
     "funding_pct": 0.0006,
     "at_24h_low": false,
     "at_24h_high": false,
-    "liq_long_4h": 0.298,
-    "liq_short_4h": 14.135
+    "liq_long_4h": 7.851,
+    "liq_short_4h": 11.538
   },
   "source": "Coinalyze, Binance BTCUSDT-перп",
   "errors": [],
@@ -152,7 +161,7 @@
     },
     {
       "date": "2027-01-01",
-      "value": 0
+      "value": -1
     }
   ],
   "sources": {
@@ -163,8 +172,8 @@
     "liq": "coinalyze",
     "funding": "coinalyze"
   },
-  "at": "2027-01-01T09:00:00Z",
-  "signals_scanned": 1,
-  "signals_logged": 0,
-  "backchecked": 3
+  "at": "2027-01-01T13:00:00Z",
+  "signals_scanned": 2,
+  "signals_logged": 1,
+  "backchecked": 0
 }

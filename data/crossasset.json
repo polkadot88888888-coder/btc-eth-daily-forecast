@@ -3,8 +3,8 @@
     {
       "label": "Золото XAU",
       "val": "$3,578",
-      "pct": "-0.05%",
-      "up": false
+      "pct": "+0.00%",
+      "up": true
     },
     {
       "label": "EUR/USD",
@@ -77,5 +77,5 @@
       "stale": false
     }
   ],
-  "updated": 1798797448
+  "updated": 1798811806
 }
