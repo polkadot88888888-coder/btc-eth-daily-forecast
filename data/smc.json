@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-01T22:05:00Z",
+  "updated": "2027-01-02T05:50:00Z",
   "since": "2026-12-26T00:00:00Z",
   "errors": [],
   "assets": {
     "BTC": {
-      "price": 47697.5,
+      "price": 46736.0,
       "week": {
         "trend": -1,
         "stairs": 3,
@@ -37,7 +37,7 @@
       "position": null
     },
     "ETH": {
-      "price": 1567.6,
+      "price": 1520.95,
       "week": {
         "trend": -1,
         "stairs": 1,

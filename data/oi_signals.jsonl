@@ -2,3 +2,4 @@
 {"asset": "BTC", "rule": "catching_knife", "at": "2026-12-21T17:00:00Z", "at_ts": 1797872400, "price": 45206.5, "result_pct": -0.28}
 {"asset": "BTC", "rule": "trend_down_crowded", "at": "2026-12-22T03:00:00Z", "at_ts": 1797908400, "price": 45435.0, "result_pct": 4.35}
 {"asset": "BTC", "rule": "trend_down_ok", "at": "2026-12-31T07:00:00Z", "at_ts": 1798700400, "price": 50936.0, "result_pct": 3.14}
+{"asset": "BTC", "rule": "trend_down_crowded", "at": "2027-01-02T01:00:00Z", "at_ts": 1798851600, "price": 46761.5, "result_pct": null}
