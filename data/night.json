@@ -1,47 +1,47 @@
 {
   "schema": "night/v1",
-  "generated_at": "2027-01-01T17:33:42Z",
+  "generated_at": "2027-01-02T09:26:57Z",
   "ok": true,
   "approx": "Coinalyze, Binance BTCUSDT-перп",
   "night_monitor": {
     "window": {
-      "from_utc": "2026-12-31T21:30:00Z",
-      "to_utc": "2027-01-01T06:30:00Z",
+      "from_utc": "2027-01-01T21:30:00Z",
+      "to_utc": "2027-01-02T06:30:00Z",
       "label": "21:30–06:30 UTC"
     },
-    "checked_at": "2027-01-01T17:33:42Z",
+    "checked_at": "2027-01-02T09:26:57Z",
     "metrics": [
       {
         "key": "price_move",
         "label": "Рух BTC за 1 год (макс.)",
-        "value": 0.46,
+        "value": 2.11,
         "unit": "%",
         "threshold": 1.5,
-        "triggered": false,
-        "detail": "напрям ▲; мінімум ночі $49 020, максимум $49 680"
+        "triggered": true,
+        "detail": "напрям ▼; мінімум ночі $46 331, максимум $48 818"
       },
       {
         "key": "liq_4h",
         "label": "Ліквідації за 4 год",
-        "value": 69,
+        "value": 1236,
         "unit": "BTC",
         "threshold": 300,
-        "triggered": false,
-        "detail": "лонги 29 / шорти 41 (Binance-перп, Coinalyze)"
+        "triggered": true,
+        "detail": "лонги 1190 / шорти 46 (Binance-перп, Coinalyze)"
       },
       {
         "key": "oi_4h",
         "label": "OI за 4 год",
-        "value": -1.61,
+        "value": 1.68,
         "unit": "%",
         "threshold": 4.0,
         "triggered": false,
-        "detail": "OI 115.8 тис. BTC, Binance-перп"
+        "detail": "OI 120.2 тис. BTC, Binance-перп"
       },
       {
         "key": "funding",
         "label": "Funding",
-        "value": -0.0025,
+        "value": -0.0061,
         "unit": "%",
         "threshold": 0.02,
         "triggered": false,
@@ -50,52 +50,83 @@
       {
         "key": "cvd_4h",
         "label": "CVD перпа за 4 год",
-        "value": 2486,
+        "value": -8565,
         "unit": "BTC",
         "threshold": 4000,
-        "triggered": false,
+        "triggered": true,
         "detail": "Coinalyze, Binance-перп"
       },
       {
         "key": "dvol",
         "label": "DVOL",
-        "value": 59.2,
+        "value": 62.5,
         "unit": "п.",
         "threshold": 45,
         "triggered": true,
-        "detail": "найбільша зміна за 4 год -1.0 п."
+        "detail": "найбільша зміна за 4 год +6.2 п."
       },
       {
         "key": "blocks",
         "label": "Блоки ≥200 BTC",
-        "value": 2,
+        "value": 4,
         "unit": "шт.",
         "threshold": 1,
         "triggered": true,
-        "detail": "спред, ніг: 2"
+        "detail": "календар/діагональ, ніг: 6"
       }
     ],
     "blocks": [
       {
-        "at": "2026-12-31T23:40:17Z",
-        "instrument": "BTC-8JAN27-46000-P",
-        "side": "buy",
-        "size_btc": 200.0,
+        "at": "2027-01-02T01:26:54Z",
+        "instrument": "BTC-22JAN27-44000-P",
+        "side": "sell",
+        "size_btc": 500.0,
+        "structure": "календар/діагональ, ніг: 6"
+      },
+      {
+        "at": "2027-01-02T00:34:25Z",
+        "instrument": "BTC-8JAN27-45000-P",
+        "side": "sell",
+        "size_btc": 500.0,
+        "structure": "комбінація коллів і путів, ніг: 5"
+      },
+      {
+        "at": "2027-01-02T06:11:23Z",
+        "instrument": "BTC-29JAN27-25000-P",
+        "side": "sell",
+        "size_btc": 400.0,
         "structure": "спред, ніг: 2"
       },
       {
-        "at": "2026-12-31T23:34:44Z",
-        "instrument": "BTC-8JAN27-42000-P",
-        "side": "sell",
+        "at": "2027-01-01T21:31:26Z",
+        "instrument": "BTC-5JAN27-48000-C",
+        "side": "buy",
         "size_btc": 200.0,
-        "structure": "спред, ніг: 2"
+        "structure": "купівля коллів 5JAN27 48k (за ініціатором угоди)"
       }
     ],
-    "signals": [],
-    "alarms_count": 2,
+    "signals": [
+      {
+        "code": "9a",
+        "at": "2027-01-01T22:00:00Z",
+        "fuel": "none",
+        "text": "CVD перпа за 4 год −5 530 BTC: дуже сильні ринкові продажі.",
+        "check_due": "2027-01-02T22:00:00Z",
+        "result": null
+      },
+      {
+        "code": "9b",
+        "at": "2027-01-02T02:00:00Z",
+        "fuel": "short_squeeze",
+        "text": "Ціна й CVD униз, OI +1.7%: шорти набирають, є паливо для сквізу вгору. Фандинг ≤ 0 підсилює сигнал.",
+        "check_due": "2027-01-03T02:00:00Z",
+        "result": null
+      }
+    ],
+    "alarms_count": 5,
     "verdict": {
-      "futures": "Ліквідації спокійні. OI змінювався до -1.6% за 4 год. Палива для сквізу за сигналами №9 немає.",
-      "options": "DVOL 59.2 — вище 45: опціони дорогі, купувати рух дорого. Великих блоків за ніч: 2."
+      "futures": "Ліквідації до 1236 BTC за 4 год (лонги 1190 / шорти 46). OI змінювався до +1.7% за 4 год. Різкий рух ціни 2.1% за годину. Є паливо для сквізу вгору (шорти набирають).",
+      "options": "DVOL 62.5 — вище 45: опціони дорогі, купувати рух дорого. Різка зміна волатильності +6.2 п. за 4 год. Великих блоків за ніч: 4."
     },
     "sources": [
       "coinalyze",
@@ -108,25 +139,21 @@
     "components": {
       "oi": {
         "score": 0,
-        "oi_chg_pct_4h": 0.75,
-        "price_chg_pct_4h": 0.1
+        "oi_chg_pct_4h": 0.06,
+        "price_chg_pct_4h": -0.63
       },
       "funding": {
         "score": 0,
-        "funding_pct": -0.0025
+        "funding_pct": -0.0061
       },
       "cvd": {
         "score": 0,
-        "cvd_btc_4h": -35.0
+        "cvd_btc_4h": -828.0
       }
     },
     "meaning": "Перекосу немає: ні лонги, ні шорти не переповнені. Індекс показує паливо, а не напрям.",
     "prev": -1,
     "history": [
-      {
-        "date": "2026-12-19",
-        "value": 0
-      },
       {
         "date": "2026-12-20",
         "value": -1
@@ -177,6 +204,10 @@
       },
       {
         "date": "2027-01-01",
+        "value": -1
+      },
+      {
+        "date": "2027-01-02",
         "value": 0
       }
     ]
